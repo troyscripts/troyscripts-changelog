@@ -3,7 +3,7 @@
     "script": "ts_parkeerapp",
     "version": "1.2.0",
     "date": "2026-11-28",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "Alles instellen via de ingame configurator van ts_bridge (/tsconfig); wijzigingen werken direct."
     ],
