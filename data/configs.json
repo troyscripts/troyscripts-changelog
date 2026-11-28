@@ -1494,12 +1494,27 @@
           "path": "config/config.lua",
           "side": "gedeeld",
           "text": "Alle instellingen en meldingen."
+        },
+        {
+          "path": "config/schema.json",
+          "side": "gedeeld",
+          "text": "Beschrijft de instellingen voor de ingame configurator. Niet aanpassen."
         }
       ],
       "groups": [
         {
           "title": "Instellingen",
           "options": [
+            {
+              "key": "IngameConfig",
+              "default": "true",
+              "text": "true = alles instellen via /tsconfig van ts_bridge (1.3.3+); bij de eerste start worden de waarden uit config.lua eenmalig overgenomen. false = alleen config.lua."
+            },
+            {
+              "key": "VersionCheck",
+              "default": "true",
+              "text": "Versiecontrole via ts_bridge. De convar ts_nohelmet_version_check 0 schakelt hem ook uit."
+            },
             {
               "key": "DisableAutomaticHelmet",
               "default": "true",

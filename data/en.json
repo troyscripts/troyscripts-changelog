@@ -456,7 +456,8 @@
       "onesync": false,
       "requirements": [
         "ox_lib and ts_bridge are required for the radial menu and seat-switch functions.",
-        "No dedicated ESX, SQL or inventory items are required."
+        "No dedicated ESX, SQL or inventory items are required.",
+        "In-game configuration through /tsconfig requires ts_bridge 1.3.3."
       ],
       "install": [
         "Install ts_nohelmet and confirm fxmanifest.lua is in the resource root.",
@@ -465,13 +466,15 @@
       ],
       "update": [
         "Back up your config/config.lua and remove obsolete files from the previous resource.",
-        "Review any new options and restart the resource after changing its config."
+        "Review any new options and restart the resource after changing its config.",
+        "From 1.1.0: add at the top of your Config: Version = '1.1.0', IngameConfig = true and VersionCheck = true. Your values are imported once on first start."
       ],
       "verify": [
         "Let the driver leave a vehicle and confirm the passenger does not automatically move to the driver's seat.",
         "Test /schuif both ways and the Switch front seat option in the radial menu.",
         "Check automatic helmet behavior on motorcycles.",
-        "Check the version message through ts_bridge in the server console (no HTTP 404)."
+        "Check the version message through ts_bridge in the server console (no HTTP 404).",
+        "Open /tsconfig → No helmet, change the radial option text and check that it changes immediately."
       ],
       "warnings": [
         "The other front seat must be unoccupied before switching."
