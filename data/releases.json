@@ -1,5 +1,46 @@
 [
   {
+    "script": "ts_nlplates",
+    "version": "1.1.4",
+    "date": "2026-11-28",
+    "status": "draft",
+    "highlights": [
+      "Alles instellen via de ingame configurator van ts_bridge (/tsconfig).",
+      "Kentekenloket plaatsen met de muis, met een medewerker (ped) bij het loket."
+    ],
+    "changes": [
+      "Nieuwe schakelaar Config.IngameConfig (standaard true). Bij de eerste start worden je waarden uit config/config.lua en config/webhooks.lua eenmalig overgenomen; de webhook-URL blijft in het bestand.",
+      "In het menu: kentekenformaat, spawnpatroon, NPC-platen, plaattextures, kentekenbewijs, bedrijfsnamen per job, het kentekenloket, taxi's en de Discord-opties.",
+      "Kentekenloket plaatsen, bekijken en verwijderen in het tabblad Locaties, inclusief kijkrichting. /kentekenpunt werkt nog steeds.",
+      "Medewerker bij het loket (standaard ig_bankman); model, marker en blip instelbaar en direct zichtbaar.",
+      "Een ongeldig kentekenformaat geeft een consolemelding en valt terug op A 111 AA in plaats van een fout.",
+      "Configversie 1.0.6 → 1.0.7. Geen SQL-wijziging. Vereist ts_bridge 1.3.3 voor /tsconfig."
+    ],
+    "files": [
+      "config/schema.json",
+      "config/config.lua",
+      "server/locations.lua",
+      "server/registration.lua",
+      "server/main.lua",
+      "client/registration.lua",
+      "client/plate_pattern.lua",
+      "client/main.lua",
+      "shared/plate_format.lua",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/INSTALLATIE.md"
+    ],
+    "instructions": [
+      "Download de update via https://portal.cfx.re/assets/granted-assets en bewaar config/config.lua en config/webhooks.lua.",
+      "Neem in je eigen config/config.lua over: Config.IngameConfig = true, Config.Version = '1.0.7' en in Config.Replacement ped = true, pedModel = 'ig_bankman' en marker = true.",
+      "Werk ts_bridge bij naar 1.3.3, vervang de volledige resourcemap en herstart ts_nlplates na ts_bridge.",
+      "Plaats het loket opnieuw via /tsconfig → Kentekens → Locaties (of /kentekenpunt), zodat de kijkrichting van de medewerker wordt opgeslagen."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_nlplates v1.1.4; goedgekeurd na test op de testserver op 28 november 2026."
+  },
+  {
     "script": "ts_scoreboard",
     "version": "1.0.0",
     "date": "2026-11-28",

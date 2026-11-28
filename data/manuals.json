@@ -62,7 +62,8 @@
       "OneSync, ESX, ox_lib, oxmysql, ox_inventory en ts_bridge.",
       "Voor betaalde kentekenbewijzen moet de ingestelde politierekening bestaan; de documentatie gebruikt society_police.",
       "JG Dealerships, JG Advanced Garages en MrNewbVehicleKeys zijn integraties en niet automatisch voor iedere server verplicht.",
-      "Herhaald controleren met ts_nlplates_check vereist ts_bridge 1.2.2 of nieuwer."
+      "Herhaald controleren met ts_nlplates_check vereist ts_bridge 1.2.2 of nieuwer.",
+      "Ingame instellen via /tsconfig en het loket plaatsen in het tabblad Locaties vereisen ts_bridge 1.3.3."
     ],
     "install": [
       "Plaats ts_nlplates als volledige resource, inclusief textures/, stream/, fxmanifest.lua en config/.",
@@ -74,13 +75,15 @@
       "Maak vóór het vervangen een back-up van de resource, configs en de database.",
       "Vervang de hele map; neem eigen waarden over in config/config.lua en webhookinstellingen in config/webhooks.lua.",
       "Oude opgeslagen kentekens met streepjes vereisen een afzonderlijke offline migratie; alleen Config.PlateFormat aanpassen zet geen opgeslagen voertuigen om.",
-      "Controleer de bestaande JG-/Sky-koppelingen en start de hele server opnieuw wanneer items of kentekens zijn gemigreerd."
+      "Controleer de bestaande JG-/Sky-koppelingen en start de hele server opnieuw wanneer items of kentekens zijn gemigreerd.",
+      "Vanaf 1.1.4: neem Config.IngameConfig = true over, zet Config.Version = '1.0.7' en voeg in Config.Replacement ped, pedModel en marker toe. Plaats daarna het loket opnieuw zodat de kijkrichting van de medewerker wordt opgeslagen."
     ],
     "verify": [
       "Controleer een nieuwe auto, garage en voertuigslot met hetzelfde kenteken.",
       "Open een dashboardkastje, bekijk/toon het kentekenbewijs en controleer de uitgifte.",
       "Controleer vervangingskosten en society_police, indien betaald uitgeven is ingeschakeld.",
-      "Voer ts_nlplates_check uit in de serverconsole en controleer de versiemelding via ts_bridge."
+      "Voer ts_nlplates_check uit in de serverconsole en controleer de versiemelding via ts_bridge.",
+      "Open /tsconfig → Kentekens → Locaties, plaats het loket met de muis en controleer dat de medewerker daar staat."
     ],
     "warnings": [
       "De optionele offline kentekenmigratie is een afzonderlijke resource en mag niet standaard worden ge-ensured.",

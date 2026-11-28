@@ -250,5 +250,8 @@
   },
   "ts_scoreboard@1.0.0": {
     "summary": "New: a scoreboard with an extended and a compact view, fully configurable through /tsconfig of ts_bridge 1.3.3. The extended view in the TroyScripts style shows your own logo, players, staff online, time, on-duty counts per job, businesses open/closed, heists with required police and a searchable player list with ID and ping. The compact view sits at the top right as a permanent HUD or on the key. Players can switch views and hide their info. Heists and jobs can be added in /tsconfig; staff is detected through ESX groups and ACE. Dutch and English."
+  },
+  "ts_nlplates@1.1.4": {
+    "summary": "Configure ts_nlplates in-game through /tsconfig of ts_bridge 1.3.3: plate format, spawn pattern, NPC plates, plate textures, registration document, company names per job, the plate counter, taxis and the Discord options. A Config.IngameConfig switch imports your values from config/config.lua and config/webhooks.lua once; the webhook URL stays in the file. Place, view and remove the plate counter with the mouse in the Locations tab, including heading, with a clerk ped (default ig_bankman) whose model, marker and blip are configurable. An invalid plate format now falls back to A 111 AA with a console message. Config version 1.0.6 → 1.0.7; no SQL changes."
   }
 }

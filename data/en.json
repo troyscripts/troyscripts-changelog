@@ -125,7 +125,8 @@
         "OneSync, ESX, ox_lib, oxmysql, ox_inventory and ts_bridge are required.",
         "For paid registration documents, the configured police society account must exist; the documentation uses society_police.",
         "JG Dealerships, JG Advanced Garages and MrNewbVehicleKeys are optional integrations and are not required for every server.",
-        "Repeated checks with ts_nlplates_check require ts_bridge 1.2.2 or newer."
+        "Repeated checks with ts_nlplates_check require ts_bridge 1.2.2 or newer.",
+        "In-game configuration through /tsconfig and placing the counter in the Locations tab require ts_bridge 1.3.3."
       ],
       "install": [
         "Place the full ts_nlplates resource, including textures/, stream/, fxmanifest.lua and config/.",
@@ -137,13 +138,15 @@
         "Back up the resource, configurations and database before replacing files.",
         "Replace the complete resource folder. Transfer your custom settings to config/config.lua and webhook settings to config/webhooks.lua.",
         "Existing saved license plates containing hyphens require a separate offline migration. Changing Config.PlateFormat alone does not modify stored vehicles.",
-        "Check existing JG/Sky integrations and restart the server if items or license plates have been migrated."
+        "Check existing JG/Sky integrations and restart the server if items or license plates have been migrated.",
+        "From 1.1.4: add Config.IngameConfig = true, set Config.Version = '1.0.7' and add ped, pedModel and marker to Config.Replacement. Then place the counter again so the clerk's heading is stored."
       ],
       "verify": [
         "Check that a newly created vehicle, garage and key system all use the same plate.",
         "Open a supported glovebox and view or show a registration document.",
         "If paid documents are enabled, verify replacement costs and the society_police account.",
-        "Run ts_nlplates_check in the server console and check the version message through ts_bridge."
+        "Run ts_nlplates_check in the server console and check the version message through ts_bridge.",
+        "Open /tsconfig → Plates → Locations, place the counter with the mouse and check that the clerk stands there."
       ],
       "warnings": [
         "The optional offline license plate migration is a separate resource and must not be started by default.",
@@ -152,7 +155,7 @@
       "preserve": [
         "config/config.lua",
         "config/webhooks.lua",
-        "database en geregistreerde kentekens"
+        "database and registered plates"
       ],
       "items": [
         "kentekenbewijs"

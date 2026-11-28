@@ -386,6 +386,11 @@
           "path": "config/webhooks.lua",
           "side": "server",
           "text": "Webhook settings for issuing and replacing registration documents."
+        },
+        {
+          "path": "config/schema.json",
+          "side": "gedeeld",
+          "text": "Describes the settings for the in-game configurator. Do not edit."
         }
       ],
       "groups": [
@@ -396,6 +401,11 @@
               "key": "Config.Version",
               "default": "'1.0.6'",
               "text": "Config schema. Only update after copying new fields."
+            },
+            {
+              "key": "Config.IngameConfig",
+              "default": "true",
+              "text": "true = configure everything through /tsconfig of ts_bridge (1.3.3+), including the config/webhooks.lua options except the URL; values are imported once on first start. false = files only."
             },
             {
               "key": "Config.VersionCheck",
@@ -516,6 +526,11 @@
               "key": "Config.Replacement.blip / label",
               "default": "true / 'Kentekenloket'",
               "text": "Map blip and its name."
+            },
+            {
+              "key": "Config.Replacement.ped / pedModel / marker",
+              "default": "true / 'ig_bankman' / true",
+              "text": "Clerk (ped) at the counter, its model and the green marker. Place the counter itself with /kentekenpunt or in /tsconfig → Locations."
             }
           ]
         },

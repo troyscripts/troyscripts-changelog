@@ -386,6 +386,11 @@
           "path": "config/webhooks.lua",
           "side": "server",
           "text": "Webhook-instellingen voor uitgifte en vervanging van kentekenbewijzen."
+        },
+        {
+          "path": "config/schema.json",
+          "side": "gedeeld",
+          "text": "Beschrijft de instellingen voor de ingame configurator. Niet aanpassen."
         }
       ],
       "groups": [
@@ -396,6 +401,11 @@
               "key": "Config.Version",
               "default": "'1.0.6'",
               "text": "Configschema. Alleen bijwerken na het overnemen van nieuwe velden."
+            },
+            {
+              "key": "Config.IngameConfig",
+              "default": "true",
+              "text": "true = alles instellen via /tsconfig van ts_bridge (1.3.3+), ook de opties uit config/webhooks.lua behalve de URL; bij de eerste start worden de waarden eenmalig overgenomen. false = alleen de bestanden."
             },
             {
               "key": "Config.VersionCheck",
@@ -516,6 +526,11 @@
               "key": "Config.Replacement.blip / label",
               "default": "true / 'Kentekenloket'",
               "text": "Blip op de kaart en de naam ervan."
+            },
+            {
+              "key": "Config.Replacement.ped / pedModel / marker",
+              "default": "true / 'ig_bankman' / true",
+              "text": "Medewerker (ped) bij het loket, het model en de groene marker. Het loket zelf plaats je met /kentekenpunt of in /tsconfig → Locaties."
             }
           ]
         },
