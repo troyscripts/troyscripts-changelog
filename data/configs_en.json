@@ -1630,15 +1630,25 @@
       "intro": "Rate, fines and which accounts receive the money. The company accounts themselves are set in ts_bridge (SocietyAccounts).",
       "files": [
         {
-          "path": "config.lua",
-          "side": "gedeeld",
-          "text": "All settings."
+          "path": "config/config.lua",
+          "side": "server",
+          "text": "All settings (server only). Also configurable through /tsconfig."
+        },
+        {
+          "path": "config/schema.json",
+          "side": "server",
+          "text": "Describes the settings for the in-game configurator. Do not edit."
         }
       ],
       "groups": [
         {
           "title": "Parking and fines",
           "options": [
+            {
+              "key": "IngameConfig",
+              "default": "true",
+              "text": "true = configure everything through /tsconfig of ts_bridge (1.3.3+); values are imported once on first start. false = config/config.lua only. Write it with a capital I."
+            },
             {
               "key": "centsPerMinute",
               "default": "250",
@@ -1668,6 +1678,11 @@
               "key": "evidenceRadius",
               "default": "8",
               "text": "Maximum distance in meters between officer and vehicle when fining."
+            },
+            {
+              "key": "fakePlateCheck",
+              "default": "true",
+              "text": "Detect fake plates (sky_mechanicjob) and tow them (jg-advancedgarages). Without those scripts the app works as before."
             },
             {
               "key": "versionCheck",

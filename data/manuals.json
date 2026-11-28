@@ -482,22 +482,24 @@
     "install": [
       "Plaats ts_parkeerapp als eigen resource en importeer sql/install.sql in dezelfde MariaDB-database als ESX/Sky Phone.",
       "Test de bestaande camerafoto- en galerij-upload in Sky Phone voordat je de parkeerapp gebruikt.",
-      "Configureer brandweerrekening, politiebanen, tarieven en boetebetalingen in config.lua.",
+      "Configureer brandweerrekening, politiebanen, tarieven en boetebetalingen in config/config.lua of via /tsconfig → Parkeerapp.",
       "Start de parkeerapp nadat oxmysql, ox_lib, ts_bridge en sky_phone actief zijn."
     ],
     "update": [
-      "Maak een databaseback-up en bewaar config.lua en bestaande parkeersessies.",
+      "Maak een databaseback-up en bewaar je config en bestaande parkeersessies.",
       "Vervang de scriptbestanden en neem eigen bedragen, politiebanen, bank- en brandweerinstellingen over.",
       "Verwijder geen sessies of openstaande betalingen tijdens de update.",
       "Neem eventueel de nieuwe regel versionCheck = true over in config.lua; ontbreekt die, dan staat de versiecontrole aan.",
-      "Neem vanaf 1.1.0 de regels configVersion = '1.1.0' en fakePlateCheck = true over in je eigen config.lua; bij een verouderde config meldt de console het configschema."
+      "Neem vanaf 1.1.0 de regels configVersion = '1.1.0' en fakePlateCheck = true over in je eigen config.lua; bij een verouderde config meldt de console het configschema.",
+      "Vanaf 1.2.0: de config staat in config/config.lua. Verplaats je eigen config.lua daarheen en neem configVersion = '1.2.0' en IngameConfig = true over. Voor /tsconfig is ts_bridge 1.3.3 nodig."
     ],
     "verify": [
       "Test een parkeersessie van een minuut met een bankafschrijving en bijschrijving aan brandweer.",
       "Controleer politiecontrole, camerafoto, GPS en boete met een tweede speler.",
       "Test herstarten met een actieve of nog onbetaalde parkeersessie.",
       "Controleer in de serverconsole de versiemelding via ts_bridge.",
-      "Valse kentekens: controleer als agent naast een voertuig met vals kenteken dat de app het echte kenteken toont en de boete blokkeert, en dat Voertuig wegslepen het JG-inbeslagnameformulier opent."
+      "Valse kentekens: controleer als agent naast een voertuig met vals kenteken dat de app het echte kenteken toont en de boete blokkeert, en dat Voertuig wegslepen het JG-inbeslagnameformulier opent.",
+      "Open /tsconfig → Parkeerapp, verander het tarief en controleer het bedrag bij een nieuwe parkeersessie."
     ],
     "warnings": [
       "Het script maakt boetes binnen de eigen app; voeg niet automatisch een tweede Apex Billing-factuur toe.",
@@ -505,7 +507,7 @@
       "Sky Phone beheert de bestaande media-upload; plaats geen geheime FiveManage-sleutel op deze site."
     ],
     "preserve": [
-      "config.lua",
+      "config/config.lua",
       "MariaDB-parkeertabellen en openstaande betalingen"
     ]
   },
