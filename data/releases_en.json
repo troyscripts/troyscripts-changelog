@@ -1,4 +1,7 @@
 {
+  "tgc_bot@3.8.9": {
+    "summary": "The AI chat now knows the TroyScripts: mention a script (for example keycard, ts_bridge or Dutch plates) and the bot answers with the latest version, changes and update instructions from this site, including a link to the script page. Asking \"which scripts are there?\" makes the bot post a fixed list per category with versions and links straight from this site, without the AI. Follow-up questions reuse the script from the previous message. If the site is unreachable, the AI does not invent scripts but refers to the site, and the console logs AI-chat [SCRIPTINFO_UNAVAILABLE] once. Endlessly repeating AI answers are no longer posted. New setting AIChat.ScriptInfo (default yes). No slash command, database or dependency changes."
+  },
   "tgc_bot@3.8.8": {
     "summary": "Version check via the site: the bot now compares its version with the version list on this site (api/versions.json, key tgc_bot) instead of GitHub releases, which always failed because the source repository is private. The console reports whether the bot is up to date and links to the changelog when a newer version is available. config/updates.js now uses Source and ScriptId; GITHUB_REPOSITORY in .env is no longer used. No database changes."
   },
