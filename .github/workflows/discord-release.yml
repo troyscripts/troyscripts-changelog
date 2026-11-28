@@ -1,0 +1,45 @@
+name: Release aankondigen in Discord
+
+# Handmatig: Actions > Release aankondigen in Discord > Run workflow.
+# Stuurt het releasebericht van een gepubliceerde versie naar het updatekanaal, bijvoorbeeld voor een nieuw
+# script (dat de automatische melding bewust overslaat) of om een gemist bericht opnieuw te versturen.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Script-id, bijvoorbeeld ts_scoreboard'
+        required: true
+        type: string
+      version:
+        description: 'Versie, bijvoorbeeld 1.0.0'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: troyscripts-discord-release
+  cancel-in-progress: false
+
+jobs:
+  aankondigen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository ophalen
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Node.js installeren
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Releasebericht versturen
+        env:
+          DISCORD_UPDATES_WEBHOOK: ${{ secrets.DISCORD_UPDATES_WEBHOOK }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          SCRIPT_ID: ${{ inputs.script }}
+          VERSION: ${{ inputs.version }}
+        run: node scripts/announce_release.mjs "$SCRIPT_ID" "$VERSION"
