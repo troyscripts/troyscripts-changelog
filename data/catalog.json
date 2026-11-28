@@ -94,5 +94,13 @@
     "category": "Discord-bot",
     "initialVersion": "3.8.4",
     "description": "Discord-bot voor tickets, moderatie, economie, Twitch- en YouTube-meldingen en de centrale hub."
+  },
+  {
+    "id": "ts_scoreboard",
+    "name": "Scoreboard",
+    "icon": "📋",
+    "category": "Gameplay",
+    "initialVersion": "1.0.0",
+    "description": "Scoreboard met uitgebreide en compacte weergave, volledig in te stellen via /tsconfig."
   }
 ]

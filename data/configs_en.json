@@ -2389,6 +2389,163 @@
           ]
         }
       ]
+    },
+    "ts_scoreboard": {
+      "intro": "Everything can be configured through /tsconfig → Scoreboard; config.lua is the starting point.",
+      "files": [
+        {
+          "path": "config/config.lua",
+          "side": "gedeeld",
+          "text": "All settings."
+        },
+        {
+          "path": "config/schema.json",
+          "side": "gedeeld",
+          "text": "Describes the settings for the in-game configurator. Do not edit."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Display",
+          "options": [
+            {
+              "key": "Config.IngameConfig",
+              "default": "true",
+              "text": "true = configure everything through /tsconfig of ts_bridge (1.3.3+); config.lua values are imported once on first start. false = config.lua only."
+            },
+            {
+              "key": "Config.Locale",
+              "default": "'nl'",
+              "text": "Language: 'nl' or 'en'. Texts are in locales/."
+            },
+            {
+              "key": "Config.Variant",
+              "default": "'extended'",
+              "text": "Default view: 'extended' (full screen) or 'compact' (top right)."
+            },
+            {
+              "key": "Config.AllowPlayerSwitch",
+              "default": "true",
+              "text": "Players may switch with the button or /scoreboardweergave; their choice is remembered."
+            },
+            {
+              "key": "Config.Key",
+              "default": "'F11'",
+              "text": "Default key; players can change it in the GTA key bindings. Changing it needs a restart."
+            },
+            {
+              "key": "Config.KeyMode",
+              "default": "'toggle'",
+              "text": "'toggle' = press opens and closes (with mouse), 'hold' = visible while held."
+            },
+            {
+              "key": "Config.CompactMode",
+              "default": "'key'",
+              "text": "Compact view: 'key' = with the key, 'hud' = always visible (key hides)."
+            }
+          ]
+        },
+        {
+          "title": "Header",
+          "options": [
+            {
+              "key": "Config.ServerName / Subtitle",
+              "default": "'Gemert RP V2'",
+              "text": "Server name and subtitle at the top."
+            },
+            {
+              "key": "Config.LogoImage",
+              "default": "''",
+              "text": "Own logo: choose an image in /tsconfig (resized to 256 px) or an https link. Empty = the icon."
+            },
+            {
+              "key": "Config.LogoIcon",
+              "default": "'city'",
+              "text": "Font Awesome icon when there is no image."
+            },
+            {
+              "key": "Config.AccentColor",
+              "default": "'#3ce4e6'",
+              "text": "Accent colour."
+            },
+            {
+              "key": "Config.TimeMode",
+              "default": "'real'",
+              "text": "'real' = real time, 'game' = game time, 'off' = hide."
+            }
+          ]
+        },
+        {
+          "title": "Sections and compact view",
+          "options": [
+            {
+              "key": "Config.ShowJobs / ShowStaff / ShowRobberies",
+              "default": "true",
+              "text": "Show on-duty counts, staff online and heists."
+            },
+            {
+              "key": "Config.ShowBusinesses / ShowPlayers",
+              "default": "true",
+              "text": "Businesses open/closed and the player list (extended view only)."
+            },
+            {
+              "key": "Config.ShowPing / ShowIds / AllowHideInfo",
+              "default": "true",
+              "text": "Ping, player ID and the \"Hide my info\" button."
+            },
+            {
+              "key": "Config.UseRpNames",
+              "default": "false",
+              "text": "true = ESX character name, false = FiveM name."
+            },
+            {
+              "key": "Config.CompactTop / CompactRight / CompactWidth / Scale",
+              "default": "20 / 20 / 280 / 1.0",
+              "text": "Position and width of the compact view and the scale of both views."
+            }
+          ]
+        },
+        {
+          "title": "Jobs, heists and staff",
+          "options": [
+            {
+              "key": "Config.Jobs",
+              "default": "{ { job, label, icon, count, business, min } }",
+              "text": "Per ESX job: show the on-duty count and/or show as a business open/closed (open from min)."
+            },
+            {
+              "key": "Config.PoliceJobs",
+              "default": "{ police = true }",
+              "text": "Jobs that count as police for the heists."
+            },
+            {
+              "key": "Config.Robberies",
+              "default": "{ { label, icon, police } }",
+              "text": "Heists with the required police on duty. In /tsconfig add your own with + Add."
+            },
+            {
+              "key": "Config.StaffGroups / StaffAce",
+              "default": "{ admin, superadmin, mod } / 'ts_scoreboard.staff'",
+              "text": "ESX groups and ACE counting as staff."
+            },
+            {
+              "key": "Config.UpdateInterval",
+              "default": "5",
+              "text": "Seconds between data updates."
+            }
+          ]
+        }
+      ],
+      "webhooks": null,
+      "aces": {
+        "intro": "Optional: staff through ACE instead of (or next to) ESX groups.",
+        "lines": [
+          {
+            "line": "add_ace group.admin ts_scoreboard.staff allow",
+            "text": "Counts this group as staff online."
+          }
+        ]
+      }
     }
   }
 }

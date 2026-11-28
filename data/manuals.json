@@ -550,5 +550,42 @@
       "uploads/logs/back-ups",
       "eigen hubgegevens"
     ]
+  },
+  "ts_scoreboard": {
+    "type": "fivem",
+    "summary": "Scoreboard met spelers, staff, aantallen in dienst, heists met benodigde politie, open bedrijven en een spelerslijst.",
+    "providers": [
+      "ox_lib"
+    ],
+    "needs": [
+      "ts_bridge"
+    ],
+    "onesync": false,
+    "requirements": [
+      "ts_bridge 1.3.3 of nieuwer en ox_lib (via ts_bridge).",
+      "ESX voor beroepen, staffgroepen en personagenamen. Geen SQL of inventory nodig."
+    ],
+    "install": [
+      "Installeer de volledige map ts_scoreboard, inclusief config/, html/ en locales/.",
+      "Start ox_lib, es_extended en ts_bridge vóór ts_scoreboard.",
+      "Zet een ander scoreboard op F11 uit of kies een andere toets in Config.Key.",
+      "Stel servernaam, logo, beroepen, heists met benodigde politie en staffgroepen in via /tsconfig → Scoreboard."
+    ],
+    "update": [
+      "Bewaar config/config.lua en eigen teksten in locales/.",
+      "Vervang de volledige map en herstart ts_scoreboard. Ingame instellingen blijven bewaard in ts_bridge."
+    ],
+    "verify": [
+      "Druk op F11: controleer aantallen, heists, bedrijven, zoeken en Verberg mijn info met een tweede speler.",
+      "Klik op Compact en controleer het paneel rechtsboven.",
+      "Upload een logo in /tsconfig → Scoreboard en controleer het in het scoreboard."
+    ],
+    "warnings": [
+      "De iconen komen van Font Awesome via internet; zonder internet op de client ontbreken alleen de iconen."
+    ],
+    "preserve": [
+      "config/config.lua",
+      "locales/ bij eigen vertalingen"
+    ]
   }
 }

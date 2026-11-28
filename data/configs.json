@@ -2389,6 +2389,163 @@
           ]
         }
       ]
+    },
+    "ts_scoreboard": {
+      "intro": "Alles is in te stellen via /tsconfig → Scoreboard; config.lua is de beginstand.",
+      "files": [
+        {
+          "path": "config/config.lua",
+          "side": "gedeeld",
+          "text": "Alle instellingen."
+        },
+        {
+          "path": "config/schema.json",
+          "side": "gedeeld",
+          "text": "Beschrijft de instellingen voor de ingame configurator. Niet aanpassen."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Weergave",
+          "options": [
+            {
+              "key": "Config.IngameConfig",
+              "default": "true",
+              "text": "true = alles instellen via /tsconfig van ts_bridge (1.3.3+); bij de eerste start worden de waarden uit config.lua eenmalig overgenomen. false = alleen config.lua."
+            },
+            {
+              "key": "Config.Locale",
+              "default": "'nl'",
+              "text": "Taal: 'nl' of 'en'. Teksten staan in locales/."
+            },
+            {
+              "key": "Config.Variant",
+              "default": "'extended'",
+              "text": "Standaardweergave: 'extended' (groot scherm) of 'compact' (rechtsboven)."
+            },
+            {
+              "key": "Config.AllowPlayerSwitch",
+              "default": "true",
+              "text": "Spelers mogen zelf wisselen met de knop of /scoreboardweergave; hun keuze wordt onthouden."
+            },
+            {
+              "key": "Config.Key",
+              "default": "'F11'",
+              "text": "Standaardtoets; spelers kunnen hem wijzigen in de GTA-toetsinstellingen. Wijzigen vraagt een herstart."
+            },
+            {
+              "key": "Config.KeyMode",
+              "default": "'toggle'",
+              "text": "'toggle' = drukken opent en sluit (met muis), 'hold' = zichtbaar zolang je de toets indrukt."
+            },
+            {
+              "key": "Config.CompactMode",
+              "default": "'key'",
+              "text": "Compacte versie: 'key' = met de toets, 'hud' = altijd zichtbaar (toets verbergt)."
+            }
+          ]
+        },
+        {
+          "title": "Kop",
+          "options": [
+            {
+              "key": "Config.ServerName / Subtitle",
+              "default": "'Gemert RP V2'",
+              "text": "Servernaam en ondertitel bovenaan."
+            },
+            {
+              "key": "Config.LogoImage",
+              "default": "''",
+              "text": "Eigen logo: in /tsconfig een afbeelding kiezen (verkleind tot 256 px) of een https-link. Leeg = het icoon."
+            },
+            {
+              "key": "Config.LogoIcon",
+              "default": "'city'",
+              "text": "Font Awesome-icoon als er geen afbeelding is."
+            },
+            {
+              "key": "Config.AccentColor",
+              "default": "'#3ce4e6'",
+              "text": "Accentkleur."
+            },
+            {
+              "key": "Config.TimeMode",
+              "default": "'real'",
+              "text": "'real' = echte tijd, 'game' = GTA-tijd, 'off' = verbergen."
+            }
+          ]
+        },
+        {
+          "title": "Onderdelen en compacte versie",
+          "options": [
+            {
+              "key": "Config.ShowJobs / ShowStaff / ShowRobberies",
+              "default": "true",
+              "text": "Aantallen in dienst, staff online en heists tonen."
+            },
+            {
+              "key": "Config.ShowBusinesses / ShowPlayers",
+              "default": "true",
+              "text": "Bedrijven open/dicht en de spelerslijst (alleen in de uitgebreide versie)."
+            },
+            {
+              "key": "Config.ShowPing / ShowIds / AllowHideInfo",
+              "default": "true",
+              "text": "Ping, speler-ID en de knop \"Verberg mijn info\"."
+            },
+            {
+              "key": "Config.UseRpNames",
+              "default": "false",
+              "text": "true = ESX-personagenaam, false = FiveM-naam."
+            },
+            {
+              "key": "Config.CompactTop / CompactRight / CompactWidth / Scale",
+              "default": "20 / 20 / 280 / 1.0",
+              "text": "Positie en breedte van de compacte versie en de schaal van beide versies."
+            }
+          ]
+        },
+        {
+          "title": "Beroepen, heists en staff",
+          "options": [
+            {
+              "key": "Config.Jobs",
+              "default": "{ { job, label, icon, count, business, min } }",
+              "text": "Per ESX-job: aantal in dienst tonen en/of als bedrijf open/dicht tonen (open vanaf min)."
+            },
+            {
+              "key": "Config.PoliceJobs",
+              "default": "{ police = true }",
+              "text": "Jobs die als politie tellen voor de heists."
+            },
+            {
+              "key": "Config.Robberies",
+              "default": "{ { label, icon, police } }",
+              "text": "Heists met de benodigde politie in dienst. In /tsconfig voeg je er zelf toe met + Toevoegen."
+            },
+            {
+              "key": "Config.StaffGroups / StaffAce",
+              "default": "{ admin, superadmin, mod } / 'ts_scoreboard.staff'",
+              "text": "ESX-groepen en ACE die als staff tellen."
+            },
+            {
+              "key": "Config.UpdateInterval",
+              "default": "5",
+              "text": "Seconden tussen updates van de gegevens."
+            }
+          ]
+        }
+      ],
+      "webhooks": null,
+      "aces": {
+        "intro": "Optioneel: staff via ACE in plaats van (of naast) ESX-groepen.",
+        "lines": [
+          {
+            "line": "add_ace group.admin ts_scoreboard.staff allow",
+            "text": "Telt deze groep als staff online."
+          }
+        ]
+      }
     }
   }
 }

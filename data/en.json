@@ -47,6 +47,10 @@
     "tgc_bot": [
       "Troy's Game Community Bot",
       "Discord bot for tickets, moderation, economy, Twitch and YouTube notifications, and the central hub."
+    ],
+    "ts_scoreboard": [
+      "Scoreboard",
+      "Scoreboard with an extended and a compact view, fully configurable through /tsconfig."
     ]
   },
   "categories": {
@@ -608,6 +612,43 @@
         "SQLite-database",
         "uploads/logs/back-ups",
         "eigen hubgegevens"
+      ]
+    },
+    "ts_scoreboard": {
+      "type": "fivem",
+      "summary": "Scoreboard with players, staff, on-duty counts, heists with required police, open businesses and a player list.",
+      "providers": [
+        "ox_lib"
+      ],
+      "needs": [
+        "ts_bridge"
+      ],
+      "onesync": false,
+      "requirements": [
+        "ts_bridge 1.3.3 or newer and ox_lib (through ts_bridge).",
+        "ESX for jobs, staff groups and character names. No SQL or inventory required."
+      ],
+      "install": [
+        "Install the full ts_scoreboard folder, including config/, html/ and locales/.",
+        "Start ox_lib, es_extended and ts_bridge before ts_scoreboard.",
+        "Turn off any other scoreboard on F11 or choose another key in Config.Key.",
+        "Configure server name, logo, jobs, heists with required police and staff groups through /tsconfig → Scoreboard."
+      ],
+      "update": [
+        "Keep config/config.lua and your own texts in locales/.",
+        "Replace the full folder and restart ts_scoreboard. In-game settings are kept in ts_bridge."
+      ],
+      "verify": [
+        "Press F11: check counts, heists, businesses, search and Hide my info with a second player.",
+        "Click Compact and check the panel at the top right.",
+        "Upload a logo in /tsconfig → Scoreboard and check it on the scoreboard."
+      ],
+      "warnings": [
+        "Icons load from Font Awesome over the internet; without internet on the client only the icons are missing."
+      ],
+      "preserve": [
+        "config/config.lua",
+        "locales/ if you customised texts"
       ]
     }
   }
