@@ -1,5 +1,46 @@
 [
   {
+    "script": "ts_flatbed",
+    "version": "1.1.0",
+    "date": "2026-11-29",
+    "status": "draft",
+    "highlights": [
+      "Rijplaten en laadbak afstellen met muis en toetsenbord, met een live voorbeeld.",
+      "Engels als taalkeuze."
+    ],
+    "changes": [
+      "/flatbedafstellen opent een live afstelmodus: een doorzichtige rijplaat en gekleurde markers op de laadbak (rood achterrand, groen laadpositie, blauw voorrand) bewegen direct mee.",
+      "Bediening: ↑/↓ waarde kiezen, scroll of ←/→ aanpassen, rechtermuisknop vasthouden en muis op/neer om vloeiend te schuiven, Shift fijn en Ctrl grof, R terugzetten, E exacte waarden invullen, Enter opslaan en Backspace annuleren.",
+      "Opslaan gebruikt dezelfde rechten (ts_flatbed.admin) en controle als voorheen; calibration.json blijft geldig.",
+      "Engels via Config.Locale = 'en' (ook in /tsconfig). Alle meldingen, menu's en de afstelmodus staan in locales/nl.lua en locales/en.lua en zijn aan te passen.",
+      "Configversie 1.1.3 → 1.1.4."
+    ],
+    "files": [
+      "client/main.lua",
+      "client/wheellift.lua",
+      "server/main.lua",
+      "server/update_check.lua",
+      "shared/locale.lua",
+      "shared/bridge.lua",
+      "shared/config_version.lua",
+      "shared/math.lua",
+      "locales/nl.lua",
+      "locales/en.lua",
+      "config.lua",
+      "schema.json",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md"
+    ],
+    "instructions": [
+      "Download de update via https://portal.cfx.re/assets/granted-assets en bewaar config.lua en calibration.json.",
+      "Neem in je eigen config.lua over: Config.Locale = 'nl' en zet Config.Version = '1.1.4'.",
+      "Vervang de volledige resourcemap, inclusief locales/ en shared/locale.lua, en herstart ts_flatbed na ts_bridge.",
+      "Test /flatbedafstellen naast de flatbed en plaats daarna de rijplaten."
+    ],
+    "sourceNote": "Gebaseerd op README.md van ts_flatbed v1.1.0; goedgekeurd na test op de testserver op 29 november 2026."
+  },
+  {
     "script": "ts_scoreboard",
     "version": "1.1.0",
     "date": "2026-11-29",

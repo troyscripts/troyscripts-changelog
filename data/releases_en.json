@@ -268,5 +268,8 @@
   },
   "ts_scoreboard@1.1.0": {
     "summary": "Player IDs above heads while the scoreboard is opened with the key, in both the extended and compact view; a player who is talking gets an ID in the accent colour. Configurable in /tsconfig: on/off, range, not through walls and your own ID; no IDs with the compact view as a permanent HUD. Your own ID is now shown as a \"Your ID\" tile in the extended view and in the compact header. The extended header wraps when space is tight so the server name stays readable. Config schema 1.0.0 → 1.1.0."
+  },
+  "ts_flatbed@1.1.0": {
+    "summary": "/flatbedafstellen now opens a live calibration mode: a transparent ramp and coloured markers on the deck (red rear edge, green loading position, blue front edge) move as you adjust. ↑/↓ choose a value, scroll or ←/→ adjust, hold right mouse and move the mouse to slide smoothly, Shift for fine and Ctrl for coarse steps, R resets, E opens exact input, Enter saves and Backspace cancels. Saving uses the same permissions and checks; calibration.json stays valid. English is available with Config.Locale = 'en' (also in /tsconfig); all texts are in locales/. Config version 1.1.3 → 1.1.4."
   }
 }

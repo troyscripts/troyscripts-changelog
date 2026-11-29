@@ -664,7 +664,7 @@
         {
           "path": "calibration.json",
           "side": "server",
-          "text": "Created automatically by /flatbedafstellen. Keep this file when updating."
+          "text": "Created by /flatbedafstellen (calibration with mouse and keyboard). Keep this file when updating."
         }
       ],
       "groups": [
@@ -675,6 +675,11 @@
               "key": "Config.IngameConfig",
               "default": "true",
               "text": "true = configure through /tsconfig of ts_bridge (1.3.0+); config.lua values are imported once on first start. Jobs, UseAce, Timing, SpeedLimits and Alignment always stay in config.lua. false = config.lua only."
+            },
+            {
+              "key": "Config.Locale",
+              "default": "'nl'",
+              "text": "Language: 'nl' or 'en'. Texts are in locales/."
             },
             {
               "key": "Config.Models",
@@ -800,7 +805,7 @@
         "lines": [
           {
             "line": "add_ace group.admin ts_flatbed.admin allow",
-            "text": "Admins may use /flatbedafstellen."
+            "text": "Admins may use /flatbedafstellen (calibration with mouse and keyboard) and /flatbedmeten."
           },
           {
             "line": "add_ace group.mechanic ts_flatbed.use allow",

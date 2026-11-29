@@ -664,7 +664,7 @@
         {
           "path": "calibration.json",
           "side": "server",
-          "text": "Wordt automatisch gemaakt door /flatbedafstellen. Bewaar dit bestand bij updates."
+          "text": "Wordt gemaakt door /flatbedafstellen (afstellen met muis en toetsenbord). Bewaar dit bestand bij updates."
         }
       ],
       "groups": [
@@ -675,6 +675,11 @@
               "key": "Config.IngameConfig",
               "default": "true",
               "text": "true = instellen via /tsconfig van ts_bridge (1.3.0+); bij de eerste start worden de waarden uit config.lua eenmalig overgenomen. Jobs, UseAce, Timing, SpeedLimits en Alignment blijven altijd in config.lua. false = alleen config.lua."
+            },
+            {
+              "key": "Config.Locale",
+              "default": "'nl'",
+              "text": "Taal: 'nl' of 'en'. Teksten staan in locales/."
             },
             {
               "key": "Config.Models",
@@ -800,7 +805,7 @@
         "lines": [
           {
             "line": "add_ace group.admin ts_flatbed.admin allow",
-            "text": "Admins mogen /flatbedafstellen gebruiken."
+            "text": "Admins mogen /flatbedafstellen (afstellen met muis en toetsenbord) en /flatbedmeten gebruiken."
           },
           {
             "line": "add_ace group.mechanic ts_flatbed.use allow",
