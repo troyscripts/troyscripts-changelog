@@ -1,6 +1,33 @@
 [
   {
     "script": "tgc_bot",
+    "version": "3.9.0",
+    "date": "2026-11-29",
+    "status": "published",
+    "highlights": [
+      "Nieuwe chatbrug: koppel een Nederlandstalig en een Engelstalig kanaal. Elk bericht verschijnt automatisch vertaald in het andere kanaal, zodat iedereen in de eigen taal kan lezen en schrijven.",
+      "De vertaalde kopie staat er met de naam en profielfoto van de schrijver en een vlaggetje (🇳🇱 of 🇬🇧) voor de oorspronkelijke taal."
+    ],
+    "changes": [
+      "Vertalen gaat via de bestaande Groq-koppeling (GROQ_API_KEY); de kopie wordt via een webhook geplaatst.",
+      "Mentions, kanaal- en rolvermeldingen, eigen emoji, links en code worden nooit vertaald. De kopie pingt niemand opnieuw.",
+      "Replies linken naar het juiste bericht in het andere kanaal. Bewerken werkt de kopie bij; een verwijderd origineel verwijdert ook de kopie. Bijlagen tot 8 MB gaan mee, grotere als link.",
+      "Lukt vertalen niet (geen sleutel, limiet of storing), dan wordt het bericht onvertaald doorgezet met een korte melding; de console meldt Chatbrug [code] maximaal één keer per uur.",
+      "Nieuwe instellingen ChatBridge.Enabled (standaard nee), ChatBridge.ChannelNL en ChatBridge.ChannelEN.",
+      "Nieuwe databasetabel chat_bridge_messages wordt automatisch aangemaakt (koppeling origineel ↔ kopie, 14 dagen bewaard)."
+    ],
+    "files": [],
+    "instructions": [
+      "Neem de volledige release over (inclusief services/chatBridge.js en database/chatBridge.js) en voer npm ci uit.",
+      "Geen npm run deploy nodig: er zijn geen nieuwe of gewijzigde slashcommands.",
+      "Geef de bot in beide kanalen het recht Webhooks beheren.",
+      "Instellen: /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl, daarna ChatBridge.ChannelEN waarde:#chat-en en ChatBridge.Enabled waarde:ja.",
+      "Geen nieuwe dependencies; de nieuwe databasetabel wordt automatisch aangemaakt."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v3.9.0; getest op de testserver."
+  },
+  {
+    "script": "tgc_bot",
     "version": "3.8.9",
     "date": "2026-11-28",
     "status": "published",

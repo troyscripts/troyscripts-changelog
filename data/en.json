@@ -576,7 +576,7 @@
     },
     "tgc_bot": {
       "type": "bot",
-      "summary": "Discord bot for ticketing, economy, notifications, moderation with warning management, a suggestion box, reminders, temporary voice channels, radio and the central hub.",
+      "summary": "Discord bot for ticketing, economy, notifications, moderation with warning management, a suggestion box, reminders, temporary voice channels, a translated NL ↔ EN chat bridge, radio and the central hub.",
       "providers": [],
       "needs": [],
       "onesync": false,
@@ -584,7 +584,7 @@
         "Node.js 24.x on existing bot hosting, a Discord application and your own bot token.",
         "Complete bot files, including package.json and package-lock.json.",
         "Persistent storage for the SQLite database, logs and backups. Node.js 22 is no longer supported.",
-        "Bot permissions for the optional features: Manage Channels and Move Members (temporary voice channels), Create Public Threads in the suggestion channel and Moderate Members/Kick Members (warning escalation)."
+        "Bot permissions for the optional features: Manage Channels and Move Members (temporary voice channels), Create Public Threads in the suggestion channel, Moderate Members/Kick Members (warning escalation) and Manage Webhooks in both chat bridge channels."
       ],
       "install": [
         "Create your application in the Discord Developer Portal, enable required gateway intents and grant appropriate role permissions.",
@@ -595,7 +595,8 @@
         "Optional – suggestion box: /config instellen instelling:Suggestions.Channel waarde:#ideas, then set Suggestions.Enabled to ja. Members post ideas with /suggestie; staff review them with the buttons below each idea.",
         "Optional – temporary voice channels: create a voice channel such as \"➕ Create channel\", set it with /config instellen instelling:TempVoice.CreateChannel and set TempVoice.Enabled to ja. Members manage their channel with /voice naam, limiet, slot and overnemen.",
         "Reminders (/herinner nieuw, lijst, verwijderen) are enabled by default; set the maximum per member with Reminders.MaxPerUser.",
-        "Optional – automatic warning escalation: set Warnings.Escalation to ja and choose Warnings.TimeoutAt, Warnings.TimeoutMinutes and Warnings.KickAt. Staff revoke warnings with /warnings verwijderen or /warnings wissen."
+        "Optional – automatic warning escalation: set Warnings.Escalation to ja and choose Warnings.TimeoutAt, Warnings.TimeoutMinutes and Warnings.KickAt. Staff revoke warnings with /warnings verwijderen or /warnings wissen.",
+        "Optional – NL ↔ EN chat bridge: give the bot Manage Webhooks in both channels, set /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl and ChatBridge.ChannelEN waarde:#chat-en, then set ChatBridge.Enabled to ja. Requires GROQ_API_KEY in .env."
       ],
       "update": [
         "Stop the central hub and connected bots. Back up the database, .env, uploads and custom settings.",
@@ -608,12 +609,14 @@
         "Test tickets, notifications and hub communication in a test Discord server.",
         "Test radio playback after updating FFmpeg or voice dependencies.",
         "After configuring, test the suggestion box (/suggestie), a reminder (/herinner nieuw wanneer:2m) and creating and cleaning up a temporary voice channel.",
-        "Check that the console shows the version checker reporting \"is actueel\" (version list from the site)."
+        "Check that the console shows the version checker reporting \"is actueel\" (version list from the site).",
+        "Test the chat bridge: send, reply to, edit and delete a message in the NL channel and check the translated copy in the EN channel (and vice versa)."
       ],
       "warnings": [
         "This is a standalone Discord bot, not a FiveM resource. Do not add an ensure line to server.cfg.",
         "Never upload TOKEN, .env, databases or other private files to the public changelog website.",
-        "Temporary voice channels require the bot permissions Manage Channels and Move Members; without them no channels are created."
+        "Temporary voice channels require the bot permissions Manage Channels and Move Members; without them no channels are created.",
+        "Every chat bridge message is one Groq request; a busy chat reaches the Groq usage limit sooner. Messages are then forwarded untranslated."
       ],
       "preserve": [
         ".env",

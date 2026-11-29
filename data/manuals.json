@@ -513,7 +513,7 @@
   },
   "tgc_bot": {
     "type": "bot",
-    "summary": "Discord-bot voor tickets, economie, meldingen, moderatie met waarschuwingenbeheer, ideeënbus, herinneringen, tijdelijke spraakkanalen, radio en centrale hub.",
+    "summary": "Discord-bot voor tickets, economie, meldingen, moderatie met waarschuwingenbeheer, ideeënbus, herinneringen, tijdelijke spraakkanalen, een vertaalde chatbrug NL ↔ EN, radio en centrale hub.",
     "providers": [],
     "needs": [],
     "onesync": false,
@@ -521,7 +521,7 @@
       "Node.js 24.x op bestaande bot-hosting, Discord-applicatie en eigen token.",
       "Volledige botbestanden met package.json en package-lock.json.",
       "Blijvende opslag voor SQLite-database, logs en back-ups; Node.js 22 wordt niet ondersteund.",
-      "Botrechten voor de optionele functies: Kanalen beheren en Leden verplaatsen (tijdelijke spraakkanalen), Openbare threads maken in het ideeënkanaal en Leden modereren/Leden kicken (opschaling van waarschuwingen)."
+      "Botrechten voor de optionele functies: Kanalen beheren en Leden verplaatsen (tijdelijke spraakkanalen), Openbare threads maken in het ideeënkanaal, Leden modereren/Leden kicken (opschaling van waarschuwingen) en Webhooks beheren in beide kanalen van de chatbrug."
     ],
     "install": [
       "Maak in het Discord Developer Portal een eigen applicatie, zet benodigde Gateway Intents aan en geef de bot passende rollen en rechten.",
@@ -532,7 +532,8 @@
       "Optioneel – ideeënbus: /config instellen instelling:Suggestions.Channel waarde:#ideeën en daarna Suggestions.Enabled op ja. Leden plaatsen ideeën met /suggestie; staff beoordeelt ze met de knoppen onder het idee.",
       "Optioneel – tijdelijke spraakkanalen: maak een spraakkanaal zoals \"➕ Maak kanaal\", stel het in met /config instellen instelling:TempVoice.CreateChannel en zet TempVoice.Enabled op ja. Leden beheren hun kanaal met /voice naam, limiet, slot en overnemen.",
       "Herinneringen (/herinner nieuw, lijst, verwijderen) staan standaard aan; het maximum per lid stel je in met Reminders.MaxPerUser.",
-      "Optioneel – automatische opschaling van waarschuwingen: zet Warnings.Escalation op ja en kies Warnings.TimeoutAt, Warnings.TimeoutMinutes en Warnings.KickAt. Staff trekt waarschuwingen in met /warnings verwijderen of /warnings wissen."
+      "Optioneel – automatische opschaling van waarschuwingen: zet Warnings.Escalation op ja en kies Warnings.TimeoutAt, Warnings.TimeoutMinutes en Warnings.KickAt. Staff trekt waarschuwingen in met /warnings verwijderen of /warnings wissen.",
+      "Optioneel – chatbrug NL ↔ EN: geef de bot Webhooks beheren in beide kanalen, stel /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl en ChatBridge.ChannelEN waarde:#chat-en in en zet ChatBridge.Enabled op ja. Vereist GROQ_API_KEY in .env."
     ],
     "update": [
       "Stop de hoofd-hub en aangesloten bots. Bewaar de database, .env, uploads en eigen instellingen.",
@@ -545,12 +546,14 @@
       "Test tickets, meldingen en hubcommunicatie met de beschikbare testserver.",
       "Test de radio wanneer FFmpeg of voice-dependencies zijn bijgewerkt.",
       "Test na het instellen de ideeënbus (/suggestie), een herinnering (/herinner nieuw wanneer:2m) en het aanmaken en opruimen van een tijdelijk spraakkanaal.",
-      "Controleer in de console dat de versiechecker \"is actueel\" meldt (versielijst van de site)."
+      "Controleer in de console dat de versiechecker \"is actueel\" meldt (versielijst van de site).",
+      "Test de chatbrug: stuur, beantwoord, bewerk en verwijder een bericht in het NL-kanaal en controleer de vertaalde kopie in het EN-kanaal (en andersom)."
     ],
     "warnings": [
       "Dit is een afzonderlijke Discord-bot, geen FiveM-resource: voeg geen ensure-regel aan server.cfg toe.",
       "Upload nooit TOKEN, .env, databasebestanden of andere privégegevens naar de openbare changelogsite.",
-      "Tijdelijke spraakkanalen vereisen de botrechten Kanalen beheren en Leden verplaatsen; zonder die rechten worden geen kanalen gemaakt."
+      "Tijdelijke spraakkanalen vereisen de botrechten Kanalen beheren en Leden verplaatsen; zonder die rechten worden geen kanalen gemaakt.",
+      "Elk bericht in de chatbrug is één Groq-aanvraag; in een drukke chat wordt de Groq-gebruikslimiet sneller bereikt. Berichten worden dan onvertaald doorgezet."
     ],
     "preserve": [
       ".env",
