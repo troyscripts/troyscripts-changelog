@@ -1665,6 +1665,11 @@
               "text": "true = alles instellen via /tsconfig van ts_bridge (1.3.3+); bij de eerste start worden de waarden eenmalig overgenomen. false = alleen config/config.lua. Schrijf het met een hoofdletter I."
             },
             {
+              "key": "Locale",
+              "default": "'nl'",
+              "text": "Taal van de telefoonapp en meldingen: 'nl' of 'en'. Teksten staan in locales/."
+            },
+            {
               "key": "centsPerMinute",
               "default": "250",
               "text": "Parkeertarief in centen per begonnen minuut (250 = € 2,50)."
@@ -1703,6 +1708,36 @@
               "key": "versionCheck",
               "default": "true",
               "text": "Versiecontrole via ts_bridge en de TroyScripts-site."
+            }
+          ]
+        },
+        {
+          "title": "Premium-abonnement",
+          "options": [
+            {
+              "key": "premiumEnabled",
+              "default": "true",
+              "text": "Premium aan of uit."
+            },
+            {
+              "key": "premiumPrice / premiumDays",
+              "default": "1000 / 30",
+              "text": "Prijs in euro van de bank van de speler, en het aantal echte dagen dat premium geldig is."
+            },
+            {
+              "key": "premiumSociety",
+              "default": "'mechanic'",
+              "text": "Rekening die de abonnementsprijs ontvangt."
+            },
+            {
+              "key": "premiumCentsPerMinute",
+              "default": "10",
+              "text": "Parkeertarief voor premium in cent per minuut. Het verschil met centsPerMinute legt de server bij."
+            },
+            {
+              "key": "premiumFineShare",
+              "default": "50",
+              "text": "Eerste parkeerboete per periode: percentage dat het lid zelf betaalt; de server betaalt de rest. 100 = geen korting."
             }
           ]
         }

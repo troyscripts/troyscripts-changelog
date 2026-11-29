@@ -1665,6 +1665,11 @@
               "text": "true = configure everything through /tsconfig of ts_bridge (1.3.3+); values are imported once on first start. false = config/config.lua only. Write it with a capital I."
             },
             {
+              "key": "Locale",
+              "default": "'nl'",
+              "text": "Language of the phone app and messages: 'nl' or 'en'. Texts are in locales/."
+            },
+            {
               "key": "centsPerMinute",
               "default": "250",
               "text": "Parking rate in cents per started minute (250 = € 2.50)."
@@ -1703,6 +1708,36 @@
               "key": "versionCheck",
               "default": "true",
               "text": "Version check through ts_bridge and the TroyScripts site."
+            }
+          ]
+        },
+        {
+          "title": "Premium subscription",
+          "options": [
+            {
+              "key": "premiumEnabled",
+              "default": "true",
+              "text": "Premium on or off."
+            },
+            {
+              "key": "premiumPrice / premiumDays",
+              "default": "1000 / 30",
+              "text": "Price in euros from the player's bank, and the number of real days premium stays valid."
+            },
+            {
+              "key": "premiumSociety",
+              "default": "'mechanic'",
+              "text": "Account receiving the subscription price."
+            },
+            {
+              "key": "premiumCentsPerMinute",
+              "default": "10",
+              "text": "Premium parking rate in cents per minute. The server adds the difference with centsPerMinute."
+            },
+            {
+              "key": "premiumFineShare",
+              "default": "50",
+              "text": "First parking fine per period: percentage the member pays; the server pays the rest. 100 = no discount."
             }
           ]
         }

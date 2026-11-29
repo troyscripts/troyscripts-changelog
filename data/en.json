@@ -560,7 +560,8 @@
         "Do not delete active sessions or unpaid charges during the update.",
         "Optionally copy the new versionCheck = true line into config.lua; if it is missing, the version check is on.",
         "From 1.1.0, copy the lines configVersion = '1.1.0' and fakePlateCheck = true into your own config.lua; with an outdated config the console reports the config schema.",
-        "From 1.2.0: the config lives in config/config.lua. Move your own config.lua there and add configVersion = '1.2.0' and IngameConfig = true. /tsconfig requires ts_bridge 1.3.3."
+        "From 1.2.0: the config lives in config/config.lua. Move your own config.lua there and add configVersion = '1.2.0' and IngameConfig = true. /tsconfig requires ts_bridge 1.3.3.",
+        "From 1.3.0: add configVersion = '1.3.0', Locale = 'nl' and the premium lines, and copy locales/ and shared/. The script creates the new database table and columns itself."
       ],
       "verify": [
         "Test a one-minute parking session, bank debit and credit to the fire department.",
@@ -568,16 +569,19 @@
         "Test restarting with an active or unpaid parking session.",
         "Check the version message through ts_bridge in the server console.",
         "Fake plates: as an officer next to a vehicle with a fake plate, check that the app shows the real plate and blocks the fine, and that Tow vehicle opens the JG impound form.",
-        "Open /tsconfig → Parking app, change the rate and check the amount of a new parking session."
+        "Open /tsconfig → Parking app, change the rate and check the amount of a new parking session.",
+        "Buy premium in the app: € 1000 goes from your bank to mechanic. Park briefly and check the fire department gets the full rate; let an officer write a fine and pay half."
       ],
       "warnings": [
         "The app manages its own fines; do not automatically create a duplicate Apex Billing invoice.",
         "Towing: JG picks the closest vehicle within 5 metres. Make sure no other vehicle is closer.",
-        "Sky Phone manages media uploads; never publish your private FiveManage key on this website."
+        "Sky Phone manages media uploads; never publish your private FiveManage key on this website.",
+        "The premium contribution (rate difference and half fine) is created by the server; nothing is taken from another account."
       ],
       "preserve": [
         "config/config.lua",
-        "MariaDB parking tables and unpaid charges"
+        "MariaDB parking tables and unpaid charges",
+        "locales/ if you customised texts"
       ]
     },
     "tgc_bot": {
