@@ -3,7 +3,7 @@
     "script": "ts_scoreboard",
     "version": "1.1.0",
     "date": "2026-11-29",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "ID's boven de hoofden zolang het scoreboard open is, en je eigen ID in het scoreboard."
     ],
