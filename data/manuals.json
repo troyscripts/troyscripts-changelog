@@ -407,20 +407,23 @@
     "update": [
       "Bewaar je persoonlijke config/config.lua en verwijder achtergebleven oude bestanden uit de voormalige resource.",
       "Controleer of nieuwe configopties nodig zijn; herstart de resource na wijzigingen.",
-      "Vanaf 1.1.0: neem bovenaan in je Config over: Version = '1.1.0', IngameConfig = true en VersionCheck = true. Bij de eerste start worden je waarden eenmalig overgenomen."
+      "Vanaf 1.1.0: neem bovenaan in je Config over: Version = '1.1.0', IngameConfig = true en VersionCheck = true. Bij de eerste start worden je waarden eenmalig overgenomen.",
+      "Vanaf 1.2.0: neem Version = '1.2.0', Locale = 'nl' en het blok RearToFront over; kopieer ook locales/ en shared/locale.lua mee."
     ],
     "verify": [
       "Laat de bestuurder uitstappen en controleer of de passagier niet automatisch doorschuift.",
       "Test /schuif in beide richtingen en de optie Wissel voorstoel in het radiaalmenu.",
       "Controleer de automatische helm op een motor.",
       "Controleer in de serverconsole de versiemelding via ts_bridge (geen HTTP 404).",
-      "Open /tsconfig → Geen helm, verander de tekst van de radiaaloptie en controleer dat die direct verandert."
+      "Open /tsconfig → Geen helm, verander de tekst van de radiaaloptie en controleer dat die direct verandert.",
+      "Ga achterin een stilstaande auto zitten en typ /schuif: je zit direct voorin aan dezelfde kant."
     ],
     "warnings": [
       "De andere voorstoel moet vrij zijn voordat een speler kan schuiven."
     ],
     "preserve": [
-      "config/config.lua"
+      "config/config.lua",
+      "locales/ bij eigen vertalingen"
     ]
   },
   "ts_gemertmap": {

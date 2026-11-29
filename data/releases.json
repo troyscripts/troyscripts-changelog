@@ -1,5 +1,43 @@
 [
   {
+    "script": "ts_nohelmet",
+    "version": "1.2.0",
+    "date": "2026-11-29",
+    "status": "draft",
+    "highlights": [
+      "Met /schuif vanaf de achterbank naar voren.",
+      "Engels als taalkeuze."
+    ],
+    "changes": [
+      "/schuif en het radiaalmenu werken nu ook vanaf de achterbank: je gaat direct naar een vrije voorstoel, eerst aan dezelfde kant (achter links naar de bestuurder, achter rechts naar de bijrijder). Alleen als het voertuig (vrijwel) stilstaat.",
+      "Instelbaar in /tsconfig: aan/uit, maximale snelheid en of de bestuurdersstoel mag.",
+      "Het radiaalmenu toont voorin Wissel voorstoel en achterin Naar voren schuiven.",
+      "Engels via Locale = 'en' (ook in /tsconfig). Eigen meldingen blijven voorgaan; leeg = tekst van de gekozen taal. Oude standaardteksten in een bestaande config worden automatisch als standaard behandeld.",
+      "Configschema 1.1.0 → 1.2.0."
+    ],
+    "files": [
+      "client.lua",
+      "config/config.lua",
+      "config/schema.json",
+      "shared/config_check.lua",
+      "shared/locale.lua",
+      "locales/nl.lua",
+      "locales/en.lua",
+      "server/version_check.lua",
+      "fxmanifest.lua",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/INSTALLATIE.md"
+    ],
+    "instructions": [
+      "Download de update via https://portal.cfx.re/assets/granted-assets en bewaar config/config.lua.",
+      "Neem in je eigen Config over: Version = '1.2.0', Locale = 'nl' en RearToFront = { Enabled = true, MaxSpeed = 0.5, AllowDriverSeat = true }.",
+      "Vervang de volledige resourcemap, inclusief locales/ en shared/locale.lua, en herstart ts_nohelmet na ts_bridge.",
+      "Test /schuif vanaf de achterbank van een stilstaande auto."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_nohelmet v1.2.0; goedgekeurd na test op de testserver op 29 november 2026."
+  },
+  {
     "script": "ts_flatbed",
     "version": "1.1.0",
     "date": "2026-11-29",

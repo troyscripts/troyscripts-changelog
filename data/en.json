@@ -470,20 +470,23 @@
       "update": [
         "Back up your config/config.lua and remove obsolete files from the previous resource.",
         "Review any new options and restart the resource after changing its config.",
-        "From 1.1.0: add at the top of your Config: Version = '1.1.0', IngameConfig = true and VersionCheck = true. Your values are imported once on first start."
+        "From 1.1.0: add at the top of your Config: Version = '1.1.0', IngameConfig = true and VersionCheck = true. Your values are imported once on first start.",
+        "From 1.2.0: add Version = '1.2.0', Locale = 'nl' and the RearToFront block; also copy locales/ and shared/locale.lua."
       ],
       "verify": [
         "Let the driver leave a vehicle and confirm the passenger does not automatically move to the driver's seat.",
         "Test /schuif both ways and the Switch front seat option in the radial menu.",
         "Check automatic helmet behavior on motorcycles.",
         "Check the version message through ts_bridge in the server console (no HTTP 404).",
-        "Open /tsconfig → No helmet, change the radial option text and check that it changes immediately."
+        "Open /tsconfig → No helmet, change the radial option text and check that it changes immediately.",
+        "Sit in the back of a stationary car and type /schuif: you move straight to the front on the same side."
       ],
       "warnings": [
         "The other front seat must be unoccupied before switching."
       ],
       "preserve": [
-        "config/config.lua"
+        "config/config.lua",
+        "locales/ if you customised texts"
       ]
     },
     "ts_gemertmap": {

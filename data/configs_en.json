@@ -1516,6 +1516,11 @@
               "text": "true = configure everything through /tsconfig of ts_bridge (1.3.3+); config.lua values are imported once on first start. false = config.lua only."
             },
             {
+              "key": "Locale",
+              "default": "'nl'",
+              "text": "Language: 'nl' or 'en'. Texts are in locales/."
+            },
+            {
               "key": "VersionCheck",
               "default": "true",
               "text": "Version check through ts_bridge. The convar ts_nohelmet_version_check 0 also turns it off."
@@ -1541,6 +1546,11 @@
               "text": "Maximum duration of one switch in milliseconds."
             },
             {
+              "key": "RearToFront.Enabled / MaxSpeed / AllowDriverSeat",
+              "default": "true / 0.5 / true",
+              "text": "From the rear seats, /schuif moves you straight to a free front seat (same side first), only below the maximum speed in m/s; AllowDriverSeat = false allows the front passenger seat only."
+            },
+            {
               "key": "Radial.Enabled / Label / Icon",
               "default": "true / 'Wissel voorstoel' / 'chair'",
               "text": "Option in the ox_lib radial menu, with name and Font Awesome icon."
@@ -1548,7 +1558,7 @@
             {
               "key": "Messages",
               "default": "NotInVehicle, Dead, ...",
-              "text": "All messages to the player; change the text as you like."
+              "text": "Own messages; empty = default text of the chosen language."
             }
           ]
         }
