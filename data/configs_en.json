@@ -2547,6 +2547,11 @@
               "key": "Config.CompactTop / CompactRight / CompactWidth / Scale",
               "default": "20 / 20 / 280 / 1.0",
               "text": "Position and width of the compact view and the scale of both views."
+            },
+            {
+              "key": "Config.HeadIds / HeadIdsDistance / HeadIdsLineOfSight / HeadIdsOwn",
+              "default": "true / 20.0 / true / true",
+              "text": "IDs above heads while the scoreboard is open: on/off, range in metres, not through walls and your own ID. Not with the compact view as a permanent HUD."
             }
           ]
         },

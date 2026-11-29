@@ -647,12 +647,14 @@
       ],
       "update": [
         "Keep config/config.lua and your own texts in locales/.",
-        "Replace the full folder and restart ts_scoreboard. In-game settings are kept in ts_bridge."
+        "Replace the full folder and restart ts_scoreboard. In-game settings are kept in ts_bridge.",
+        "From 1.1.0: add Config.Version = '1.1.0' and the HeadIds, HeadIdsDistance, HeadIdsLineOfSight and HeadIdsOwn lines to config/config.lua."
       ],
       "verify": [
         "Press F11: check counts, heists, businesses, search and Hide my info with a second player.",
         "Click Compact and check the panel at the top right.",
-        "Upload a logo in /tsconfig → Scoreboard and check it on the scoreboard."
+        "Upload a logo in /tsconfig → Scoreboard and check it on the scoreboard.",
+        "Open the scoreboard next to another player: an ID appears above both heads and disappears when you close the scoreboard."
       ],
       "warnings": [
         "Icons load from Font Awesome over the internet; without internet on the client only the icons are missing."

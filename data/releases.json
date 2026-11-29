@@ -1,5 +1,42 @@
 [
   {
+    "script": "ts_scoreboard",
+    "version": "1.1.0",
+    "date": "2026-11-29",
+    "status": "draft",
+    "highlights": [
+      "ID's boven de hoofden zolang het scoreboard open is, en je eigen ID in het scoreboard."
+    ],
+    "changes": [
+      "ID's boven de hoofden van spelers zolang het scoreboard via de toets open is, in de uitgebreide én de compacte versie. Een speler die praat krijgt een ID in de accentkleur.",
+      "Instelbaar in /tsconfig: aan/uit, bereik, niet door muren heen en je eigen ID. Bij de compacte versie als vaste HUD verschijnen geen ID's.",
+      "Je eigen ID staat nu als tegel \"Jouw ID\" in de uitgebreide versie en in de kop van de compacte versie.",
+      "De kop van de uitgebreide versie loopt door naar een tweede regel als het krap wordt, zodat de servernaam leesbaar blijft.",
+      "Configschema 1.0.0 → 1.1.0."
+    ],
+    "files": [
+      "client/main.lua",
+      "config/config.lua",
+      "config/schema.json",
+      "html/index.html",
+      "html/app.js",
+      "html/style.css",
+      "locales/nl.lua",
+      "locales/en.lua",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md",
+      "docs/CHANGELOG.md"
+    ],
+    "instructions": [
+      "Download de update via https://portal.cfx.re/assets/granted-assets en bewaar config/config.lua.",
+      "Neem in je eigen config/config.lua over: Config.Version = '1.1.0', Config.HeadIds = true, Config.HeadIdsDistance = 20.0, Config.HeadIdsLineOfSight = true en Config.HeadIdsOwn = true.",
+      "Vervang de volledige resourcemap en herstart ts_scoreboard.",
+      "Open het scoreboard naast een andere speler en controleer de ID's boven de hoofden."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_scoreboard v1.1.0; goedgekeurd na test op de testserver op 29 november 2026."
+  },
+  {
     "script": "tgc_bot",
     "version": "3.9.0",
     "date": "2026-11-29",

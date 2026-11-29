@@ -2547,6 +2547,11 @@
               "key": "Config.CompactTop / CompactRight / CompactWidth / Scale",
               "default": "20 / 20 / 280 / 1.0",
               "text": "Positie en breedte van de compacte versie en de schaal van beide versies."
+            },
+            {
+              "key": "Config.HeadIds / HeadIdsDistance / HeadIdsLineOfSight / HeadIdsOwn",
+              "default": "true / 20.0 / true / true",
+              "text": "ID's boven de hoofden zolang het scoreboard open is: aan/uit, bereik in meter, niet door muren heen en je eigen ID. Niet bij de compacte versie als vaste HUD."
             }
           ]
         },
