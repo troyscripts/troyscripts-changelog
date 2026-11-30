@@ -3,7 +3,7 @@
     "script": "tgc_bot",
     "version": "3.9.1",
     "date": "2026-11-30",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "Oude bots worden automatisch uit het botberichtnetwerk gehaald: een bot die niet meer in BROADCAST_BOT_IDS staat of 7 dagen niet is gezien, verdwijnt uit de lijst.",
       "Botberichten voor servers zonder verbonden bot blijven niet meer eeuwig wachten, maar krijgen de status skipped."
