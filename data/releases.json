@@ -3,7 +3,7 @@
     "script": "ts_parkeerapp",
     "version": "1.3.1",
     "date": "2026-11-30",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "Werkt nu op ESX, QBCore en Qbox via ts_bridge.",
       "Een parkeerboete toont de straat en de dichtstbijzijnde postcode in plaats van GPS-coördinaten."
