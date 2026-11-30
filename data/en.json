@@ -14,7 +14,7 @@
     ],
     "ts_flatbed": [
       "Flatbed",
-      "Ramps, winch and vehicle transport using a flatbed truck."
+      "Ramps, winch and vehicle transport using a flatbed truck. Works on ESX, QBCore and Qbox."
     ],
     "ts_repairpoints": [
       "Repair Points",
@@ -26,15 +26,15 @@
     ],
     "ts_hostage": [
       "Hostage",
-      "Hostage interactions, controls and FiveM integrations."
+      "Hostage interactions, controls and FiveM integrations. Works on ESX, QBCore and Qbox."
     ],
     "ts_antipunch": [
       "AntiPunch",
-      "Combat and camera controls with bridge integration."
+      "Combat and camera controls with bridge integration. Works on ESX, QBCore and Qbox."
     ],
     "ts_nohelmet": [
       "No Helmet",
-      "Control automatic helmet usage and vehicle seat swapping."
+      "Control automatic helmet usage and vehicle seat swapping. Works on ESX, QBCore and Qbox."
     ],
     "ts_gemertmap": [
       "Gemert Map",
@@ -220,9 +220,10 @@
       ],
       "onesync": true,
       "requirements": [
+        "Works on ESX, QBCore and Qbox with ts_bridge 1.4.0 or newer: the bridge detects the framework itself, the script needs no changes.",
         "OneSync, ox_lib, ox_target and ts_bridge are required.",
         "A compatible vehicle resource must be installed. Supported models include energyrampamec and energyguinchotop (from energy_vehtopgear).",
-        "When job restrictions are enabled, the selected framework must be available through ts_bridge."
+        "Job restrictions (Config.Jobs) use the ESX, QBCore or Qbox jobs through ts_bridge."
       ],
       "install": [
         "Install the full resource folder named ts_flatbed.",
@@ -384,7 +385,8 @@
       ],
       "onesync": true,
       "requirements": [
-        "OneSync, ox_lib and ts_bridge (1.3.3 for in-game configuration through /tsconfig) are required. ESX is used for the documented police integration.",
+        "Works on ESX, QBCore and Qbox with ts_bridge 1.4.0 or newer: the bridge detects the framework itself, the script needs no changes.",
+        "OneSync, ox_lib and ts_bridge (1.3.3 for in-game configuration through /tsconfig) are required. Police alerts go through the bridge to the ESX, QBCore or Qbox police job.",
         "ox_target is only needed for target interactions; screenshot-basic is optional for Discord photos."
       ],
       "install": [
@@ -425,8 +427,9 @@
       ],
       "onesync": false,
       "requirements": [
+        "Works on ESX, QBCore and Qbox with ts_bridge 1.4.0 or newer: the bridge detects the framework itself, the script needs no changes.",
         "ts_bridge 1.2.0 or newer with a compatible camera and combat API; ox_lib through ts_bridge. In-game configuration through /tsconfig requires ts_bridge 1.3.0.",
-        "No separate ESX, inventory, ox_target or SQL integration is required."
+        "No separate framework, inventory, ox_target or SQL integration is required."
       ],
       "install": [
         "Install the full ts_antipunch folder, including config/ and shared/.",
@@ -462,8 +465,9 @@
       ],
       "onesync": false,
       "requirements": [
+        "Works on ESX, QBCore and Qbox with ts_bridge 1.4.0 or newer: the bridge detects the framework itself, the script needs no changes.",
         "ox_lib and ts_bridge are required for the radial menu and seat-switch functions.",
-        "No dedicated ESX, SQL or inventory items are required.",
+        "No dedicated framework, SQL or inventory items are required.",
         "In-game configuration through /tsconfig requires ts_bridge 1.3.3."
       ],
       "install": [

@@ -29,7 +29,7 @@
     "icon": "🚛",
     "category": "Voertuigen",
     "initialVersion": "1.0.3",
-    "description": "Rijplaten, lier en voertuigtransport met een flatbed."
+    "description": "Rijplaten, lier en voertuigtransport met een flatbed. Werkt op ESX, QBCore en Qbox."
   },
   {
     "id": "ts_repairpoints",
@@ -53,7 +53,7 @@
     "icon": "🤝",
     "category": "Gameplay",
     "initialVersion": "1.2.4",
-    "description": "Gijzelingsacties met bediening en koppelingen voor FiveM."
+    "description": "Gijzelingsacties met bediening en koppelingen voor FiveM. Werkt op ESX, QBCore en Qbox."
   },
   {
     "id": "ts_antipunch",
@@ -61,7 +61,7 @@
     "icon": "🛡️",
     "category": "Gameplay",
     "initialVersion": "1.8.5",
-    "description": "Combat- en cameracontrole met bridge-integratie."
+    "description": "Combat- en cameracontrole met bridge-integratie. Werkt op ESX, QBCore en Qbox."
   },
   {
     "id": "ts_nohelmet",
@@ -69,7 +69,7 @@
     "icon": "🪖",
     "category": "Gameplay",
     "initialVersion": "1.0.7",
-    "description": "Beheert automatisch helmgebruik en stoelwisselen."
+    "description": "Beheert automatisch helmgebruik en stoelwisselen. Werkt op ESX, QBCore en Qbox."
   },
   {
     "id": "ts_gemertmap",

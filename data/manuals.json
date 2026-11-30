@@ -157,9 +157,10 @@
     ],
     "onesync": true,
     "requirements": [
+      "Werkt op ESX, QBCore en Qbox met ts_bridge 1.4.0 of nieuwer: de bridge herkent het framework zelf, het script hoeft niet te worden aangepast.",
       "OneSync, ox_lib, ox_target en ts_bridge.",
       "Een passende geïnstalleerde voertuigresource; standaard worden energyrampamec en energyguinchotop (uit energy_vehtopgear) ondersteund.",
-      "Voor beroepsbeperkingen moet het betreffende framework via de bridge beschikbaar zijn."
+      "Voor beroepsbeperkingen (Config.Jobs) gebruikt het script de jobs van ESX, QBCore of Qbox via de bridge."
     ],
     "install": [
       "Plaats de volledige resourcemap ts_flatbed op de server.",
@@ -313,15 +314,15 @@
     "type": "fivem",
     "summary": "Gijzelen te voet of in voertuigen, politiemeldingen, camera- en screenshotintegratie.",
     "providers": [
-      "ox_lib",
-      "es_extended"
+      "ox_lib"
     ],
     "needs": [
       "ts_bridge"
     ],
     "onesync": true,
     "requirements": [
-      "OneSync, ox_lib en ts_bridge (1.3.3 voor ingame instellen via /tsconfig). ESX is gebruikt voor de beschreven politie-integratie.",
+      "Werkt op ESX, QBCore en Qbox met ts_bridge 1.4.0 of nieuwer: de bridge herkent het framework zelf, het script hoeft niet te worden aangepast.",
+      "OneSync, ox_lib en ts_bridge (1.3.3 voor ingame instellen via /tsconfig). Politiemeldingen gaan via de bridge naar de politiejob van ESX, QBCore of Qbox.",
       "ox_target is alleen nodig voor targetbediening; screenshot-basic is optioneel voor Discord-foto's."
     ],
     "install": [
@@ -362,8 +363,9 @@
     ],
     "onesync": false,
     "requirements": [
+      "Werkt op ESX, QBCore en Qbox met ts_bridge 1.4.0 of nieuwer: de bridge herkent het framework zelf, het script hoeft niet te worden aangepast.",
       "ts_bridge 1.2.0 of nieuwer met compatibele camera- en combat-API; ox_lib via ts_bridge. Ingame instellen via /tsconfig vereist ts_bridge 1.3.0.",
-      "Geen eigen ESX-, inventory-, ox_target- of SQL-installatie vereist."
+      "Geen eigen framework-, inventory-, ox_target- of SQL-installatie vereist."
     ],
     "install": [
       "Installeer de volledige map ts_antipunch, inclusief config/ en shared/.",
@@ -399,8 +401,9 @@
     ],
     "onesync": false,
     "requirements": [
+      "Werkt op ESX, QBCore en Qbox met ts_bridge 1.4.0 of nieuwer: de bridge herkent het framework zelf, het script hoeft niet te worden aangepast.",
       "ox_lib en ts_bridge (voor de radiaal- en stoelwisselfuncties).",
-      "Geen eigen ESX-, SQL- of inventory-items vereist.",
+      "Geen eigen framework-, SQL- of inventory-items vereist.",
       "Ingame instellen via /tsconfig vereist ts_bridge 1.3.3."
     ],
     "install": [
