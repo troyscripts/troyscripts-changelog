@@ -1,5 +1,28 @@
 [
   {
+    "script": "tgc_bot",
+    "version": "3.9.1",
+    "date": "2026-11-30",
+    "status": "draft",
+    "highlights": [
+      "Oude bots worden automatisch uit het botberichtnetwerk gehaald: een bot die niet meer in BROADCAST_BOT_IDS staat of 7 dagen niet is gezien, verdwijnt uit de lijst.",
+      "Botberichten voor servers zonder verbonden bot blijven niet meer eeuwig wachten, maar krijgen de status skipped."
+    ],
+    "changes": [
+      "De centrale bot ruimt broadcast_nodes op bij elke synchronisatie en vlak voor /botbericht. Voorheen bleef een uitgeschakelde bot voor altijd in de lijst staan.",
+      "De console meldt elke verwijdering met [Botbericht] Oude bot … verwijderd uit het netwerk.",
+      "Mist er bij /botbericht een bot, dan noemt de melding nu ook dat je een ongebruikte bot uit BROADCAST_BOT_IDS kunt halen."
+    ],
+    "files": [],
+    "instructions": [
+      "Neem de volledige release over en voer npm ci uit. Alleen de centrale bot ruimt op; ontvangers hoeven niet per se bijgewerkt te worden.",
+      "Gebruik je een bot niet meer, haal dan zijn ID uit BROADCAST_BOT_IDS op alle installaties en herstart ze. Anders blokkeert /botbericht omdat die bot ontbreekt.",
+      "Geen npm run deploy nodig: er zijn geen nieuwe of gewijzigde slashcommands.",
+      "Geen databasewijzigingen en geen nieuwe dependencies."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v3.9.1; getest op de testserver."
+  },
+  {
     "script": "ts_parkeerapp",
     "version": "1.3.0",
     "date": "2026-11-29",
