@@ -253,7 +253,6 @@
     "type": "fivem",
     "summary": "Sleutelkaarten, vervalsing en optionele 0r_idcard-werkpassen per beroep.",
     "providers": [
-      "es_extended",
       "ox_lib",
       "ox_inventory",
       "ox_target"
@@ -263,28 +262,31 @@
     ],
     "onesync": true,
     "requirements": [
-      "OneSync, ESX, ox_lib, ox_inventory, ox_target en ts_bridge 1.3.0 of nieuwer (1.3.1 voor het tabblad Locaties).",
-      "De ingestelde jobnamen en de bijbehorende societyrekeningen moeten bestaan.",
+      "OneSync, ox_lib, ox_inventory, ox_target en ts_bridge 1.4.0 met ESX, QBCore of Qbox. Ook op QBCore/Qbox is ox_inventory nodig; met qb-inventory start het script niet.",
+      "De ingestelde jobnamen en de bijbehorende bedrijfsrekeningen moeten bestaan (ESX society_<job>, bij qb-banking/Renewed-Banking de jobrekening).",
       "0r_idcard is optioneel voor de werkpassen; zonder deze integratie blijven gewone sleutelkaarten werken."
     ],
     "install": [
       "Plaats ts_keycard onder precies die resourcenaam, na ts_bridge.",
       "Neem ontbrekende entries over uit install/items/ox_inventory_item.txt binnen de bestaande return { ... } van ox_inventory/data/items.lua.",
       "Kopieer de bijbehorende afbeeldingsbestanden uit install/images/ naar ox_inventory/web/images/.",
-      "Stel de afdelingen, betalingen, locaties en optionele 0r_idcard-koppeling in; plaats de loketten met /kaartpunt."
+      "Stel de afdelingen, betalingen, locaties en optionele 0r_idcard-koppeling in; plaats de loketten met /kaartpunt.",
+      "Brandweer: gebruik install/esx/ (ESX) of install/qb/ (QBCore en Qbox), zie install/README.md."
     ],
     "update": [
       "Bewaar config/config.lua en config/server.lua en alle eigen webhookadressen.",
       "Vervang de oude volledige resourcemap om oude Lua-bestanden en paden niet achter te laten.",
       "Neem nieuwe Config.Departments en andere vereiste velden over; wijzig niet uitsluitend Config.Version.",
       "Behoud opgeslagen locaties en kaartgegevens; start inventory en bridge vóór ts_keycard.",
-      "Vanaf 1.3.7: gebruik ts_bridge 1.3.0 of nieuwer, neem Config.IngameConfig = true over en zet Config.Version = '1.2.2'. Bij de eerste start worden je waarden uit config.lua eenmalig overgenomen."
+      "Vanaf 1.3.7: gebruik ts_bridge 1.3.0 of nieuwer, neem Config.IngameConfig = true over en zet Config.Version = '1.2.2'. Bij de eerste start worden je waarden uit config.lua eenmalig overgenomen.",
+      "Vanaf 1.4.0: eerst ts_bridge 1.4.0. Geen SQL nodig bij een bestaande installatie; install/sql/ heet nu install/esx/sql/."
     ],
     "verify": [
       "Vraag per werkelijk geïnstalleerde job een kaart aan; controleer prijs en society.",
       "Test vervalsingen, deurtoegang, gestolen kaarten en de intrekkingsblokkade.",
       "Test optioneel werkpasuitgifte met en zonder 0r_idcard.",
-      "Open /tsconfig → Sleutelkaarten en controleer de instellingen. Met ts_bridge 1.3.1: plaats via het tabblad Locaties een uitgiftepunt met de muis."
+      "Open /tsconfig → Sleutelkaarten en controleer de instellingen. Met ts_bridge 1.3.1: plaats via het tabblad Locaties een uitgiftepunt met de muis.",
+      "Zet Config.Locale op en en open het ambulance- of brandweerloket: alle teksten zijn Engels."
     ],
     "warnings": [
       "De itemdefinities worden gecombineerd voor ox_inventory; voeg reeds bestaande items niet dubbel toe.",

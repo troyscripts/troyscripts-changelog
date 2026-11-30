@@ -45,7 +45,7 @@
     "icon": "🪪",
     "category": "Hulpdiensten & toegang",
     "initialVersion": "1.3.6",
-    "description": "Sleutelkaarten en optionele werkpassen voor verschillende beroepen."
+    "description": "Sleutelkaarten en optionele werkpassen voor verschillende beroepen. Werkt op ESX, QBCore en Qbox."
   },
   {
     "id": "ts_hostage",

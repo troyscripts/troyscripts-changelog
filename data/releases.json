@@ -1,5 +1,52 @@
 [
   {
+    "script": "ts_keycard",
+    "version": "1.4.0",
+    "date": "2026-11-30",
+    "status": "draft",
+    "highlights": [
+      "Werkt nu op ESX, QBCore en Qbox via ts_bridge 1.4.0.",
+      "Alle teksten van het ambulance- en brandweerloket en de vervalsing zijn nu ook in het Engels."
+    ],
+    "changes": [
+      "De bridgecontrole accepteert ESX, QBCore en Qbox. Met qb-inventory start het script niet en meldt het waarom: de kaarten gebruiken hooks en metadata van ox_inventory.",
+      "Ingetrokken kaarten worden bij inloggen gecontroleerd via het bridge-event in plaats van esx:playerLoaded. Het script praat nergens meer zelf met ESX.",
+      "De map install is ingedeeld per framework: install/esx/sql/firefighter_society.sql en install/qb/ met de brandweerjob voor QBCore en Qbox en een SQL voor qb-management. install/README.md legt uit welke je nodig hebt.",
+      "Engels: de vaste Nederlandse teksten in het ambulance- en brandweerloket, de vervalsing, het bekijken van een kaart en de betaalomschrijving volgen nu Config.Locale.",
+      "Vereist ts_bridge 1.4.0. Configschema blijft 1.2.2."
+    ],
+    "files": [
+      "shared/bridge_check.lua",
+      "server/revocation.lua",
+      "server/departments.lua",
+      "client/extra.lua",
+      "config/config.lua",
+      "config/schema.json",
+      "locales/nl.lua",
+      "locales/en.lua",
+      "install/README.md",
+      "install/esx/sql/firefighter_society.sql",
+      "install/qb/qbcore_jobs_firefighter.lua",
+      "install/qb/qbox_jobs_firefighter.lua",
+      "install/qb/sql/firefighter_qb_management.sql",
+      "fxmanifest.lua",
+      "version.txt",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/INSTALLATIE.md",
+      "docs/BRANDWEER-INSTALLATIE.md",
+      "docs/STRUCTUUR.md",
+      "tests/bridge_check_spec.lua"
+    ],
+    "instructions": [
+      "Werk eerst ts_bridge bij naar 1.4.0.",
+      "Bewaar config/config.lua en config/server.lua. Download de update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map, inclusief locales/.",
+      "Bestaande installatie: geen SQL nodig. De oude install/sql/ staat nu in install/esx/sql/.",
+      "Herstart ts_keycard en controleer dat de console de bridgecontrole zonder fout meldt."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_keycard v1.4.0; goedgekeurd na test op de testserver op 30 november 2026."
+  },
+  {
     "script": "ts_repairpoints",
     "version": "1.3.0",
     "date": "2026-11-30",

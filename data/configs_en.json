@@ -1117,7 +1117,7 @@
             {
               "key": "Config.AdminGroups",
               "default": "{ owner = true, admin = true }",
-              "text": "ESX groups that can always use /kaartpunt and /kaartenintrekken."
+              "text": "Groups that can always use /kaartpunt and /kaartenintrekken (ESX group, or QBCore/Qbox group through the bridge)."
             },
             {
               "key": "Config.SetupAce",
