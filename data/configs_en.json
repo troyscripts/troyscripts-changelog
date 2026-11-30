@@ -67,7 +67,7 @@
           "options": [
             {
               "key": "TSBridgeConfig.Version",
-              "default": "'0.2.0'",
+              "default": "'0.3.0'",
               "text": "Config schema. Do not change it yourself; only update it after copying the new fields from an update."
             },
             {
@@ -142,8 +142,8 @@
           "options": [
             {
               "key": "TSBridgeConfig.InventoryResource",
-              "default": "'ox_inventory'",
-              "text": "Name of your inventory. Must be ox_inventory compatible."
+              "default": "'auto'",
+              "text": "'auto' = first started of ox_inventory, qb-inventory, ps-inventory, lj-inventory; or an exact resource name. Hooks, trunks and gloveboxes only with ox_inventory."
             },
             {
               "key": "TSBridgeConfig.TargetResource",
@@ -182,8 +182,8 @@
             },
             {
               "key": "Vehicles.Ownership",
-              "default": "'esx'",
-              "text": "Ownership through the ESX tables owned_vehicles, users and jobs. Requires Server.Framework = 'esx'."
+              "default": "'auto'",
+              "text": "'auto' follows the framework; 'esx' = owned_vehicles, users and jobs; 'qbcore' = player_vehicles and players (QBCore and Qbox)."
             },
             {
               "key": "Vehicles.DatabaseResource",
@@ -217,8 +217,8 @@
           "options": [
             {
               "key": "Server.Framework",
-              "default": "'esx'",
-              "text": "'esx' or 'standalone'. Standalone has no ESX players, jobs or money."
+              "default": "'auto'",
+              "text": "'auto' detects Qbox, QBCore or ESX; fixed: 'esx', 'qbcore', 'qbx' or 'standalone' (no framework players, jobs or money)."
             },
             {
               "key": "Server.ESXResource",
@@ -226,9 +226,19 @@
               "text": "Name of your ESX resource."
             },
             {
+              "key": "Server.QBCoreResource / Server.QbxResource",
+              "default": "'qb-core' / 'qbx_core'",
+              "text": "Names of your QBCore and Qbox resource; only change them if you renamed them."
+            },
+            {
+              "key": "Server.AdminGroups",
+              "default": "{ 'god', 'superadmin', 'admin', 'mod' }",
+              "text": "QBCore/Qbox: groups recognised via ACE (group.admin) and QBCore permissions, in this order."
+            },
+            {
               "key": "Server.Banking",
-              "default": "'apex'",
-              "text": "'apex' = Apex Banking, 'esx' = ESX bank account, 'okok' = okokBanking. Cash always goes through ESX."
+              "default": "'auto'",
+              "text": "'auto' = Apex if running, else okokBanking, else the framework bank. Fixed: 'apex', 'okok' or 'framework' (old: 'esx'). Cash always goes through the framework."
             },
             {
               "key": "Server.Billing",
@@ -237,8 +247,8 @@
             },
             {
               "key": "Server.SocietyResource",
-              "default": "'apex_banking'",
-              "text": "Where company money is stored: 'apex_banking' or 'esx_addonaccount'."
+              "default": "'auto'",
+              "text": "'auto' = first started of apex_banking, qb-banking, Renewed-Banking, qb-management, esx_addonaccount. With the QB banks the account name is the job name."
             },
             {
               "key": "Server.SocietyAccounts",
@@ -307,8 +317,8 @@
             },
             {
               "key": "Configurator.EsxGroups",
-              "default": "{ admin = true, superadmin = true }",
-              "text": "ESX groups that also have access; {} = ACE only."
+              "default": "{ admin = true, superadmin = true, god = true }",
+              "text": "Groups that also have access: ESX group or QBCore/Qbox group. {} = ACE only."
             },
             {
               "key": "Configurator.MenuLocale",

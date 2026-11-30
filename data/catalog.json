@@ -5,7 +5,7 @@
     "icon": "🧩",
     "category": "Basis scripts",
     "initialVersion": "1.2.1",
-    "description": "Centrale koppelingen, providers, meldingen en ondersteuning voor TroyScripts."
+    "description": "Centrale koppelingen voor ESX, QBCore en Qbox: providers, meldingen en ondersteuning voor TroyScripts."
   },
   {
     "id": "ts_nlplates",

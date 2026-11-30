@@ -8,9 +8,10 @@
     "needs": [],
     "onesync": false,
     "requirements": [
-      "ox_lib is verplicht. Kies bestaande ESX-, inventory-, target-, banking- en billingproviders in de bridgeconfiguratie.",
+      "ox_lib is verplicht. Werkt met ESX, QBCore en Qbox: met 'auto' herkent de bridge zelf het framework, de inventory, de bank en de bedrijfsrekeningen. Target: ox_target.",
       "De FiveM-resourcenaam en de privé GitHub-repository heten allebei ts_bridge.",
-      "Voor foto's in webhooks: screencapture (aanbevolen, release-zip) of screenshot-basic. Start die vóór ts_bridge en start ze niet allebei."
+      "Voor foto's in webhooks: screencapture (aanbevolen, release-zip) of screenshot-basic. Start die vóór ts_bridge en start ze niet allebei.",
+      "Scripts met inventory-hooks of kofferbak/handschoenenkastje (ts_keycard, ts_nlplates) vragen ox_inventory, ook op QBCore en Qbox."
     ],
     "install": [
       "Plaats de volledige map als resources/[troyscripts]/ts_bridge met fxmanifest.lua direct in die map.",
@@ -26,19 +27,22 @@
       "Vanaf 1.3.0: neem de sectie TSBridgeConfig.Configurator over, zet Version = '0.2.0' en geef beheerders toegang met add_ace group.admin ts_bridge.config allow.",
       "Vanaf 1.3.1: geen configwijziging. Vervang de volledige map (verwijder ook een oude .fxap) en controleer dat de console [ts_bridge] 1.3.1 gestart toont.",
       "Vanaf 1.3.2: geen configwijziging. Vervang de volledige map (verwijder ook een oude .fxap) en controleer dat de console [ts_bridge] 1.3.2 gestart toont.",
-      "Vanaf 1.3.3: geen configwijziging. Vervang de volledige map (verwijder ook een oude .fxap) en controleer dat de console [ts_bridge] 1.3.3 gestart toont."
+      "Vanaf 1.3.3: geen configwijziging. Vervang de volledige map (verwijder ook een oude .fxap) en controleer dat de console [ts_bridge] 1.3.3 gestart toont.",
+      "Vanaf 1.4.0: zet Version = '0.3.0' en neem QBCoreResource, QbxResource en AdminGroups over in TSBridgeConfig.Server. 'auto' is optioneel; bestaande waarden blijven werken."
     ],
     "verify": [
       "Voer ts_bridge_check uit in de serverconsole.",
       "Controleer ingestelde providers, societybetalingen, screenshots/webhooks en afhankelijke resources.",
       "Controleer in de serverconsole dat de versiemeldingen van alle aangesloten scripts via ts_bridge verschijnen, zonder HTTP 404.",
       "Voer een actie met foto uit en controleer in de serverconsole de regel 'Foto voor … ontvangen: … KB'. Een gele waarschuwing betekent een zwarte clientopname; zie docs/INSTALLATIE.md.",
-      "Open ingame /tsconfig: aangesloten scripts staan in het menu met status en versie."
+      "Open ingame /tsconfig: aangesloten scripts staan in het menu met status en versie.",
+      "Voer ts_bridge_check uit: de regel Framework toont framework, inventory, bank, bedrijfsrekeningen en voertuigtabel. Stuur die regel mee bij een supportvraag."
     ],
     "warnings": [
       "Echte webhook-URL's en tokens horen niet op de openbare website of in GitHub.",
       "Een bridge-update kan vereisen dat afhankelijke resources worden herstart.",
-      "Instellingen uit het ingame menu staan in de server-KVP van ts_bridge. Maak een back-up via Exporteren in /tsconfig voordat je de serverdata verplaatst."
+      "Instellingen uit het ingame menu staan in de server-KVP van ts_bridge. Maak een back-up via Exporteren in /tsconfig voordat je de serverdata verplaatst.",
+      "QBCore en Qbox: bestaande gegevens verhuizen niet tussen frameworks. Bij qb-banking, Renewed-Banking en qb-management is de rekeningnaam de jobnaam (society_police → police)."
     ],
     "preserve": [
       "config/config.lua",

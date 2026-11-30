@@ -280,5 +280,8 @@
   },
   "ts_parkeerapp@1.3.0": {
     "summary": "New premium subscription, bought in the app: by default € 1000 per 30 real days, paid to the mechanic account. Premium members park for 10 cents per minute; the server adds the difference so the receiver still gets the full rate. The first parking fine in a premium period is paid 50% by the member and 50% by the server, so the police still receive the full fine. All premium settings are in /tsconfig (on/off, price, days, receiving account, rate, fine percentage). English is available with Locale = 'en' for the phone app, messages and console. The ts_parking_premium table and the subsidy columns are created automatically on start. Config schema 1.2.0 → 1.3.0."
+  },
+  "ts_bridge@1.4.0": {
+    "summary": "QBCore and Qbox support alongside ESX. With Framework = 'auto' (new default) the bridge detects Qbox, QBCore or ESX itself, as well as the inventory (ox_inventory, qb-inventory), bank and society accounts (apex_banking, qb-banking, Renewed-Banking, qb-management, esx_addonaccount). Players, jobs, grades, duty status, groups, money and vehicle ownership (player_vehicles) work on all three frameworks; hooks, trunks and gloveboxes still need ox_inventory. The weapon list in /tsconfig also knows QBCore and Qbox weapons, ts_bridge_check shows what the bridge uses, and the install folder is split into install/esx and install/qb. Console messages are now also in English. Config schema 0.2.0 → 0.3.0; existing values such as 'esx' and 'apex' stay valid."
   }
 }

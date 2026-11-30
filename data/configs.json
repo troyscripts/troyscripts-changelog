@@ -67,7 +67,7 @@
           "options": [
             {
               "key": "TSBridgeConfig.Version",
-              "default": "'0.2.0'",
+              "default": "'0.3.0'",
               "text": "Configschema. Niet zelf veranderen; alleen bijwerken nadat je de nieuwe velden van een update hebt overgenomen."
             },
             {
@@ -142,8 +142,8 @@
           "options": [
             {
               "key": "TSBridgeConfig.InventoryResource",
-              "default": "'ox_inventory'",
-              "text": "Naam van je inventory. Moet ox_inventory-compatibel zijn."
+              "default": "'auto'",
+              "text": "'auto' = eerste gestarte van ox_inventory, qb-inventory, ps-inventory, lj-inventory; of een exacte resourcenaam. Hooks, kofferbak en handschoenenkastje alleen met ox_inventory."
             },
             {
               "key": "TSBridgeConfig.TargetResource",
@@ -182,8 +182,8 @@
             },
             {
               "key": "Vehicles.Ownership",
-              "default": "'esx'",
-              "text": "Eigenaarschap via de ESX-tabellen owned_vehicles, users en jobs. Vereist Server.Framework = 'esx'."
+              "default": "'auto'",
+              "text": "'auto' volgt het framework; 'esx' = owned_vehicles, users en jobs; 'qbcore' = player_vehicles en players (QBCore en Qbox)."
             },
             {
               "key": "Vehicles.DatabaseResource",
@@ -217,8 +217,8 @@
           "options": [
             {
               "key": "Server.Framework",
-              "default": "'esx'",
-              "text": "'esx' of 'standalone'. Standalone heeft geen ESX-spelers, jobs of geld."
+              "default": "'auto'",
+              "text": "'auto' herkent Qbox, QBCore of ESX; vast: 'esx', 'qbcore', 'qbx' of 'standalone' (geen spelers, jobs of geld van een framework)."
             },
             {
               "key": "Server.ESXResource",
@@ -226,9 +226,19 @@
               "text": "Naam van je ESX-resource."
             },
             {
+              "key": "Server.QBCoreResource / Server.QbxResource",
+              "default": "'qb-core' / 'qbx_core'",
+              "text": "Namen van je QBCore- en Qbox-resource; alleen aanpassen als je ze hebt hernoemd."
+            },
+            {
+              "key": "Server.AdminGroups",
+              "default": "{ 'god', 'superadmin', 'admin', 'mod' }",
+              "text": "QBCore/Qbox: groepen die via ACE (group.admin) en QBCore-permissies worden herkend, in deze volgorde."
+            },
+            {
               "key": "Server.Banking",
-              "default": "'apex'",
-              "text": "'apex' = Apex Banking, 'esx' = ESX-bankrekening, 'okok' = okokBanking. Contant geld gaat altijd via ESX."
+              "default": "'auto'",
+              "text": "'auto' = Apex als die draait, anders okokBanking, anders de bank van het framework. Vast: 'apex', 'okok' of 'framework' (oud: 'esx'). Contant geld gaat altijd via het framework."
             },
             {
               "key": "Server.Billing",
@@ -237,8 +247,8 @@
             },
             {
               "key": "Server.SocietyResource",
-              "default": "'apex_banking'",
-              "text": "Waar bedrijfsgeld staat: 'apex_banking' of 'esx_addonaccount'."
+              "default": "'auto'",
+              "text": "'auto' = eerste gestarte van apex_banking, qb-banking, Renewed-Banking, qb-management, esx_addonaccount. Bij de QB-banken is de rekeningnaam de jobnaam."
             },
             {
               "key": "Server.SocietyAccounts",
@@ -307,8 +317,8 @@
             },
             {
               "key": "Configurator.EsxGroups",
-              "default": "{ admin = true, superadmin = true }",
-              "text": "ESX-groepen die ook toegang hebben; {} = alleen ACE."
+              "default": "{ admin = true, superadmin = true, god = true }",
+              "text": "Groepen die ook toegang hebben: ESX-groep of QBCore/Qbox-groep. {} = alleen ACE."
             },
             {
               "key": "Configurator.MenuLocale",
