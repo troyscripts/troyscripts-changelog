@@ -3,7 +3,7 @@
     "script": "ts_keycard",
     "version": "1.4.0",
     "date": "2026-11-30",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "Werkt nu op ESX, QBCore en Qbox via ts_bridge 1.4.0.",
       "Alle teksten van het ambulance- en brandweerloket en de vervalsing zijn nu ook in het Engels."
