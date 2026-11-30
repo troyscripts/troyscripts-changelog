@@ -195,7 +195,6 @@
     "type": "fivem",
     "summary": "Reparatiepunten met monteur-ped of marker, schadeprijzen en societybetaling. Nederlands of Engels.",
     "providers": [
-      "es_extended",
       "ox_lib",
       "ox_target"
     ],
@@ -204,7 +203,7 @@
     ],
     "onesync": true,
     "requirements": [
-      "OneSync, es_extended, ox_lib en ts_bridge. De standaard ped-modus gebruikt ox_target; marker-modus kan zonder target.",
+      "OneSync, ox_lib en ts_bridge 1.4.0 met ESX, QBCore of Qbox. De standaard ped-modus gebruikt ox_target; marker-modus kan zonder target.",
       "De mechanic- en politierekeningen die je in de configuratie kiest moeten bestaan.",
       "Gebruik een actueel serverartifact met server-side ped- en voertuigfuncties.",
       "Periodieke versiecontrole (IntervalHours) vereist ts_bridge 1.2.2 of nieuwer.",
@@ -225,7 +224,8 @@
       "Vervang de scriptbestanden zonder bestaande reparatie- of schulddossiers weg te gooien.",
       "Vanaf 1.2.0: werk eerst ts_bridge bij naar 1.3.0, neem Config.IngameConfig = true over en zet Config.Version = '1.2.0'. Bij de eerste start worden je waarden uit config.lua eenmalig overgenomen.",
       "Vanaf 1.2.1: neem Config.Locale = 'nl' over en zet Config.Version = '1.2.1'. Bewaar eigen tekstaanpassingen in locales/ en zet ze terug na de update.",
-      "Vanaf 1.2.2: geen configwijziging. Vervang de volledige map, inclusief config/schema.json; anders verschijnt het tabblad Locaties niet."
+      "Vanaf 1.2.2: geen configwijziging. Vervang de volledige map, inclusief config/schema.json; anders verschijnt het tabblad Locaties niet.",
+      "Vanaf 1.3.0: eerst ts_bridge 1.4.0. Bij DutyMode = custom krijgt IsRepairMechanicOnDuty de spelerinfo van de bridge in plaats van een ESX-xPlayer."
     ],
     "verify": [
       "Controleer of een punt verdwijnt wanneer een monteur in dienst is.",
@@ -233,7 +233,8 @@
       "Test de targetregistratie met /reparatietargetcheck wanneer een ped niet reageert.",
       "Controleer in de serverconsole de versiemelding via ts_bridge (geen HTTP 404).",
       "Controleer in /tsconfig dat Reparatiepunten op \"Ingame config\" staat en dat een gewijzigde prijs direct geldt.",
-      "Open /tsconfig → Reparatiepunten → Locaties, plaats een nieuw punt met de muis en controleer dat de monteur daar verschijnt."
+      "Open /tsconfig → Reparatiepunten → Locaties, plaats een nieuw punt met de muis en controleer dat de monteur daar verschijnt.",
+      "Laat een monteur in en uit dienst gaan: de punten sluiten en gaan weer open."
     ],
     "warnings": [
       "Bij ped-modus is ox_target nodig; marker-modus is een alternatief.",

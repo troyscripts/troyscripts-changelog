@@ -37,7 +37,7 @@
     "icon": "🔧",
     "category": "Voertuigen",
     "initialVersion": "1.1.4",
-    "description": "Reparatiepunten met ESX-dienstcontrole."
+    "description": "Reparatiepunten met dienstcontrole. Werkt op ESX, QBCore en Qbox."
   },
   {
     "id": "ts_keycard",

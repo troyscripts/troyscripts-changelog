@@ -1,5 +1,42 @@
 [
   {
+    "script": "ts_repairpoints",
+    "version": "1.3.0",
+    "date": "2026-11-30",
+    "status": "draft",
+    "highlights": [
+      "Werkt nu op ESX, QBCore en Qbox via ts_bridge 1.4.0; es_extended is geen dependency meer."
+    ],
+    "changes": [
+      "Alle spelergegevens via ts_bridge: monteurs in dienst, beheerdersgroepen, identiteit voor betalingen en schadedossiers. Het script praat nergens meer zelf met ESX.",
+      "Dienstcontrole auto gebruikt de dienststatus van het framework: een QBCore- of Qbox-monteur uit dienst sluit de punten niet.",
+      "Jobwissels via het bridge-event in plaats van esx:setJob.",
+      "Bij DutyMode custom krijgt IsRepairMechanicOnDuty in config/server.lua de spelerinfo van de bridge (player.source, player.identifier, player.job) in plaats van een ESX-xPlayer.",
+      "Vereist ts_bridge 1.4.0. Configschema blijft 1.2.1."
+    ],
+    "files": [
+      "server/framework.lua",
+      "server/main.lua",
+      "server/compensation.lua",
+      "server/peds.lua",
+      "server/settlements.lua",
+      "server/webhooks.lua",
+      "config/server.lua",
+      "config/schema.json",
+      "fxmanifest.lua",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "tests/framework_spec.lua"
+    ],
+    "instructions": [
+      "Werk eerst ts_bridge bij naar 1.4.0.",
+      "Bewaar config/config.lua, config/server.lua en data/. Download de update via https://portal.cfx.re/assets/granted-assets en vervang de scriptbestanden.",
+      "Gebruik je DutyMode = custom met een eigen koppeling? Pas IsRepairMechanicOnDuty(player, job) aan: player is nu de spelerinfo van de bridge.",
+      "Herstart ts_repairpoints en test dienst, reparatie, betaling en /reparatiepunt."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_repairpoints v1.3.0; goedgekeurd na test op de testserver op 30 november 2026."
+  },
+  {
     "script": "ts_nlplates",
     "version": "1.1.5",
     "date": "2026-11-30",

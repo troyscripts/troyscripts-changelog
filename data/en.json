@@ -18,7 +18,7 @@
     ],
     "ts_repairpoints": [
       "Repair Points",
-      "Vehicle repair points with ESX on-duty checks."
+      "Vehicle repair points with on-duty checks. Works on ESX, QBCore and Qbox."
     ],
     "ts_keycard": [
       "Keycard",
@@ -268,7 +268,7 @@
       ],
       "onesync": true,
       "requirements": [
-        "OneSync, es_extended, ox_lib and ts_bridge are required. The default NPC mode uses ox_target; marker mode can work without it.",
+        "OneSync, ox_lib and ts_bridge 1.4.0 with ESX, QBCore or Qbox are required. The default NPC mode uses ox_target; marker mode can work without it.",
         "The configured mechanic and police society accounts must exist.",
         "Use a recent FiveM server artifact supporting server-side NPC and vehicle operations.",
         "Periodic version checks (IntervalHours) require ts_bridge 1.2.2 or newer.",
@@ -289,7 +289,8 @@
         "Replace the script files without deleting saved repair data or outstanding compensation records.",
         "From 1.2.0: update ts_bridge to 1.3.0 first, add Config.IngameConfig = true and set Config.Version = '1.2.0'. Your config.lua values are imported once on first start.",
         "From 1.2.1: add Config.Locale = 'nl' and set Config.Version = '1.2.1'. Keep your own text changes in locales/ and restore them after the update.",
-        "From 1.2.2: no config changes. Replace the entire folder, including config/schema.json; otherwise the Locations tab does not appear."
+        "From 1.2.2: no config changes. Replace the entire folder, including config/schema.json; otherwise the Locations tab does not appear.",
+        "From 1.3.0: ts_bridge 1.4.0 first. With DutyMode = custom, IsRepairMechanicOnDuty receives the bridge player info instead of an ESX xPlayer."
       ],
       "verify": [
         "Check that a repair point becomes unavailable while a mechanic is on duty.",
@@ -297,7 +298,8 @@
         "If an NPC target fails, run /reparatietargetcheck.",
         "Check the version message through ts_bridge in the server console (no HTTP 404).",
         "Check in /tsconfig that Repair points shows \"In-game config\" and that a changed price applies immediately.",
-        "Open /tsconfig → Repair points → Locations, place a new point with the mouse and check that the mechanic appears there."
+        "Open /tsconfig → Repair points → Locations, place a new point with the mouse and check that the mechanic appears there.",
+        "Let a mechanic go on and off duty: the points close and open again."
       ],
       "warnings": [
         "ox_target is required for NPC mode; marker mode is an alternative.",

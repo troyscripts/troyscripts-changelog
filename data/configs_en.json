@@ -934,12 +934,12 @@
             {
               "key": "Config.DutyMode",
               "default": "'auto'",
-              "text": "'auto' = ESX job and onDuty, 'job' = the job name means on duty, 'custom' = your own check in config/server.lua."
+              "text": "'auto' = job and framework duty status (ESX, QBCore or Qbox), 'job' = the job name means on duty, 'custom' = your own check in config/server.lua."
             },
             {
               "key": "Config.AdminGroups",
               "default": "{ admin, owner, superadmin, god }",
-              "text": "ESX groups allowed to use /reparatiepunt."
+              "text": "Groups allowed to use /reparatiepunt (ESX group, or QBCore/Qbox group through the bridge)."
             },
             {
               "key": "Config.Points",

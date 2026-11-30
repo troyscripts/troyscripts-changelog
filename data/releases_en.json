@@ -292,5 +292,8 @@
   },
   "ts_nlplates@1.1.5": {
     "summary": "Now works on ESX, QBCore and Qbox through ts_bridge 1.4.0: vehicle owner, job labels, money, permissions and the player-loaded moment all go through the bridge. Separate SQL per framework: sql/esx/install.sql and sql/qb/install.sql (was sql/install.sql); both only create ts_nlplates tables. On start the console shows the framework, vehicle table and matching SQL, and names the missing table if needed. No config change."
+  },
+  "ts_repairpoints@1.3.0": {
+    "summary": "Now works on ESX, QBCore and Qbox through ts_bridge 1.4.0; es_extended is no longer a dependency. Mechanics on duty, admin groups and the identity for payments and damage cases all come from the bridge, and the auto duty check uses the framework duty status. Job changes use the bridge event. With DutyMode custom, IsRepairMechanicOnDuty in config/server.lua now receives the bridge player info instead of an ESX xPlayer. Config schema stays 1.2.1."
   }
 }
