@@ -286,5 +286,8 @@
   },
   "ts_scoreboard@1.2.0": {
     "summary": "Now works on ESX, QBCore and Qbox through ts_bridge 1.4.0: players, jobs, grades, duty status, groups and character names come from the bridge. New Count on-duty only setting (Config.CountOnDutyOnly, on by default, also in /tsconfig): jobs, businesses and police for heists only count on-duty players, while the player list shows everyone. Staff groups work on every framework (god added by default). \"Hide my info\" is now remembered after reconnecting. With an older ts_bridge the scoreboard keeps working and the console says once that 1.4.0 is required. Config schema 1.1.0 → 1.2.0."
+  },
+  "ts_parkeerapp@1.3.1": {
+    "summary": "Now works on ESX, QBCore and Qbox through ts_bridge: the plate owner for a parking fine comes from the vehicle table of the framework the bridge uses (owned_vehicles or player_vehicles); QBCore and Qbox need ts_bridge 1.4.0. A parking fine in the app now shows the street, crossing and nearest postcode (through ts_gemertmap) instead of GPS coordinates, also for existing fines. No config change."
   }
 }

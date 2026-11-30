@@ -85,7 +85,7 @@
     "icon": "🅿️",
     "category": "Overige scripts",
     "initialVersion": "1.0.1",
-    "description": "Parkeren en parkeercontrole voor Gemert RP."
+    "description": "Parkeren en parkeercontrole voor Gemert RP. Werkt op ESX, QBCore en Qbox."
   },
   {
     "id": "tgc_bot",

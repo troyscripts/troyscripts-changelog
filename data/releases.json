@@ -1,5 +1,40 @@
 [
   {
+    "script": "ts_parkeerapp",
+    "version": "1.3.1",
+    "date": "2026-11-30",
+    "status": "draft",
+    "highlights": [
+      "Werkt nu op ESX, QBCore en Qbox via ts_bridge.",
+      "Een parkeerboete toont de straat en de dichtstbijzijnde postcode in plaats van GPS-coördinaten."
+    ],
+    "changes": [
+      "De kentekenhouder voor een parkeerboete komt uit de voertuigtabel van het framework dat ts_bridge gebruikt: owned_vehicles (ESX) of player_vehicles (QBCore en Qbox). Kentekens met spaties of streepjes worden nog steeds gevonden.",
+      "Op QBCore en Qbox is ts_bridge 1.4.0 nodig; op ESX werkt ook een oudere bridge.",
+      "Boete in de app: straat, kruising en dichtstbijzijnde postcode (via ts_gemertmap, binnen 1500 meter). Zonder straat en postcode blijft GPS de terugval. Geldt ook voor bestaande boetes.",
+      "Geen configwijziging; configschema blijft 1.3.0."
+    ],
+    "files": [
+      "server/main.lua",
+      "client/main.lua",
+      "web/app.js",
+      "locales/nl.lua",
+      "locales/en.lua",
+      "fxmanifest.lua",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "tests/premium_spec.lua",
+      "tests/place_spec.lua"
+    ],
+    "instructions": [
+      "Bewaar config/config.lua en eigen teksten in locales/.",
+      "Download de update via https://portal.cfx.re/assets/granted-assets en vervang de volledige resourcemap.",
+      "Op QBCore of Qbox: werk eerst ts_bridge bij naar 1.4.0.",
+      "Herstart ts_parkeerapp en open een boete in de app: de plek staat er als straat en postcode."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_parkeerapp v1.3.1; goedgekeurd na test op de testserver op 30 november 2026."
+  },
+  {
     "script": "ts_scoreboard",
     "version": "1.2.0",
     "date": "2026-11-30",
