@@ -54,7 +54,6 @@
     "summary": "Nederlandse kentekens, kentekenbewijs en optionele JG-/Sky-koppelingen.",
     "providers": [
       "oxmysql",
-      "es_extended",
       "ox_lib",
       "ox_inventory"
     ],
@@ -63,15 +62,15 @@
     ],
     "onesync": true,
     "requirements": [
-      "OneSync, ESX, ox_lib, oxmysql, ox_inventory en ts_bridge.",
-      "Voor betaalde kentekenbewijzen moet de ingestelde politierekening bestaan; de documentatie gebruikt society_police.",
+      "OneSync, ox_lib, oxmysql, ox_inventory en ts_bridge 1.4.0. Werkt op ESX, QBCore en Qbox; ook op QBCore/Qbox is ox_inventory nodig.",
+      "Voor betaalde kentekenbewijzen moet de ingestelde politierekening bestaan: society_police (ESX) of de jobrekening police (qb-banking, Renewed-Banking).",
       "JG Dealerships, JG Advanced Garages en MrNewbVehicleKeys zijn integraties en niet automatisch voor iedere server verplicht.",
       "Herhaald controleren met ts_nlplates_check vereist ts_bridge 1.2.2 of nieuwer.",
       "Ingame instellen via /tsconfig en het loket plaatsen in het tabblad Locaties vereisen ts_bridge 1.3.3."
     ],
     "install": [
       "Plaats ts_nlplates als volledige resource, inclusief textures/, stream/, fxmanifest.lua en config/.",
-      "Importeer sql/install.sql voor de nieuwe registratiegegevens.",
+      "Importeer de SQL van je framework: sql/esx/install.sql (ESX) of sql/qb/install.sql (QBCore en Qbox). Niet allebei.",
       "Voeg uitsluitend het ontbrekende kentekenbewijs-item toe aan ox_inventory/data/items.lua. Het eigen kentekenbewijs.png-icoon moet je zelf plaatsen.",
       "Configureer kentekenpatroon en optionele JG-adapters volgens de meegeleverde documentatie."
     ],
@@ -80,14 +79,16 @@
       "Vervang de hele map; neem eigen waarden over in config/config.lua en webhookinstellingen in config/webhooks.lua.",
       "Oude opgeslagen kentekens met streepjes vereisen een afzonderlijke offline migratie; alleen Config.PlateFormat aanpassen zet geen opgeslagen voertuigen om.",
       "Controleer de bestaande JG-/Sky-koppelingen en start de hele server opnieuw wanneer items of kentekens zijn gemigreerd.",
-      "Vanaf 1.1.4: neem Config.IngameConfig = true over, zet Config.Version = '1.0.7' en voeg in Config.Replacement ped, pedModel en marker toe. Plaats daarna het loket opnieuw zodat de kijkrichting van de medewerker wordt opgeslagen."
+      "Vanaf 1.1.4: neem Config.IngameConfig = true over, zet Config.Version = '1.0.7' en voeg in Config.Replacement ped, pedModel en marker toe. Plaats daarna het loket opnieuw zodat de kijkrichting van de medewerker wordt opgeslagen.",
+      "Vanaf 1.1.5: eerst ts_bridge 1.4.0. Bij een bestaande installatie is geen SQL nodig; de oude sql/install.sql is vervangen door sql/esx/ en sql/qb/."
     ],
     "verify": [
       "Controleer een nieuwe auto, garage en voertuigslot met hetzelfde kenteken.",
       "Open een dashboardkastje, bekijk/toon het kentekenbewijs en controleer de uitgifte.",
       "Controleer vervangingskosten en society_police, indien betaald uitgeven is ingeschakeld.",
       "Voer ts_nlplates_check uit in de serverconsole en controleer de versiemelding via ts_bridge.",
-      "Open /tsconfig → Kentekens → Locaties, plaats het loket met de muis en controleer dat de medewerker daar staat."
+      "Open /tsconfig → Kentekens → Locaties, plaats het loket met de muis en controleer dat de medewerker daar staat.",
+      "Controleer bij het starten de consoleregel [ts_nlplates] Framework … voertuigtabel … SQL: die hoort bij jouw framework."
     ],
     "warnings": [
       "De optionele offline kentekenmigratie is een afzonderlijke resource en mag niet standaard worden ge-ensured.",
@@ -493,7 +494,7 @@
       "Optioneel: ts_gemertmap voor de postcode bij een boete. Zonder ts_gemertmap toont de app alleen de straat."
     ],
     "install": [
-      "Plaats ts_parkeerapp als eigen resource en importeer sql/install.sql in dezelfde MariaDB-database als ESX/Sky Phone.",
+      "Plaats ts_parkeerapp als eigen resource en importeer sql/install.sql in dezelfde MariaDB-database als je framework (ESX, QBCore of Qbox) en Sky Phone.",
       "Test de bestaande camerafoto- en galerij-upload in Sky Phone voordat je de parkeerapp gebruikt.",
       "Configureer brandweerrekening, politiebanen, tarieven en boetebetalingen in config/config.lua of via /tsconfig → Parkeerapp.",
       "Start de parkeerapp nadat oxmysql, ox_lib, ts_bridge en sky_phone actief zijn."

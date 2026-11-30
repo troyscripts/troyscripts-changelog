@@ -485,7 +485,7 @@
             {
               "key": "Config.CompanyNames",
               "default": "taxi = 'Cab & Co', ...",
-              "text": "Company name on the document per ESX job. Not set = the ESX label."
+              "text": "Company name on the document per job. Not set = the framework job label (ESX, QBCore or Qbox)."
             }
           ]
         },
@@ -520,7 +520,7 @@
             {
               "key": "Config.Replacement.adminGroups",
               "default": "{ admin, owner, superadmin, god }",
-              "text": "ESX groups allowed to place desks."
+              "text": "Groups allowed to place desks (ESX group, or QBCore/Qbox group through the bridge)."
             },
             {
               "key": "Config.Replacement.companyMinGrade",

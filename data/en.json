@@ -6,7 +6,7 @@
     ],
     "ts_nlplates": [
       "Dutch License Plates",
-      "Dutch-style license plates and registration documents for FiveM."
+      "Dutch-style license plates and registration documents for FiveM. Works on ESX, QBCore and Qbox."
     ],
     "ts_nlplates_migrate": [
       "License Plate Migration",
@@ -126,15 +126,15 @@
       ],
       "onesync": true,
       "requirements": [
-        "OneSync, ESX, ox_lib, oxmysql, ox_inventory and ts_bridge are required.",
-        "For paid registration documents, the configured police society account must exist; the documentation uses society_police.",
+        "OneSync, ox_lib, oxmysql, ox_inventory and ts_bridge 1.4.0 are required. Works on ESX, QBCore and Qbox; ox_inventory is also required on QBCore/Qbox.",
+        "For paid registration documents, the configured police account must exist: society_police (ESX) or the police job account (qb-banking, Renewed-Banking).",
         "JG Dealerships, JG Advanced Garages and MrNewbVehicleKeys are optional integrations and are not required for every server.",
         "Repeated checks with ts_nlplates_check require ts_bridge 1.2.2 or newer.",
         "In-game configuration through /tsconfig and placing the counter in the Locations tab require ts_bridge 1.3.3."
       ],
       "install": [
         "Place the full ts_nlplates resource, including textures/, stream/, fxmanifest.lua and config/.",
-        "Import sql/install.sql for the new registration data.",
+        "Import the SQL for your framework: sql/esx/install.sql (ESX) or sql/qb/install.sql (QBCore and Qbox). Not both.",
         "Add only the missing registration document item to ox_inventory/data/items.lua. Supply the kentekenbewijs.png icon yourself.",
         "Configure your license plate format and any optional JG integrations according to the included documentation."
       ],
@@ -143,14 +143,16 @@
         "Replace the complete resource folder. Transfer your custom settings to config/config.lua and webhook settings to config/webhooks.lua.",
         "Existing saved license plates containing hyphens require a separate offline migration. Changing Config.PlateFormat alone does not modify stored vehicles.",
         "Check existing JG/Sky integrations and restart the server if items or license plates have been migrated.",
-        "From 1.1.4: add Config.IngameConfig = true, set Config.Version = '1.0.7' and add ped, pedModel and marker to Config.Replacement. Then place the counter again so the clerk's heading is stored."
+        "From 1.1.4: add Config.IngameConfig = true, set Config.Version = '1.0.7' and add ped, pedModel and marker to Config.Replacement. Then place the counter again so the clerk's heading is stored.",
+        "From 1.1.5: ts_bridge 1.4.0 first. An existing installation needs no SQL; the old sql/install.sql is replaced by sql/esx/ and sql/qb/."
       ],
       "verify": [
         "Check that a newly created vehicle, garage and key system all use the same plate.",
         "Open a supported glovebox and view or show a registration document.",
         "If paid documents are enabled, verify replacement costs and the society_police account.",
         "Run ts_nlplates_check in the server console and check the version message through ts_bridge.",
-        "Open /tsconfig → Plates → Locations, place the counter with the mouse and check that the clerk stands there."
+        "Open /tsconfig → Plates → Locations, place the counter with the mouse and check that the clerk stands there.",
+        "On start, check the console line [ts_nlplates] Framework … vehicle table … SQL: it should match your framework."
       ],
       "warnings": [
         "The optional offline license plate migration is a separate resource and must not be started by default.",
@@ -558,7 +560,7 @@
         "Optional: ts_gemertmap for the postcode on a fine. Without it the app shows the street only."
       ],
       "install": [
-        "Install ts_parkeerapp as its own resource and import sql/install.sql into the same MariaDB database used by ESX and Sky Phone.",
+        "Install ts_parkeerapp as its own resource and import sql/install.sql into the same MariaDB database used by your framework (ESX, QBCore or Qbox) and Sky Phone.",
         "First test Sky Phone's own camera and gallery uploads.",
         "Set the fire department account, police jobs, prices and fines in config/config.lua or through /tsconfig → Parking app.",
         "Start ts_parkeerapp after oxmysql, ox_lib, ts_bridge and sky_phone."

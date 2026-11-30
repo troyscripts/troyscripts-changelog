@@ -13,7 +13,7 @@
     "icon": "🚘",
     "category": "Voertuigen",
     "initialVersion": "1.1.2",
-    "description": "Nederlandse kentekens en kentekenbewijzen voor FiveM."
+    "description": "Nederlandse kentekens en kentekenbewijzen voor FiveM. Werkt op ESX, QBCore en Qbox."
   },
   {
     "id": "ts_nlplates_migrate",

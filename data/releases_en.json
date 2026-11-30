@@ -289,5 +289,8 @@
   },
   "ts_parkeerapp@1.3.1": {
     "summary": "Now works on ESX, QBCore and Qbox through ts_bridge: the plate owner for a parking fine comes from the vehicle table of the framework the bridge uses (owned_vehicles or player_vehicles); QBCore and Qbox need ts_bridge 1.4.0. A parking fine in the app now shows the street, crossing and nearest postcode (through ts_gemertmap) instead of GPS coordinates, also for existing fines. No config change."
+  },
+  "ts_nlplates@1.1.5": {
+    "summary": "Now works on ESX, QBCore and Qbox through ts_bridge 1.4.0: vehicle owner, job labels, money, permissions and the player-loaded moment all go through the bridge. Separate SQL per framework: sql/esx/install.sql and sql/qb/install.sql (was sql/install.sql); both only create ts_nlplates tables. On start the console shows the framework, vehicle table and matching SQL, and names the missing table if needed. No config change."
   }
 }

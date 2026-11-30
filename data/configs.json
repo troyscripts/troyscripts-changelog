@@ -485,7 +485,7 @@
             {
               "key": "Config.CompanyNames",
               "default": "taxi = 'Cab & Co', ...",
-              "text": "Bedrijfsnaam op het bewijs per ESX-job. Niet ingevuld = het label uit ESX."
+              "text": "Bedrijfsnaam op het bewijs per job. Niet ingevuld = het joblabel van het framework (ESX, QBCore of Qbox)."
             }
           ]
         },
@@ -520,7 +520,7 @@
             {
               "key": "Config.Replacement.adminGroups",
               "default": "{ admin, owner, superadmin, god }",
-              "text": "ESX-groepen die loketten mogen plaatsen."
+              "text": "Groepen die loketten mogen plaatsen (ESX-groep, of QBCore/Qbox-groep via de bridge)."
             },
             {
               "key": "Config.Replacement.companyMinGrade",
