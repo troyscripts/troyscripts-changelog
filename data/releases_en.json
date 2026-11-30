@@ -283,5 +283,8 @@
   },
   "ts_bridge@1.4.0": {
     "summary": "QBCore and Qbox support alongside ESX. With Framework = 'auto' (new default) the bridge detects Qbox, QBCore or ESX itself, as well as the inventory (ox_inventory, qb-inventory), bank and society accounts (apex_banking, qb-banking, Renewed-Banking, qb-management, esx_addonaccount). Players, jobs, grades, duty status, groups, money and vehicle ownership (player_vehicles) work on all three frameworks; hooks, trunks and gloveboxes still need ox_inventory. The weapon list in /tsconfig also knows QBCore and Qbox weapons, ts_bridge_check shows what the bridge uses, and the install folder is split into install/esx and install/qb. Console messages are now also in English. Config schema 0.2.0 → 0.3.0; existing values such as 'esx' and 'apex' stay valid."
+  },
+  "ts_scoreboard@1.2.0": {
+    "summary": "Now works on ESX, QBCore and Qbox through ts_bridge 1.4.0: players, jobs, grades, duty status, groups and character names come from the bridge. New Count on-duty only setting (Config.CountOnDutyOnly, on by default, also in /tsconfig): jobs, businesses and police for heists only count on-duty players, while the player list shows everyone. Staff groups work on every framework (god added by default). \"Hide my info\" is now remembered after reconnecting. With an older ts_bridge the scoreboard keeps working and the console says once that 1.4.0 is required. Config schema 1.1.0 → 1.2.0."
   }
 }

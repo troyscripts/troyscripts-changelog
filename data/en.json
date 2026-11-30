@@ -50,7 +50,7 @@
     ],
     "ts_scoreboard": [
       "Scoreboard",
-      "Scoreboard with an extended and a compact view, fully configurable through /tsconfig."
+      "Scoreboard with an extended and a compact view, fully configurable through /tsconfig. Works on ESX, QBCore and Qbox."
     ]
   },
   "categories": {
@@ -654,8 +654,8 @@
       ],
       "onesync": false,
       "requirements": [
-        "ts_bridge 1.3.3 or newer and ox_lib (through ts_bridge).",
-        "ESX for jobs, staff groups and character names. No SQL or inventory required."
+        "ts_bridge 1.4.0 or newer and ox_lib (through ts_bridge).",
+        "Works on ESX, QBCore and Qbox: jobs, duty, staff groups and character names come through the bridge. No SQL or inventory required."
       ],
       "install": [
         "Install the full ts_scoreboard folder, including config/, html/ and locales/.",
@@ -666,13 +666,15 @@
       "update": [
         "Keep config/config.lua and your own texts in locales/.",
         "Replace the full folder and restart ts_scoreboard. In-game settings are kept in ts_bridge.",
-        "From 1.1.0: add Config.Version = '1.1.0' and the HeadIds, HeadIdsDistance, HeadIdsLineOfSight and HeadIdsOwn lines to config/config.lua."
+        "From 1.1.0: add Config.Version = '1.1.0' and the HeadIds, HeadIdsDistance, HeadIdsLineOfSight and HeadIdsOwn lines to config/config.lua.",
+        "From 1.2.0: update ts_bridge to 1.4.0 first and add Config.Version = '1.2.0' and Config.CountOnDutyOnly = true to config/config.lua."
       ],
       "verify": [
         "Press F11: check counts, heists, businesses, search and Hide my info with a second player.",
         "Click Compact and check the panel at the top right.",
         "Upload a logo in /tsconfig → Scoreboard and check it on the scoreboard.",
-        "Open the scoreboard next to another player: an ID appears above both heads and disappears when you close the scoreboard."
+        "Open the scoreboard next to another player: an ID appears above both heads and disappears when you close the scoreboard.",
+        "Go off duty: the counts drop, you stay in the player list. Click Hide my info and reconnect: you stay hidden."
       ],
       "warnings": [
         "Icons load from Font Awesome over the internet; without internet on the client only the icons are missing."

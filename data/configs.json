@@ -2516,7 +2516,7 @@
             {
               "key": "Config.IngameConfig",
               "default": "true",
-              "text": "true = alles instellen via /tsconfig van ts_bridge (1.3.3+); bij de eerste start worden de waarden uit config.lua eenmalig overgenomen. false = alleen config.lua."
+              "text": "true = alles instellen via /tsconfig van ts_bridge (1.4.0+); bij de eerste start worden de waarden uit config.lua eenmalig overgenomen. false = alleen config.lua."
             },
             {
               "key": "Config.Locale",
@@ -2601,7 +2601,7 @@
             {
               "key": "Config.UseRpNames",
               "default": "false",
-              "text": "true = ESX-personagenaam, false = FiveM-naam."
+              "text": "true = personagenaam (ESX, QBCore of Qbox), false = FiveM-naam."
             },
             {
               "key": "Config.CompactTop / CompactRight / CompactWidth / Scale",
@@ -2621,12 +2621,17 @@
             {
               "key": "Config.Jobs",
               "default": "{ { job, label, icon, count, business, min } }",
-              "text": "Per ESX-job: aantal in dienst tonen en/of als bedrijf open/dicht tonen (open vanaf min)."
+              "text": "Per job (ESX, QBCore of Qbox): aantal in dienst tonen en/of als bedrijf open/dicht tonen (open vanaf min)."
             },
             {
               "key": "Config.PoliceJobs",
               "default": "{ police = true }",
               "text": "Jobs die als politie tellen voor de heists."
+            },
+            {
+              "key": "Config.CountOnDutyOnly",
+              "default": "true",
+              "text": "Alleen spelers in dienst tellen mee bij beroepen, bedrijven en politie. false = iedereen met de job. De spelerslijst toont altijd iedereen."
             },
             {
               "key": "Config.Robberies",
@@ -2635,8 +2640,8 @@
             },
             {
               "key": "Config.StaffGroups / StaffAce",
-              "default": "{ admin, superadmin, mod } / 'ts_scoreboard.staff'",
-              "text": "ESX-groepen en ACE die als staff tellen."
+              "default": "{ admin, superadmin, mod, god } / 'ts_scoreboard.staff'",
+              "text": "Groepen (ESX-groep, of bij QBCore/Qbox de ACE-groep/permissie) en ACE die als staff tellen."
             },
             {
               "key": "Config.UpdateInterval",

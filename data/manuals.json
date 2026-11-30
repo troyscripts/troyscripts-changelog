@@ -590,8 +590,8 @@
     ],
     "onesync": false,
     "requirements": [
-      "ts_bridge 1.3.3 of nieuwer en ox_lib (via ts_bridge).",
-      "ESX voor beroepen, staffgroepen en personagenamen. Geen SQL of inventory nodig."
+      "ts_bridge 1.4.0 of nieuwer en ox_lib (via ts_bridge).",
+      "Werkt op ESX, QBCore en Qbox: beroepen, dienst, staffgroepen en personagenamen komen via de bridge. Geen SQL of inventory nodig."
     ],
     "install": [
       "Installeer de volledige map ts_scoreboard, inclusief config/, html/ en locales/.",
@@ -602,13 +602,15 @@
     "update": [
       "Bewaar config/config.lua en eigen teksten in locales/.",
       "Vervang de volledige map en herstart ts_scoreboard. Ingame instellingen blijven bewaard in ts_bridge.",
-      "Vanaf 1.1.0: neem Config.Version = '1.1.0' en de regels HeadIds, HeadIdsDistance, HeadIdsLineOfSight en HeadIdsOwn over in config/config.lua."
+      "Vanaf 1.1.0: neem Config.Version = '1.1.0' en de regels HeadIds, HeadIdsDistance, HeadIdsLineOfSight en HeadIdsOwn over in config/config.lua.",
+      "Vanaf 1.2.0: werk eerst ts_bridge bij naar 1.4.0 en neem Config.Version = '1.2.0' en Config.CountOnDutyOnly = true over in config/config.lua."
     ],
     "verify": [
       "Druk op F11: controleer aantallen, heists, bedrijven, zoeken en Verberg mijn info met een tweede speler.",
       "Klik op Compact en controleer het paneel rechtsboven.",
       "Upload een logo in /tsconfig → Scoreboard en controleer het in het scoreboard.",
-      "Open het scoreboard naast een andere speler: boven beide hoofden staat een ID, die verdwijnt als je het scoreboard sluit."
+      "Open het scoreboard naast een andere speler: boven beide hoofden staat een ID, die verdwijnt als je het scoreboard sluit.",
+      "Ga uit dienst: de aantallen dalen, je blijft in de spelerslijst. Klik Verberg mijn info, log opnieuw in: je blijft verborgen."
     ],
     "warnings": [
       "De iconen komen van Font Awesome via internet; zonder internet op de client ontbreken alleen de iconen."

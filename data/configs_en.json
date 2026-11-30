@@ -2516,7 +2516,7 @@
             {
               "key": "Config.IngameConfig",
               "default": "true",
-              "text": "true = configure everything through /tsconfig of ts_bridge (1.3.3+); config.lua values are imported once on first start. false = config.lua only."
+              "text": "true = configure everything through /tsconfig of ts_bridge (1.4.0+); config.lua values are imported once on first start. false = config.lua only."
             },
             {
               "key": "Config.Locale",
@@ -2601,7 +2601,7 @@
             {
               "key": "Config.UseRpNames",
               "default": "false",
-              "text": "true = ESX character name, false = FiveM name."
+              "text": "true = character name (ESX, QBCore or Qbox), false = FiveM name."
             },
             {
               "key": "Config.CompactTop / CompactRight / CompactWidth / Scale",
@@ -2621,12 +2621,17 @@
             {
               "key": "Config.Jobs",
               "default": "{ { job, label, icon, count, business, min } }",
-              "text": "Per ESX job: show the on-duty count and/or show as a business open/closed (open from min)."
+              "text": "Per job (ESX, QBCore or Qbox): show the on-duty count and/or show as an open/closed business (open from min)."
             },
             {
               "key": "Config.PoliceJobs",
               "default": "{ police = true }",
               "text": "Jobs that count as police for the heists."
+            },
+            {
+              "key": "Config.CountOnDutyOnly",
+              "default": "true",
+              "text": "Only on-duty players count for jobs, businesses and police. false = everyone with the job. The player list always shows everyone."
             },
             {
               "key": "Config.Robberies",
@@ -2635,8 +2640,8 @@
             },
             {
               "key": "Config.StaffGroups / StaffAce",
-              "default": "{ admin, superadmin, mod } / 'ts_scoreboard.staff'",
-              "text": "ESX groups and ACE counting as staff."
+              "default": "{ admin, superadmin, mod, god } / 'ts_scoreboard.staff'",
+              "text": "Groups (ESX group, or on QBCore/Qbox the ACE group/permission) and ACE counting as staff."
             },
             {
               "key": "Config.UpdateInterval",

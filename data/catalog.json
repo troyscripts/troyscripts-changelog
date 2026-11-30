@@ -101,6 +101,6 @@
     "icon": "📋",
     "category": "Gameplay",
     "initialVersion": "1.0.0",
-    "description": "Scoreboard met uitgebreide en compacte weergave, volledig in te stellen via /tsconfig."
+    "description": "Scoreboard met uitgebreide en compacte weergave, volledig in te stellen via /tsconfig. Werkt op ESX, QBCore en Qbox."
   }
 ]

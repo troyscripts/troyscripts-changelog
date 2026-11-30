@@ -1,5 +1,45 @@
 [
   {
+    "script": "ts_scoreboard",
+    "version": "1.2.0",
+    "date": "2026-11-30",
+    "status": "draft",
+    "highlights": [
+      "Werkt nu op ESX, QBCore en Qbox via ts_bridge 1.4.0.",
+      "Alleen spelers in dienst tellen mee, en \"Verberg mijn info\" blijft bewaard na opnieuw inloggen."
+    ],
+    "changes": [
+      "Spelers, jobs, rangen, dienststatus, groepen en personagenamen komen via ts_bridge; het scoreboard praat niet meer zelf met ESX.",
+      "Nieuw: Alleen in dienst tellen (Config.CountOnDutyOnly, standaard aan, ook in /tsconfig). Beroepen, bedrijven en politie voor heists tellen alleen spelers in dienst; de spelerslijst toont iedereen.",
+      "Staffgroepen werken op alle frameworks (ESX-groep, of bij QBCore/Qbox de ACE-groep en QBCore-permissies); god staat standaard in de lijst.",
+      "\"Verberg mijn info\" wordt bij de speler bewaard en geldt ook na opnieuw inloggen of een herstart.",
+      "Met een oudere ts_bridge blijft het scoreboard werken (zonder beroepen en namen) en meldt de console één keer dat 1.4.0 nodig is.",
+      "Configschema 1.1.0 → 1.2.0."
+    ],
+    "files": [
+      "server/main.lua",
+      "client/main.lua",
+      "config/config.lua",
+      "config/schema.json",
+      "locales/nl.lua",
+      "locales/en.lua",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/INSTALLATIE.md",
+      "tests/bridge_spec.lua",
+      "tests/hide_spec.lua"
+    ],
+    "instructions": [
+      "Werk eerst ts_bridge bij naar 1.4.0.",
+      "Bewaar config/config.lua en eigen teksten in locales/. Download de update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map.",
+      "Neem in je eigen config/config.lua over: Config.Version = '1.2.0' en Config.CountOnDutyOnly = true (onder Config.PoliceJobs). Op QBCore of Qbox: zet god = true in Config.StaffGroups.",
+      "Herstart ts_scoreboard en controleer de aantallen, staff en Verberg mijn info na opnieuw inloggen."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_scoreboard v1.2.0; goedgekeurd na test op de testserver op 30 november 2026."
+  },
+  {
     "script": "ts_bridge",
     "version": "1.4.0",
     "date": "2026-11-30",
