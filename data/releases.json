@@ -3,7 +3,7 @@
     "script": "ts_bridge",
     "version": "1.4.0",
     "date": "2026-11-30",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "Ondersteuning voor QBCore en Qbox naast ESX; de bridge herkent zelf welk framework, welke inventory en welke bank draaien."
     ],
