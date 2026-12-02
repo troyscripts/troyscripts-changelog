@@ -6,12 +6,13 @@
     "status": "published",
     "highlights": [
       "Het log \"Lid gewijzigd\" meldt geen nep-bijnaamwijzigingen meer van \"onbekend\" naar de huidige bijnaam.",
-      "Logs zijn beter leesbaar: Nederlandse titels en tijden in je eigen tijdzone."
+      "Logs zijn beter leesbaar: ze volgen de ingestelde logtaal (ook Engels of beide talen), met Nederlandse titels en tijden in je eigen tijdzone."
     ],
     "changes": [
       "Had de bot de vorige gegevens van een lid niet in zijn geheugen (bijvoorbeeld na een herstart), dan leek elke wijziging aan dat lid op een nieuwe bijnaam. Nu meldt het log eerlijk dat niet bekend is wat er veranderde, met de huidige bijnaam en rollen en een verwijzing naar het Discord-auditlog.",
       "In die situatie verschijnen ook geen onterechte meldingen \"Lidrollen gewijzigd\" en \"Time-out gewijzigd\" meer.",
       "Een lid zonder bijnaam heet nu \"Geen bijnaam\" in plaats van \"onbekend\".",
+      "De Discord-logs (zoals \"Slashcommand\", \"Lid gewijzigd\" en \"Bericht verwijderd\") volgen nu de logtaal (Logging.Language). Voorheen bleven titels en veldnamen altijd Nederlands, ook bij en of both. Bij both staan veldnamen op één regel, bijvoorbeeld \"Gebruiker / User\".",
       "\"Online-status gewijzigd\" verschijnt niet meer met \"onbekend → online\" als de vorige status niet bekend was.",
       "Titels als \"GuildRole: aangemaakt\" zijn nu Nederlands, bijvoorbeeld \"Rol aangemaakt\" en \"Kanaal gewijzigd\" (Engelse servers: \"Role created\").",
       "Tijden (time-out tot, booster sinds, account aangemaakt, evenementtijden) staan nu als Discord-tijd in de tijdzone van de lezer in plaats van als UTC-tekst."
