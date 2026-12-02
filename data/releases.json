@@ -18,13 +18,14 @@
       "Tijden (time-out tot, booster sinds, account aangemaakt, evenementtijden) staan nu als Discord-tijd in de tijdzone van de lezer in plaats van als UTC-tekst.",
       "De Discord-auditlog is duidelijker: de titel zegt wat er gebeurde (\"Auditlog: Kanaal gewijzigd\" in plaats van \"Discord-auditlog\" met \"ChannelUpdate\"), \"Gedaan door\" en \"Doel\" staan bovenaan, en \"Reden: Niet opgegeven\" verschijnt alleen nog als er echt een reden is.",
       "Een gebruiker of bot die de bot niet kent, staat niet meer als \"Onbekende gebruiker\" in de logs, maar als vermelding, zodat Discord zelf de naam toont. Er wordt niemand gepingd.",
-      "Bij \"Kanaal gewijzigd\" en \"Rol gewijzigd\" staat het kanaal of de rol nu net als in de andere logs, met naam en ID."
+      "Bij \"Kanaal gewijzigd\" en \"Rol gewijzigd\" staat het kanaal of de rol nu net als in de andere logs, met naam en ID.",
+      "Beveiligingsupdate: het onderliggende package ws (gebruikt door discord.js) gaat van 8.21.1 naar 8.23.1. Daarmee verdwijnt de melding \"1 high severity vulnerability\" bij npm ci."
     ],
     "files": [],
     "instructions": [
       "Neem de volledige release over en voer npm ci uit.",
       "Geen npm run deploy nodig: er zijn geen nieuwe of gewijzigde slashcommands.",
-      "Geen databasewijzigingen, geen nieuwe instellingen en geen nieuwe dependencies."
+      "Geen databasewijzigingen en geen nieuwe instellingen. Alleen ws in package-lock.json is bijgewerkt; npm ci installeert dat automatisch."
     ],
     "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v3.9.2; getest op de testserver."
   },
