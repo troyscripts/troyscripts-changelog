@@ -1,5 +1,30 @@
 [
   {
+    "script": "tgc_bot",
+    "version": "3.9.2",
+    "date": "2026-12-02",
+    "status": "published",
+    "highlights": [
+      "Het log \"Lid gewijzigd\" meldt geen nep-bijnaamwijzigingen meer van \"onbekend\" naar de huidige bijnaam.",
+      "Logs zijn beter leesbaar: Nederlandse titels en tijden in je eigen tijdzone."
+    ],
+    "changes": [
+      "Had de bot de vorige gegevens van een lid niet in zijn geheugen (bijvoorbeeld na een herstart), dan leek elke wijziging aan dat lid op een nieuwe bijnaam. Nu meldt het log eerlijk dat niet bekend is wat er veranderde, met de huidige bijnaam en rollen en een verwijzing naar het Discord-auditlog.",
+      "In die situatie verschijnen ook geen onterechte meldingen \"Lidrollen gewijzigd\" en \"Time-out gewijzigd\" meer.",
+      "Een lid zonder bijnaam heet nu \"Geen bijnaam\" in plaats van \"onbekend\".",
+      "\"Online-status gewijzigd\" verschijnt niet meer met \"onbekend → online\" als de vorige status niet bekend was.",
+      "Titels als \"GuildRole: aangemaakt\" zijn nu Nederlands, bijvoorbeeld \"Rol aangemaakt\" en \"Kanaal gewijzigd\" (Engelse servers: \"Role created\").",
+      "Tijden (time-out tot, booster sinds, account aangemaakt, evenementtijden) staan nu als Discord-tijd in de tijdzone van de lezer in plaats van als UTC-tekst."
+    ],
+    "files": [],
+    "instructions": [
+      "Neem de volledige release over en voer npm ci uit.",
+      "Geen npm run deploy nodig: er zijn geen nieuwe of gewijzigde slashcommands.",
+      "Geen databasewijzigingen, geen nieuwe instellingen en geen nieuwe dependencies."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v3.9.2; getest op de testserver."
+  },
+  {
     "script": "ts_keycard",
     "version": "1.4.0",
     "date": "2026-11-30",
