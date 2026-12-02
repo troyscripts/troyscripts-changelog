@@ -15,7 +15,10 @@
       "De Discord-logs (zoals \"Slashcommand\", \"Lid gewijzigd\" en \"Bericht verwijderd\") volgen nu de logtaal (Logging.Language). Voorheen bleven titels en veldnamen altijd Nederlands, ook bij en of both. Bij both staan veldnamen op één regel, bijvoorbeeld \"Gebruiker / User\".",
       "\"Online-status gewijzigd\" verschijnt niet meer met \"onbekend → online\" als de vorige status niet bekend was.",
       "Titels als \"GuildRole: aangemaakt\" zijn nu Nederlands, bijvoorbeeld \"Rol aangemaakt\" en \"Kanaal gewijzigd\" (Engelse servers: \"Role created\").",
-      "Tijden (time-out tot, booster sinds, account aangemaakt, evenementtijden) staan nu als Discord-tijd in de tijdzone van de lezer in plaats van als UTC-tekst."
+      "Tijden (time-out tot, booster sinds, account aangemaakt, evenementtijden) staan nu als Discord-tijd in de tijdzone van de lezer in plaats van als UTC-tekst.",
+      "De Discord-auditlog is duidelijker: de titel zegt wat er gebeurde (\"Auditlog: Kanaal gewijzigd\" in plaats van \"Discord-auditlog\" met \"ChannelUpdate\"), \"Gedaan door\" en \"Doel\" staan bovenaan, en \"Reden: Niet opgegeven\" verschijnt alleen nog als er echt een reden is.",
+      "Een gebruiker of bot die de bot niet kent, staat niet meer als \"Onbekende gebruiker\" in de logs, maar als vermelding, zodat Discord zelf de naam toont. Er wordt niemand gepingd.",
+      "Bij \"Kanaal gewijzigd\" en \"Rol gewijzigd\" staat het kanaal of de rol nu net als in de andere logs, met naam en ID."
     ],
     "files": [],
     "instructions": [
