@@ -3,7 +3,7 @@
     "script": "ts_handling",
     "version": "1.0.0",
     "date": "2026-12-03",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "Nieuw: ingame handling editor per voertuigmodel. Je past de handling live aan, test hem met een meet-HUD en slaat hem op in de database."
     ],
