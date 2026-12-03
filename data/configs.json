@@ -2661,6 +2661,93 @@
           }
         ]
       }
+    },
+    "ts_handling": {
+      "intro": "Alle instellingen staan in config/config.lua; de handling zelf stel je ingame in met /handling.",
+      "files": [
+        {
+          "path": "config/config.lua",
+          "side": "gedeeld",
+          "text": "Alle instellingen, velden en Stage presets."
+        },
+        {
+          "path": "sql/ts_handling.sql",
+          "side": "server",
+          "text": "Databasetabel; wordt ook automatisch aangemaakt."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Menu en rechten",
+          "options": [
+            {
+              "key": "Config.Command / Config.OpenKey",
+              "default": "'handling' / 'F6'",
+              "text": "Command en standaardtoets om het menu te openen. Spelers kunnen de toets wijzigen in de GTA-toetsinstellingen."
+            },
+            {
+              "key": "Config.AcePermission",
+              "default": "'ts_handling.admin'",
+              "text": "ACE-recht voor het menu."
+            },
+            {
+              "key": "Config.AdminGroups",
+              "default": "{ god = true, superadmin = true, admin = true }",
+              "text": "Groepen met toegang via ts_bridge (ESX-groep of QBCore/Qbox-groep)."
+            },
+            {
+              "key": "Config.AllowEveryone",
+              "default": "false",
+              "text": "true = iedereen mag handling aanpassen en opslaan. Alleen voor testservers."
+            },
+            {
+              "key": "Config.UpdateCheck",
+              "default": "{ Enabled = true }",
+              "text": "Versiecontrole via ts_bridge."
+            }
+          ]
+        },
+        {
+          "title": "Rijgedrag",
+          "options": [
+            {
+              "key": "Config.LiveApplyDelay",
+              "default": "120",
+              "text": "Vertraging in ms voordat een sliderwijziging op het voertuig wordt gezet."
+            },
+            {
+              "key": "Config.PkFactor",
+              "default": "0.667",
+              "text": "Omrekening pk naar GTA-motorkracht: pk = motorkracht × gewicht × factor."
+            },
+            {
+              "key": "Config.HardSpeedLimit",
+              "default": "true",
+              "text": "true = harde begrenzer op de ingestelde max snelheid."
+            },
+            {
+              "key": "Config.FirstGearRatio / TopGearRatio",
+              "default": "3.33 / 0.90",
+              "text": "Verhoudingen van de 1e en hoogste versnelling bij een ander aantal versnellingen."
+            }
+          ]
+        },
+        {
+          "title": "Velden en presets",
+          "options": [
+            {
+              "key": "Config.Fields",
+              "default": "zie config",
+              "text": "Welke waarden in het menu staan, met bereik en stapgrootte."
+            },
+            {
+              "key": "Config.Presets",
+              "default": "Stock, Stage 1-5",
+              "text": "Vermenigvuldigers (mult) en optellingen (add) op de stock waarden per Stage."
+            }
+          ]
+        }
+      ]
     }
   }
 }

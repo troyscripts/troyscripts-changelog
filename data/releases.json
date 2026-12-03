@@ -1,5 +1,45 @@
 [
   {
+    "script": "ts_handling",
+    "version": "1.0.0",
+    "date": "2026-12-03",
+    "status": "draft",
+    "highlights": [
+      "Nieuw: ingame handling editor per voertuigmodel. Je past de handling live aan, test hem met een meet-HUD en slaat hem op in de database."
+    ],
+    "changes": [
+      "Menu met /handling of F6 (als bestuurder) in de TroyScripts-stijl, met tabbladen voor motor, remmen, grip & sturen, ophanging en gewicht & aero. Elke wijziging staat direct op het voertuig.",
+      "Motor: vermogen in pk (trekkracht, rekent met het gewicht), max snelheid als begrenzer, lengte van de versnellingen en het aantal versnellingen (1-10).",
+      "Presets Stock en Stage 1 t/m 5 (van ECU remap tot volledige race build), berekend vanaf de stock waarden van het voertuig.",
+      "Test-HUD met snelheid, versnelling, toerental, 0-100 km/u, remweg 100-0, topsnelheid en G-krachten.",
+      "Opslaan per model in de database (oxmysql); geldt direct voor alle spelers. Terug naar stock of verwijderen kan altijd.",
+      "Rechten, meldingen en spelernaam via ts_bridge (ESX, QBCore en Qbox)."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "config/config.lua",
+      "client/bridge.lua",
+      "client/main.lua",
+      "server/bridge.lua",
+      "server/main.lua",
+      "server/update_check.lua",
+      "html/index.html",
+      "html/style.css",
+      "html/app.js",
+      "sql/ts_handling.sql",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "version.json"
+    ],
+    "instructions": [
+      "Download het script via https://portal.cfx.re/assets/granted-assets en plaats de map als ts_handling.",
+      "Start ts_handling na oxmysql, ox_lib en ts_bridge (1.4.0 of nieuwer).",
+      "Geef beheerders toegang: add_ace group.admin ts_handling.admin allow, of gebruik Config.AdminGroups.",
+      "De databasetabel wordt bij de eerste start automatisch aangemaakt."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_handling v1.0.0; goedgekeurd na test op de testserver op 3 december 2026."
+  },
+  {
     "script": "tgc_bot",
     "version": "3.9.2",
     "date": "2026-12-02",

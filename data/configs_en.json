@@ -2661,6 +2661,93 @@
           }
         ]
       }
+    },
+    "ts_handling": {
+      "intro": "All settings are in config/config.lua; the handling itself is set in-game with /handling.",
+      "files": [
+        {
+          "path": "config/config.lua",
+          "side": "gedeeld",
+          "text": "All settings, fields and Stage presets."
+        },
+        {
+          "path": "sql/ts_handling.sql",
+          "side": "server",
+          "text": "Database table; is also created automatically."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Menu and permissions",
+          "options": [
+            {
+              "key": "Config.Command / Config.OpenKey",
+              "default": "'handling' / 'F6'",
+              "text": "Command and default key to open the menu. Players can change the key in the GTA key bindings."
+            },
+            {
+              "key": "Config.AcePermission",
+              "default": "'ts_handling.admin'",
+              "text": "ACE permission for the menu."
+            },
+            {
+              "key": "Config.AdminGroups",
+              "default": "{ god = true, superadmin = true, admin = true }",
+              "text": "Groups with access through ts_bridge (ESX group or QBCore/Qbox group)."
+            },
+            {
+              "key": "Config.AllowEveryone",
+              "default": "false",
+              "text": "true = everyone may edit and save handling. Test servers only."
+            },
+            {
+              "key": "Config.UpdateCheck",
+              "default": "{ Enabled = true }",
+              "text": "Version check through ts_bridge."
+            }
+          ]
+        },
+        {
+          "title": "Driving",
+          "options": [
+            {
+              "key": "Config.LiveApplyDelay",
+              "default": "120",
+              "text": "Delay in ms before a slider change is applied to the vehicle."
+            },
+            {
+              "key": "Config.PkFactor",
+              "default": "0.667",
+              "text": "Conversion from hp to GTA drive force: hp = drive force × weight × factor."
+            },
+            {
+              "key": "Config.HardSpeedLimit",
+              "default": "true",
+              "text": "true = hard limiter at the set top speed."
+            },
+            {
+              "key": "Config.FirstGearRatio / TopGearRatio",
+              "default": "3.33 / 0.90",
+              "text": "Ratios of the first and top gear when the number of gears changes."
+            }
+          ]
+        },
+        {
+          "title": "Fields and presets",
+          "options": [
+            {
+              "key": "Config.Fields",
+              "default": "see config",
+              "text": "Which values appear in the menu, with range and step."
+            },
+            {
+              "key": "Config.Presets",
+              "default": "Stock, Stage 1-5",
+              "text": "Multipliers (mult) and additions (add) on the stock values per Stage."
+            }
+          ]
+        }
+      ]
     }
   }
 }

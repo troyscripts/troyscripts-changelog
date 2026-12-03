@@ -625,5 +625,44 @@
       "config/config.lua",
       "locales/ bij eigen vertalingen"
     ]
+  },
+  "ts_handling": {
+    "type": "fivem",
+    "summary": "Ingame handling editor per voertuigmodel met live aanpassen, Stage 1-5 presets, test-HUD en opslag in de database.",
+    "providers": [
+      "ox_lib",
+      "oxmysql"
+    ],
+    "needs": [
+      "ts_bridge"
+    ],
+    "onesync": false,
+    "requirements": [
+      "ts_bridge 1.4.0 of nieuwer en ox_lib (via ts_bridge). Werkt op ESX, QBCore en Qbox.",
+      "oxmysql voor het opslaan van de handling."
+    ],
+    "install": [
+      "Installeer de volledige map ts_handling, inclusief config/, html/ en sql/.",
+      "Start oxmysql, ox_lib en ts_bridge vóór ts_handling.",
+      "Geef beheerders toegang met add_ace group.admin ts_handling.admin allow, of via Config.AdminGroups.",
+      "De tabel ts_handling wordt bij de eerste start automatisch aangemaakt (of importeer sql/ts_handling.sql)."
+    ],
+    "update": [
+      "Bewaar config/config.lua.",
+      "Vervang de volledige map en herstart ts_handling. Opgeslagen handling blijft in de database staan."
+    ],
+    "verify": [
+      "Ga als bestuurder in een voertuig zitten en druk op F6: het menu opent en een slider verandert het voertuig direct.",
+      "Kies een Stage, klik op Rijden & testen en controleer de meetwaarden in de test-HUD.",
+      "Sla op, stap uit en weer in: de opgeslagen handling staat er weer op. Een speler zonder rechten kan het menu niet openen."
+    ],
+    "warnings": [
+      "Handling wordt per voertuigmodel opgeslagen en geldt voor alle voertuigen van dat model.",
+      "Herstart je ts_handling terwijl je in een aangepast voertuig zit, stap dan eerst in een vers voertuig van dat model; anders ziet het script de aangepaste waarden als stock."
+    ],
+    "preserve": [
+      "config/config.lua",
+      "de tabel ts_handling in de database"
+    ]
   }
 }

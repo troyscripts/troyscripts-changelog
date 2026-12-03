@@ -102,5 +102,13 @@
     "category": "Gameplay",
     "initialVersion": "1.0.0",
     "description": "Scoreboard met uitgebreide en compacte weergave, volledig in te stellen via /tsconfig. Werkt op ESX, QBCore en Qbox."
+  },
+  {
+    "id": "ts_handling",
+    "name": "Handling Editor",
+    "icon": "🏎️",
+    "category": "Overige scripts",
+    "initialVersion": "1.0.0",
+    "description": "Ingame handling editor per voertuigmodel met live aanpassen, Stage 1-5 presets, test-HUD en opslag in de database."
   }
 ]

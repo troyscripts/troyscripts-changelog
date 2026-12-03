@@ -51,6 +51,10 @@
     "ts_scoreboard": [
       "Scoreboard",
       "Scoreboard with an extended and a compact view, fully configurable through /tsconfig. Works on ESX, QBCore and Qbox."
+    ],
+    "ts_handling": [
+      "Handling Editor",
+      "In-game handling editor per vehicle model with live editing, Stage 1-5 presets, a test HUD and database storage."
     ]
   },
   "categories": {
@@ -692,6 +696,45 @@
       "preserve": [
         "config/config.lua",
         "locales/ if you customised texts"
+      ]
+    },
+    "ts_handling": {
+      "type": "fivem",
+      "summary": "In-game handling editor per vehicle model with live editing, Stage 1-5 presets, a test HUD and database storage.",
+      "providers": [
+        "ox_lib",
+        "oxmysql"
+      ],
+      "needs": [
+        "ts_bridge"
+      ],
+      "onesync": false,
+      "requirements": [
+        "ts_bridge 1.4.0 or newer and ox_lib (through ts_bridge). Works on ESX, QBCore and Qbox.",
+        "oxmysql to store the handling."
+      ],
+      "install": [
+        "Install the full ts_handling folder, including config/, html/ and sql/.",
+        "Start oxmysql, ox_lib and ts_bridge before ts_handling.",
+        "Give admins access with add_ace group.admin ts_handling.admin allow, or through Config.AdminGroups.",
+        "The ts_handling table is created automatically on first start (or import sql/ts_handling.sql)."
+      ],
+      "update": [
+        "Keep config/config.lua.",
+        "Replace the full folder and restart ts_handling. Saved handling stays in the database."
+      ],
+      "verify": [
+        "Sit in a vehicle as the driver and press F6: the menu opens and a slider changes the vehicle right away.",
+        "Pick a Stage, click Drive & test and check the values in the test HUD.",
+        "Save, leave the vehicle and get back in: the saved handling is applied again. A player without permission cannot open the menu."
+      ],
+      "warnings": [
+        "Handling is saved per vehicle model and applies to every vehicle of that model.",
+        "If you restart ts_handling while sitting in a modified vehicle, first get into a fresh vehicle of that model; otherwise the script treats the modified values as stock."
+      ],
+      "preserve": [
+        "config/config.lua",
+        "the ts_handling table in the database"
       ]
     }
   }
