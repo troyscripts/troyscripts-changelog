@@ -2663,12 +2663,17 @@
       }
     },
     "ts_handling": {
-      "intro": "All settings are in config/config.lua; the handling itself is set in-game with /handling.",
+      "intro": "The settings are in /tsconfig → Handling Editor; config/config.lua is the starting point. The handling itself is set in-game with /handling.",
       "files": [
         {
           "path": "config/config.lua",
           "side": "gedeeld",
           "text": "All settings, fields and Stage presets."
+        },
+        {
+          "path": "config/schema.json",
+          "side": "gedeeld",
+          "text": "Describes the settings for the in-game configurator. Do not edit."
         },
         {
           "path": "sql/ts_handling.sql",
@@ -2680,6 +2685,11 @@
         {
           "title": "Menu and permissions",
           "options": [
+            {
+              "key": "Config.IngameConfig",
+              "default": "true",
+              "text": "true = configure everything through /tsconfig of ts_bridge; config.lua values are imported once on first start. false = config.lua only."
+            },
             {
               "key": "Config.Command / Config.OpenKey",
               "default": "'handling' / 'F6'",

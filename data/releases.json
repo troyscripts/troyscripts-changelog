@@ -13,11 +13,13 @@
       "Presets Stock en Stage 1 t/m 5 (van ECU remap tot volledige race build), berekend vanaf de stock waarden van het voertuig.",
       "Test-HUD met snelheid, versnelling, toerental, 0-100 km/u, remweg 100-0, topsnelheid en G-krachten.",
       "Opslaan per model in de database (oxmysql); geldt direct voor alle spelers. Terug naar stock of verwijderen kan altijd.",
-      "Rechten, meldingen en spelernaam via ts_bridge (ESX, QBCore en Qbox)."
+      "Rechten, meldingen en spelernaam via ts_bridge (ESX, QBCore en Qbox).",
+      "Instellingen ook ingame via /tsconfig van ts_bridge: command en toets, toegang, pk-factor, begrenzer, versnellingsverhoudingen en versiecontrole (Config.IngameConfig)."
     ],
     "files": [
       "fxmanifest.lua",
       "config/config.lua",
+      "config/schema.json",
       "client/bridge.lua",
       "client/main.lua",
       "server/bridge.lua",
@@ -35,7 +37,8 @@
       "Download het script via https://portal.cfx.re/assets/granted-assets en plaats de map als ts_handling.",
       "Start ts_handling na oxmysql, ox_lib en ts_bridge (1.4.0 of nieuwer).",
       "Geef beheerders toegang: add_ace group.admin ts_handling.admin allow, of gebruik Config.AdminGroups.",
-      "De databasetabel wordt bij de eerste start automatisch aangemaakt."
+      "De databasetabel wordt bij de eerste start automatisch aangemaakt.",
+      "Pas de instellingen aan via /tsconfig → Handling Editor, of zet Config.IngameConfig = false om alleen config/config.lua te gebruiken."
     ],
     "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_handling v1.0.0; goedgekeurd na test op de testserver op 3 december 2026."
   },

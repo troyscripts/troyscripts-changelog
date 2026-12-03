@@ -2663,12 +2663,17 @@
       }
     },
     "ts_handling": {
-      "intro": "Alle instellingen staan in config/config.lua; de handling zelf stel je ingame in met /handling.",
+      "intro": "De instellingen staan in /tsconfig → Handling Editor; config/config.lua is de beginstand. De handling zelf stel je ingame in met /handling.",
       "files": [
         {
           "path": "config/config.lua",
           "side": "gedeeld",
           "text": "Alle instellingen, velden en Stage presets."
+        },
+        {
+          "path": "config/schema.json",
+          "side": "gedeeld",
+          "text": "Beschrijft de instellingen voor de ingame configurator. Niet aanpassen."
         },
         {
           "path": "sql/ts_handling.sql",
@@ -2680,6 +2685,11 @@
         {
           "title": "Menu en rechten",
           "options": [
+            {
+              "key": "Config.IngameConfig",
+              "default": "true",
+              "text": "true = alles instellen via /tsconfig van ts_bridge; bij de eerste start worden de waarden uit config.lua eenmalig overgenomen. false = alleen config.lua."
+            },
             {
               "key": "Config.Command / Config.OpenKey",
               "default": "'handling' / 'F6'",
