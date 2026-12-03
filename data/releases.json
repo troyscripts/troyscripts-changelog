@@ -1,6 +1,36 @@
 [
   {
     "script": "ts_handling",
+    "version": "1.0.1",
+    "date": "2026-12-03",
+    "status": "draft",
+    "highlights": [
+      "Opgelost: auto's hadden na opslaan bijna geen grip of stuuruitslag, en de versnellingsbak bleef soms hangen."
+    ],
+    "changes": [
+      "Opgelost: slipcurve, stuuruitslag, rem-, grip-, veer- en stabilisatorverdeling en luchtweerstand werden dubbel omgerekend. De waarde in het menu is nu precies de ingame waarde.",
+      "Opgelost: de versnellingsbak gebruikt altijd oplopende verhoudingen, zodat een auto niet meer in een middelste versnelling blijft hangen.",
+      "Opgelost: 'Lengte versnellingen' maakt nu echt elke versnelling langer of korter, los van de max snelheid.",
+      "Nieuw: /handlingdebug zet de ruwe GTA-waarden van je voertuig (versnellingen, verhoudingen, grip) in de serverconsole en F8, voor foutzoeken."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "config/config.lua",
+      "client/main.lua",
+      "server/main.lua",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "version.json"
+    ],
+    "instructions": [
+      "Download de nieuwe versie via https://portal.cfx.re/assets/granted-assets en vervang de map ts_handling.",
+      "Opgeslagen voertuigen waarbij je grip, stuuruitslag of een verdeling hebt aangepast: open /handling, zet die waarden opnieuw goed en sla op.",
+      "Geen database- of configwijzigingen nodig."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_handling v1.0.1; goedgekeurd na test op de testserver op 3 december 2026."
+  },
+  {
+    "script": "ts_handling",
     "version": "1.0.0",
     "date": "2026-12-03",
     "status": "published",
