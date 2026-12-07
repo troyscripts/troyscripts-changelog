@@ -1,5 +1,30 @@
 [
   {
+    "script": "tgc_bot",
+    "version": "3.9.9",
+    "date": "2026-12-07",
+    "status": "published",
+    "highlights": [
+      "De hublog telt verzoeken van buitenaf (scanners, uptime-checks, een browser op het hubadres) niet meer als mislukte botberichten.",
+      "De radio onthoudt welke FFmpeg werkt: crasht de meegeleverde FFmpeg op je host (SIGSEGV), dan probeert de bot die niet bij elke start opnieuw."
+    ],
+    "changes": [
+      "Verzoeken van buitenaf op de hubpoort gaven elk een losse waarschuwing \"[Botbericht HTTP] … bot=niet-geauthenticeerd, actie=onbekend, status=404\" en telden mee als \"mislukt\" in de uursamenvatting. Daardoor leek het alsof botberichten faalden.",
+      "Zulke verzoeken krijgen nog steeds 404, maar staan nu apart in de uursamenvatting als \"extern geweigerd\", met methode en pad (zonder querystring), bijvoorbeeld \"0 mislukt, 7 extern geweigerd (GET / 4, GET /favicon.ico 3)\". \"Mislukt\" telt alleen nog echte botaanvragen.",
+      "Met BROADCAST_HTTP_LOG=alles is elk extern verzoek weer apart te zien.",
+      "Radio: de bot viel bij een crashende meegeleverde FFmpeg al terug op systeem-FFmpeg, maar probeerde bij elke start of zenderwissel opnieuw eerst de crashende versie. Nu onthoudt de bot tot de volgende herstart welke FFmpeg werkte en meldt hij één keer dat de meegeleverde FFmpeg niet werkt.",
+      "Nieuwe instelling RADIO_FFMPEG in .env: auto (standaard), systeem of meegeleverd. Met systeem gebruikt de radio direct de FFmpeg van de host, ook na een herstart."
+    ],
+    "files": [],
+    "instructions": [
+      "Neem de volledige release over en voer npm ci uit.",
+      "Zie je in de console \"meegeleverde FFmpeg: signaal SIGSEGV\", zet dan RADIO_FFMPEG=systeem in .env en herstart. Systeem-FFmpeg moet dan op de host geïnstalleerd zijn.",
+      "Geen npm run deploy nodig: er zijn geen nieuwe of gewijzigde slashcommands.",
+      "Geen databasewijzigingen en geen nieuwe dependencies."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v3.9.9; getest op de testserver."
+  },
+  {
     "script": "ts_handling",
     "version": "1.0.1",
     "date": "2026-12-03",

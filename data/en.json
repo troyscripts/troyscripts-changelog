@@ -648,7 +648,8 @@
         "This is a standalone Discord bot, not a FiveM resource. Do not add an ensure line to server.cfg.",
         "Never upload TOKEN, .env, databases or other private files to the public changelog website.",
         "Temporary voice channels require the bot permissions Manage Channels and Move Members; without them no channels are created.",
-        "Every chat bridge message is one Groq request; a busy chat reaches the Groq usage limit sooner. Messages are then forwarded untranslated."
+        "Every chat bridge message is one Groq request; a busy chat reaches the Groq usage limit sooner. Messages are then forwarded untranslated.",
+        "If the bundled FFmpeg crashes on your host (console: \"meegeleverde FFmpeg: signaal SIGSEGV\"), set RADIO_FFMPEG=systeem in .env and restart. The system FFmpeg must then be installed on the host."
       ],
       "preserve": [
         ".env",
