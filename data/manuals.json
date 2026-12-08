@@ -666,5 +666,40 @@
       "config/config.lua",
       "de tabel ts_handling in de database"
     ]
+  },
+  "ts_tablet": {
+    "type": "fivem",
+    "summary": "Gratis, open-source tablet met apps, bankieren, berichten en TS Cloud. Gebaseerd op Sky Phone van Sky-Systems (GPL-3.0).",
+    "providers": [
+      "oxmysql"
+    ],
+    "needs": [],
+    "onesync": false,
+    "requirements": [
+      "oxmysql en ESX, QBCore of Qbox.",
+      "Download via github.com/troyscripts/ts_tablet (gratis, zonder escrow)."
+    ],
+    "install": [
+      "Zet de volledige map als ts_tablet in je resources-map.",
+      "Importeer sql/install.sql (de tabellen heten ts_tablet_*).",
+      "Voeg de items ts_tablet, ts_tablet_sim_registered en ts_tablet_sim_anonymous toe aan je inventory; de plaatjes staan in config/images.",
+      "Zet ensure ts_tablet in server.cfg, na oxmysql en je framework.",
+      "Geef beheerders toegang tot de configurator: add_ace group.admin ts_tablet.phonepanel allow."
+    ],
+    "update": [
+      "Bewaar config/config.lua.",
+      "Vervang de volledige map en herstart ts_tablet. Gegevens blijven in de ts_tablet_*-tabellen."
+    ],
+    "verify": [
+      "Gebruik het item ts_tablet of druk op F3: de tablet opent.",
+      "Open als beheerder /tabletpanel: de configurator opent."
+    ],
+    "warnings": [
+      "TS Tablet is geen officieel product van Sky-Systems."
+    ],
+    "preserve": [
+      "config/config.lua",
+      "de ts_tablet_*-tabellen in de database"
+    ]
   }
 }

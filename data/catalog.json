@@ -110,5 +110,13 @@
     "category": "Overige scripts",
     "initialVersion": "1.0.0",
     "description": "Ingame handling editor per voertuigmodel met live aanpassen, Stage 1-5 presets, test-HUD en opslag in de database."
+  },
+  {
+    "id": "ts_tablet",
+    "name": "TS Tablet",
+    "icon": "📱",
+    "category": "Overige scripts",
+    "initialVersion": "0.1.0",
+    "description": "Gratis, open-source tablet (GPL-3.0), gebaseerd op Sky Phone van Sky-Systems. Werkt op ESX, QBCore en Qbox."
   }
 ]

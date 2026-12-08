@@ -2758,6 +2758,88 @@
           ]
         }
       ]
+    },
+    "ts_tablet": {
+      "intro": "Part 1 of config/config.lua always stays in the file. Everything else is managed in-game in the configurator (/tabletpanel); config.lua is its starting point.",
+      "files": [
+        {
+          "path": "config/config.lua",
+          "side": "gedeeld",
+          "text": "All settings and the configurator defaults."
+        },
+        {
+          "path": "config/locales/",
+          "side": "gedeeld",
+          "text": "Texts per language; {CloudName} is replaced by Config.Bridge.CloudName."
+        },
+        {
+          "path": "sql/install.sql",
+          "side": "server",
+          "text": "Database tables ts_tablet_*."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Basics",
+          "options": [
+            {
+              "key": "Config.Bridge.Locale",
+              "default": "'nl'",
+              "text": "Tablet language."
+            },
+            {
+              "key": "Config.Bridge.CloudName",
+              "default": "'TS Cloud'",
+              "text": "Name of the cloud account shown in the tablet."
+            },
+            {
+              "key": "Config.Command / Config.Phone.Keybind",
+              "default": "'tstablet' / 'F3'",
+              "text": "Command and default key to open the tablet."
+            },
+            {
+              "key": "Config.Phone.Item",
+              "default": "'ts_tablet'",
+              "text": "Inventory item for the tablet."
+            },
+            {
+              "key": "Config.UpdateCheck",
+              "default": "{ Enabled = true }",
+              "text": "Version check through the TroyScripts changelog site."
+            }
+          ]
+        },
+        {
+          "title": "Administration",
+          "options": [
+            {
+              "key": "Config.PhoneConfigurator.Enabled",
+              "default": "true",
+              "text": "Turn the in-game configurator on or off."
+            },
+            {
+              "key": "Config.AdminPanel.Command",
+              "default": "'tabletpanel'",
+              "text": "Command for the admin panel. Access via add_ace group.admin ts_tablet.phonepanel allow."
+            }
+          ]
+        },
+        {
+          "title": "Money",
+          "options": [
+            {
+              "key": "Config.Banking.Provider",
+              "default": "'framework'",
+              "text": "framework, qs, apex (apex_banking) or a custom provider."
+            },
+            {
+              "key": "Config.Billing.Provider",
+              "default": "'phone'",
+              "text": "phone, apex (apex_billing) or a custom provider."
+            }
+          ]
+        }
+      ]
     }
   }
 }

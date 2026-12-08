@@ -55,6 +55,10 @@
     "ts_handling": [
       "Handling Editor",
       "In-game handling editor per vehicle model with live editing, Stage 1-5 presets, a test HUD and database storage."
+    ],
+    "ts_tablet": [
+      "TS Tablet",
+      "Free, open-source tablet (GPL-3.0), based on Sky Phone by Sky-Systems. Works on ESX, QBCore and Qbox."
     ]
   },
   "categories": {
@@ -737,6 +741,41 @@
       "preserve": [
         "config/config.lua",
         "the ts_handling table in the database"
+      ]
+    },
+    "ts_tablet": {
+      "type": "fivem",
+      "summary": "Free, open-source tablet with apps, banking, messages and TS Cloud. Based on Sky Phone by Sky-Systems (GPL-3.0).",
+      "providers": [
+        "oxmysql"
+      ],
+      "needs": [],
+      "onesync": false,
+      "requirements": [
+        "oxmysql and ESX, QBCore or Qbox.",
+        "Download from github.com/troyscripts/ts_tablet (free, no escrow)."
+      ],
+      "install": [
+        "Place the full folder as ts_tablet in your resources folder.",
+        "Import sql/install.sql (tables are called ts_tablet_*).",
+        "Add the items ts_tablet, ts_tablet_sim_registered and ts_tablet_sim_anonymous to your inventory; images are in config/images.",
+        "Add ensure ts_tablet to server.cfg after oxmysql and your framework.",
+        "Give admins access to the configurator: add_ace group.admin ts_tablet.phonepanel allow."
+      ],
+      "update": [
+        "Keep config/config.lua.",
+        "Replace the full folder and restart ts_tablet. Data stays in the ts_tablet_* tables."
+      ],
+      "verify": [
+        "Use the ts_tablet item or press F3: the tablet opens.",
+        "Open /tabletpanel as admin: the configurator opens."
+      ],
+      "warnings": [
+        "TS Tablet is not an official Sky-Systems product."
+      ],
+      "preserve": [
+        "config/config.lua",
+        "the ts_tablet_* tables in the database"
       ]
     }
   }

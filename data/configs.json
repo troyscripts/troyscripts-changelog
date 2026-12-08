@@ -2758,6 +2758,88 @@
           ]
         }
       ]
+    },
+    "ts_tablet": {
+      "intro": "Deel 1 van config/config.lua staat altijd in het bestand. De rest beheer je ingame in de configurator (/tabletpanel); config.lua is daarvan de beginstand.",
+      "files": [
+        {
+          "path": "config/config.lua",
+          "side": "gedeeld",
+          "text": "Alle instellingen en de beginstand van de configurator."
+        },
+        {
+          "path": "config/locales/",
+          "side": "gedeeld",
+          "text": "Teksten per taal; {CloudName} wordt vervangen door Config.Bridge.CloudName."
+        },
+        {
+          "path": "sql/install.sql",
+          "side": "server",
+          "text": "Databasetabellen ts_tablet_*."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Basis",
+          "options": [
+            {
+              "key": "Config.Bridge.Locale",
+              "default": "'nl'",
+              "text": "Taal van de tablet."
+            },
+            {
+              "key": "Config.Bridge.CloudName",
+              "default": "'TS Cloud'",
+              "text": "Naam van het cloud-account in de tablet."
+            },
+            {
+              "key": "Config.Command / Config.Phone.Keybind",
+              "default": "'tstablet' / 'F3'",
+              "text": "Command en standaardtoets om de tablet te openen."
+            },
+            {
+              "key": "Config.Phone.Item",
+              "default": "'ts_tablet'",
+              "text": "Inventory-item van de tablet."
+            },
+            {
+              "key": "Config.UpdateCheck",
+              "default": "{ Enabled = true }",
+              "text": "Versiecontrole via de TroyScripts changelog-site."
+            }
+          ]
+        },
+        {
+          "title": "Beheer",
+          "options": [
+            {
+              "key": "Config.PhoneConfigurator.Enabled",
+              "default": "true",
+              "text": "Ingame configurator aan of uit."
+            },
+            {
+              "key": "Config.AdminPanel.Command",
+              "default": "'tabletpanel'",
+              "text": "Command voor het beheerpaneel. Rechten via add_ace group.admin ts_tablet.phonepanel allow."
+            }
+          ]
+        },
+        {
+          "title": "Geld",
+          "options": [
+            {
+              "key": "Config.Banking.Provider",
+              "default": "'framework'",
+              "text": "framework, qs, apex (apex_banking) of een eigen provider."
+            },
+            {
+              "key": "Config.Billing.Provider",
+              "default": "'phone'",
+              "text": "phone, apex (apex_billing) of een eigen provider."
+            }
+          ]
+        }
+      ]
     }
   }
 }
