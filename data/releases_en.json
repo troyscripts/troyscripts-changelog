@@ -313,5 +313,11 @@
   },
   "ts_tablet@0.1.0": {
     "summary": "First release of TS Tablet: a free, open-source tablet (GPL-3.0) based on Sky Phone by Sky-Systems, released with their permission. Landscape tablet layout with its own prop and animation, Dutch texts with a configurable cloud account name (Config.Bridge.CloudName, default TS Cloud), its own item ts_tablet and commands (/tstablet, F3, /tabletpanel) so it runs next to a phone script, Apex banking and Apex billing support, and a version check through this changelog site. Download from GitHub Releases."
+  },
+  "ts_parkeerapp@1.3.2": {
+    "summary": "Parking now also works on TS Tablet. The app registers on every running device (Sky Phone and/or TS Tablet) and uses the camera and plate photos of the device it is open in. Sky Phone is no longer a hard dependency; at least one of the two must run, otherwise the server console says so. A photo can still belong to only one fine; this is now also checked by photo URL. No config or SQL changes."
+  },
+  "ts_tablet@0.1.1": {
+    "summary": "The in-game configurator (/tabletpanel) now uses the TroyScripts house style: dark blue and cyan, TS logo, rounded cards, cyan section headings and TS toggles. The default device name is now TS Tablet (existing tablets keep their name). Works with ts_parkeerapp 1.3.2, so Parking is available on the tablet. Keep config/config.lua, replace the rest and restart; no SQL changes."
   }
 }

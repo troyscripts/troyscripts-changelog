@@ -554,7 +554,7 @@
     },
     "ts_parkeerapp": {
       "type": "fivem",
-      "summary": "Parking sessions, payments, police plate checks and fine evidence photos in Sky Phone.",
+      "summary": "Parking sessions, payments, police plate checks and fine evidence photos in Sky Phone and/or TS Tablet.",
       "providers": [
         "oxmysql",
         "ox_lib",
@@ -566,8 +566,8 @@
       ],
       "onesync": true,
       "requirements": [
-        "Sky Phone (tested with 1.6.1), OneSync, oxmysql, ox_lib and ts_bridge are required. Works on ESX, QBCore and Qbox (QBCore/Qbox from ts_bridge 1.4.0).",
-        "Custom/external apps must be enabled in Sky Phone's active settings.",
+        "Sky Phone (tested with 1.6.1) and/or TS Tablet (0.1.1 or newer), OneSync, oxmysql, ox_lib and ts_bridge are required. Works on ESX, QBCore and Qbox (QBCore/Qbox from ts_bridge 1.4.0).",
+        "Custom/external apps must be enabled in the active settings of Sky Phone and/or TS Tablet.",
         "Banking, fire department revenue accounts and any fine accounts must exist in the bridge. FiveManage is configured through Sky Phone.",
         "Optional for fake plates: sky_mechanicjob (fake plates) and jg-advancedgarages (impound). Without these scripts the app works as before.",
         "Optional: ts_gemertmap for the postcode on a fine. Without it the app shows the street only."
@@ -576,7 +576,7 @@
         "Install ts_parkeerapp as its own resource and import sql/install.sql into the same MariaDB database used by your framework (ESX, QBCore or Qbox) and Sky Phone.",
         "First test Sky Phone's own camera and gallery uploads.",
         "Set the fire department account, police jobs, prices and fines in config/config.lua or through /tsconfig → Parking app.",
-        "Start ts_parkeerapp after oxmysql, ox_lib, ts_bridge and sky_phone."
+        "Start ts_parkeerapp after oxmysql, ox_lib, ts_bridge and sky_phone and/or ts_tablet."
       ],
       "update": [
         "Back up the database, your config and existing parking sessions.",
@@ -586,7 +586,8 @@
         "From 1.1.0, copy the lines configVersion = '1.1.0' and fakePlateCheck = true into your own config.lua; with an outdated config the console reports the config schema.",
         "From 1.2.0: the config lives in config/config.lua. Move your own config.lua there and add configVersion = '1.2.0' and IngameConfig = true. /tsconfig requires ts_bridge 1.3.3.",
         "From 1.3.0: add configVersion = '1.3.0', Locale = 'nl' and the premium lines, and copy locales/ and shared/. The script creates the new database table and columns itself.",
-        "From 1.3.1: no config change. On QBCore or Qbox install ts_bridge 1.4.0 first."
+        "From 1.3.1: no config change. On QBCore or Qbox install ts_bridge 1.4.0 first.",
+        "From 1.3.2: no config changes. Parking on the tablet needs ts_tablet 0.1.1 or newer."
       ],
       "verify": [
         "Test a one-minute parking session, bank debit and credit to the fire department.",
@@ -596,7 +597,8 @@
         "Fake plates: as an officer next to a vehicle with a fake plate, check that the app shows the real plate and blocks the fine, and that Tow vehicle opens the JG impound form.",
         "Open /tsconfig → Parking app, change the rate and check the amount of a new parking session.",
         "Buy premium in the app: € 1000 goes from your bank to mechanic. Park briefly and check the fire department gets the full rate; let an officer write a fine and pay half.",
-        "Open a fine in the app: the location shows as street and postcode instead of GPS."
+        "Open a fine in the app: the location shows as street and postcode instead of GPS.",
+        "Open Parking on the tablet: as an officer, take a plate photo on the tablet and issue a fine with it."
       ],
       "warnings": [
         "The app manages its own fines; do not automatically create a duplicate Apex Billing invoice.",

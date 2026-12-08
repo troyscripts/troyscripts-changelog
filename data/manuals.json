@@ -479,7 +479,7 @@
   },
   "ts_parkeerapp": {
     "type": "fivem",
-    "summary": "Parkeersessies, betaalverzoeken, politiecontrole en boetefoto's in Sky Phone.",
+    "summary": "Parkeersessies, betaalverzoeken, politiecontrole en boetefoto's in Sky Phone en/of TS Tablet.",
     "providers": [
       "oxmysql",
       "ox_lib",
@@ -490,8 +490,8 @@
     ],
     "onesync": true,
     "requirements": [
-      "Sky Phone (getest voor versie 1.6.1), OneSync, oxmysql, ox_lib en ts_bridge. Werkt op ESX, QBCore en Qbox (QBCore/Qbox vanaf ts_bridge 1.4.0).",
-      "Custom/externe apps moeten in de actieve Sky Phone-instellingen zijn toegestaan.",
+      "Sky Phone (getest voor versie 1.6.1) en/of TS Tablet (vanaf 0.1.1), OneSync, oxmysql, ox_lib en ts_bridge. Werkt op ESX, QBCore en Qbox (QBCore/Qbox vanaf ts_bridge 1.4.0).",
+      "Custom/externe apps moeten in de actieve instellingen van Sky Phone en/of TS Tablet zijn toegestaan.",
       "Bankprovider, brandweerrekening en eventuele boeterekening moeten in de bridge bestaan. FiveManage wordt via Sky Phone geconfigureerd.",
       "Optioneel voor valse kentekens: sky_mechanicjob (fake plates) en jg-advancedgarages (inbeslagname). Zonder deze scripts werkt de app zoals voorheen.",
       "Optioneel: ts_gemertmap voor de postcode bij een boete. Zonder ts_gemertmap toont de app alleen de straat."
@@ -500,7 +500,7 @@
       "Plaats ts_parkeerapp als eigen resource en importeer sql/install.sql in dezelfde MariaDB-database als je framework (ESX, QBCore of Qbox) en Sky Phone.",
       "Test de bestaande camerafoto- en galerij-upload in Sky Phone voordat je de parkeerapp gebruikt.",
       "Configureer brandweerrekening, politiebanen, tarieven en boetebetalingen in config/config.lua of via /tsconfig → Parkeerapp.",
-      "Start de parkeerapp nadat oxmysql, ox_lib, ts_bridge en sky_phone actief zijn."
+      "Start de parkeerapp nadat oxmysql, ox_lib, ts_bridge en sky_phone en/of ts_tablet actief zijn."
     ],
     "update": [
       "Maak een databaseback-up en bewaar je config en bestaande parkeersessies.",
@@ -510,7 +510,8 @@
       "Neem vanaf 1.1.0 de regels configVersion = '1.1.0' en fakePlateCheck = true over in je eigen config.lua; bij een verouderde config meldt de console het configschema.",
       "Vanaf 1.2.0: de config staat in config/config.lua. Verplaats je eigen config.lua daarheen en neem configVersion = '1.2.0' en IngameConfig = true over. Voor /tsconfig is ts_bridge 1.3.3 nodig.",
       "Vanaf 1.3.0: neem configVersion = '1.3.0', Locale = 'nl' en de premium-regels over en kopieer locales/ en shared/ mee. De nieuwe databasetabel en kolommen maakt het script zelf aan.",
-      "Vanaf 1.3.1: geen configwijziging. Op QBCore of Qbox eerst ts_bridge 1.4.0 installeren."
+      "Vanaf 1.3.1: geen configwijziging. Op QBCore of Qbox eerst ts_bridge 1.4.0 installeren.",
+      "Vanaf 1.3.2: geen configwijziging. Voor Parkeren op de tablet is ts_tablet 0.1.1 of nieuwer nodig."
     ],
     "verify": [
       "Test een parkeersessie van een minuut met een bankafschrijving en bijschrijving aan brandweer.",
@@ -520,7 +521,8 @@
       "Valse kentekens: controleer als agent naast een voertuig met vals kenteken dat de app het echte kenteken toont en de boete blokkeert, en dat Voertuig wegslepen het JG-inbeslagnameformulier opent.",
       "Open /tsconfig → Parkeerapp, verander het tarief en controleer het bedrag bij een nieuwe parkeersessie.",
       "Koop premium in de app: € 1000 gaat van je bank naar mechanic. Parkeer kort en controleer dat de brandweer het volle tarief krijgt; laat een agent een boete geven en betaal de helft.",
-      "Open een boete in de app: de plek staat er als straat en postcode in plaats van GPS."
+      "Open een boete in de app: de plek staat er als straat en postcode in plaats van GPS.",
+      "Open Parkeren op de tablet: maak als agent een kentekenfoto op de tablet en schrijf daarmee een boete uit."
     ],
     "warnings": [
       "Het script maakt boetes binnen de eigen app; voeg niet automatisch een tweede Apex Billing-factuur toe.",

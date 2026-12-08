@@ -1,6 +1,64 @@
 [
   {
     "script": "ts_tablet",
+    "version": "0.1.1",
+    "date": "2026-12-08",
+    "status": "published",
+    "highlights": [
+      "De ingame configurator (/tabletpanel) heeft nu de TroyScripts-huisstijl."
+    ],
+    "changes": [
+      "Configurator in donkerblauw en cyaan met TS-logo, ronde kaarten, cyaan tussenkopjes en TS-schakelaars, net als /tsconfig.",
+      "Standaard apparaatnaam is nu TS Tablet (was iFruit Phone). Bestaande tablets houden hun naam.",
+      "Werkt samen met ts_parkeerapp 1.3.2: Parkeren staat nu ook op de tablet."
+    ],
+    "files": [
+      "docs/frontend/src/components/",
+      "source/html/",
+      "source/shared/config_default.lua",
+      "config/config.lua",
+      "fxmanifest.lua",
+      "NOTICE.md"
+    ],
+    "instructions": [
+      "Download ts_tablet.zip via https://github.com/troyscripts/ts_tablet/releases/latest.",
+      "Bewaar config/config.lua, vervang de rest van de map en herstart ts_tablet.",
+      "Geen SQL-wijziging."
+    ],
+    "sourceNote": "Gebaseerd op NOTICE.md van ts_tablet v0.1.1; goedgekeurd na test op de testserver op 8 december 2026."
+  },
+  {
+    "script": "ts_parkeerapp",
+    "version": "1.3.2",
+    "date": "2026-12-08",
+    "status": "draft",
+    "highlights": [
+      "Nieuw: Parkeren werkt ook op TS Tablet. Draaien Sky Phone en TS Tablet allebei, dan staat de app op beide."
+    ],
+    "changes": [
+      "De app registreert zich op elk gestart apparaat (Sky Phone en/of TS Tablet) en gebruikt de camera en kentekenfoto's van het apparaat waarin hij openstaat.",
+      "Sky Phone is geen verplichte dependency meer; minstens één van beide moet draaien. Draait geen van beide, dan meldt de serverconsole dat.",
+      "Een foto kan nog steeds maar bij één boete horen; dat wordt nu ook op de foto-URL gecontroleerd, zodat telefoon- en tabletfoto's elkaar niet in de weg zitten."
+    ],
+    "files": [
+      "client/main.lua",
+      "server/main.lua",
+      "fxmanifest.lua",
+      "locales/nl.lua",
+      "locales/en.lua",
+      "README.md",
+      "docs/CHANGELOG.md"
+    ],
+    "instructions": [
+      "Bewaar config/config.lua en eigen teksten in locales/.",
+      "Download de update via https://portal.cfx.re/assets/granted-assets en vervang de volledige resourcemap.",
+      "Wil je Parkeren op de tablet: start ts_tablet 0.1.1 of nieuwer vóór ts_parkeerapp.",
+      "Geen config- of SQL-wijziging."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_parkeerapp v1.3.2; goedgekeurd na test op de testserver op 8 december 2026."
+  },
+  {
+    "script": "ts_tablet",
     "version": "0.1.0",
     "date": "2026-12-08",
     "status": "published",
