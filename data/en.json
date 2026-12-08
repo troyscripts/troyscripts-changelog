@@ -587,7 +587,8 @@
         "From 1.2.0: the config lives in config/config.lua. Move your own config.lua there and add configVersion = '1.2.0' and IngameConfig = true. /tsconfig requires ts_bridge 1.3.3.",
         "From 1.3.0: add configVersion = '1.3.0', Locale = 'nl' and the premium lines, and copy locales/ and shared/. The script creates the new database table and columns itself.",
         "From 1.3.1: no config change. On QBCore or Qbox install ts_bridge 1.4.0 first.",
-        "From 1.3.2: no config changes. Parking on the tablet needs ts_tablet 0.1.1 or newer."
+        "From 1.3.2: no config changes. Parking on the tablet needs ts_tablet 0.1.1 or newer.",
+        "From 1.3.3: no config changes. If you customised locales/, add the new boete_uitgeschreven line."
       ],
       "verify": [
         "Test a one-minute parking session, bank debit and credit to the fire department.",

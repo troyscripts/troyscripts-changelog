@@ -1,5 +1,31 @@
 [
   {
+    "script": "ts_parkeerapp",
+    "version": "1.3.3",
+    "date": "2026-12-08",
+    "status": "draft",
+    "highlights": [
+      "Opgelost: met Locale = 'en' is de app nu volledig Engels."
+    ],
+    "changes": [
+      "De bevestiging na het uitschrijven van een boete stond nog vast in het Nederlands en komt nu uit locales/ (boete_uitgeschreven)."
+    ],
+    "files": [
+      "server/main.lua",
+      "locales/nl.lua",
+      "locales/en.lua",
+      "fxmanifest.lua",
+      "README.md",
+      "docs/CHANGELOG.md"
+    ],
+    "instructions": [
+      "Download de update via https://portal.cfx.re/assets/granted-assets en vervang de volledige resourcemap.",
+      "Heb je eigen teksten in locales/, neem dan de nieuwe regel boete_uitgeschreven over in nl.lua en en.lua.",
+      "Geen config- of SQL-wijziging."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_parkeerapp v1.3.3; goedgekeurd na test op de testserver op 8 december 2026."
+  },
+  {
     "script": "ts_tablet",
     "version": "0.1.2",
     "date": "2026-12-08",
