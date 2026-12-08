@@ -310,5 +310,8 @@
   },
   "ts_handling@1.0.0": {
     "summary": "New: an in-game handling editor per vehicle model. Open it with /handling or F6 as the driver; every change applies to the vehicle right away. Set power in hp (pulling force, takes weight into account), a hard top speed, gear length and number of gears, plus brakes, grip, steering, suspension, weight and aero. Stock and Stage 1 to 5 presets are calculated from the vehicle's stock values. A test HUD measures 0-100 km/h, 100-0 braking distance, top speed and G-forces. Handling is saved per model in the database (oxmysql) and applies to all players at once. Permissions, notifications and player names go through ts_bridge (ESX, QBCore and Qbox). Settings can also be changed in-game through /tsconfig of ts_bridge (Config.IngameConfig)."
+  },
+  "ts_tablet@0.1.0": {
+    "summary": "First release of TS Tablet: a free, open-source tablet (GPL-3.0) based on Sky Phone by Sky-Systems, released with their permission. Landscape tablet layout with its own prop and animation, Dutch texts with a configurable cloud account name (Config.Bridge.CloudName, default TS Cloud), its own item ts_tablet and commands (/tstablet, F3, /tabletpanel) so it runs next to a phone script, Apex banking and Apex billing support, and a version check through this changelog site. Download from GitHub Releases."
   }
 }

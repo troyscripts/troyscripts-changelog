@@ -1,5 +1,37 @@
 [
   {
+    "script": "ts_tablet",
+    "version": "0.1.0",
+    "date": "2026-12-08",
+    "status": "published",
+    "highlights": [
+      "Nieuw: TS Tablet, een gratis en open-source tablet (GPL-3.0) gebaseerd op Sky Phone van Sky-Systems, uitgebracht met hun toestemming."
+    ],
+    "changes": [
+      "Tablet-layout (liggend) met eigen tablet-prop en tablet-animatie.",
+      "Nederlandse teksten; de naam van het cloud-account is instelbaar met Config.Bridge.CloudName (standaard TS Cloud).",
+      "Eigen item ts_tablet en eigen commando's (/tstablet, F3 en /tabletpanel), zodat de tablet naast een telefoon-script draait.",
+      "Ondersteuning voor Apex banking en Apex billing (Config.Banking.Provider en Config.Billing.Provider = \"apex\").",
+      "Versiecontrole via deze changelog-site; uit te zetten met Config.UpdateCheck.Enabled = false."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "config/config.lua",
+      "config/locales/",
+      "source/",
+      "sql/install.sql",
+      "README.md",
+      "NOTICE.md"
+    ],
+    "instructions": [
+      "Download ts_tablet.zip via https://github.com/troyscripts/ts_tablet/releases/latest en plaats de map als ts_tablet.",
+      "Importeer sql/install.sql en voeg de items ts_tablet, ts_tablet_sim_registered en ts_tablet_sim_anonymous toe aan je inventory.",
+      "Zet vóór ensure ts_tablet in server.cfg: add_ace resource.ts_tablet command.add_ace allow en add_ace resource.ts_tablet command.remove_ace allow.",
+      "Geef beheerders toegang tot de configurator met add_ace group.admin ts_tablet.phonepanel allow."
+    ],
+    "sourceNote": "Gebaseerd op NOTICE.md van ts_tablet v0.1.0; goedgekeurd na test op de testserver (inclusief Apex banking en billing) op 8 december 2026."
+  },
+  {
     "script": "tgc_bot",
     "version": "3.9.9",
     "date": "2026-12-07",
