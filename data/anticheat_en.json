@@ -1,5 +1,5 @@
 {
-  "scope": "For TroyScripts resources sending Discord webhook screenshots while Electron AntiCheat resourceProtection is enabled.",
+  "scope": "For TroyScripts resources that send screenshots to Discord webhooks, and for the TS Tablet camera, when Electron AntiCheat is used with resourceProtection.",
   "intro": "Electron AntiCheat is optional and is not a required TroyScripts dependency. If you do not use Electron, these whitelist steps do not apply. If a script captures screenshots via ts_bridge, whitelist each resource involved in that screenshot chain.",
   "table": [
     {
@@ -17,6 +17,10 @@
     {
       "name": "ts_bridge",
       "condition": "When screenshots are processed via ts_bridge."
+    },
+    {
+      "name": "ts_tablet",
+      "condition": "When you use TS Tablet: its camera takes photos and videos through screencapture (or screenshot-basic). Whitelist ts_tablet together with that screenshot resource."
     }
   ],
   "steps": [
@@ -56,6 +60,10 @@
     {
       "title": "No Electron detection, but the image is still missing",
       "answer": "Inspect the screenshot and upload errors. An invalid webhook, media upload error or network failure may be unrelated to whitelisting."
+    },
+    {
+      "title": "TS Tablet camera does not take a photo or video",
+      "answer": "Add ts_tablet and screencapture (or screenshot-basic) to the resource whitelist separately. If the tablet says the screenshot resource is unavailable, first check that screencapture is started. Photos are then uploaded through the tablet media settings (for example FiveManage); the whitelist does not fix upload errors."
     },
     {
       "title": "Is a player or admin whitelist sufficient?",

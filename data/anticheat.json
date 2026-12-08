@@ -1,7 +1,7 @@
 {
   "title": "Electron AntiCheat — resource-whitelist & webhookfoto's",
-  "updated": "2026-11-06",
-  "scope": "Voor TroyScripts-resources die screenshots naar Discord-webhooks sturen wanneer Electron AntiCheat met resourceProtection wordt gebruikt.",
+  "updated": "2026-12-08",
+  "scope": "Voor TroyScripts-resources die screenshots naar Discord-webhooks sturen, en voor de camera van TS Tablet, wanneer Electron AntiCheat met resourceProtection wordt gebruikt.",
   "intro": "Electron AntiCheat is geen verplichte dependency van TroyScripts. Gebruik je geen Electron, dan zijn deze whitelist-stappen niet nodig. Wanneer een script screenshots via ts_bridge verstuurt, moeten de betrokken resources apart op de resource-whitelist staan.",
   "table": [
     {
@@ -19,6 +19,10 @@
     {
       "name": "ts_bridge",
       "condition": "Wanneer de screenshot via ts_bridge wordt verwerkt."
+    },
+    {
+      "name": "ts_tablet",
+      "condition": "Wanneer je TS Tablet gebruikt: de camera maakt foto's en video's via screencapture (of screenshot-basic). Whitelist ts_tablet samen met die screenshot-resource."
     }
   ],
   "steps": [
@@ -58,6 +62,10 @@
     {
       "title": "Geen Electron-detectie, maar nog steeds geen afbeelding",
       "answer": "Controleer de screenshot- en uploadfouten in de logs. Een ongeldige Discord-webhook, fout bij de upload of een verbindingsprobleem kan ook de oorzaak zijn; de whitelist lost die fouten niet automatisch op."
+    },
+    {
+      "title": "Camera van TS Tablet maakt geen foto of video",
+      "answer": "Zet ts_tablet en screencapture (of screenshot-basic) apart op de resource-whitelist. Meldt de tablet 'De screenshot-resource is niet beschikbaar', controleer dan eerst of screencapture gestart is. Foto's uploaden daarna via de media-instellingen van de tablet (bijvoorbeeld FiveManage); een uploadfout lost de whitelist niet op."
     },
     {
       "title": "Is een speler- of admin-whitelist genoeg?",
