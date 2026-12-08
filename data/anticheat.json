@@ -1,7 +1,7 @@
 {
   "title": "Electron AntiCheat — resource-whitelist & webhookfoto's",
   "updated": "2026-12-08",
-  "scope": "Voor TroyScripts-resources die screenshots naar Discord-webhooks sturen, en voor de camera van TS Tablet, wanneer Electron AntiCheat met resourceProtection wordt gebruikt.",
+  "scope": "Voor TroyScripts-resources die screenshots naar Discord-webhooks sturen, en voor de camera van TS Tablet en de kentekenfoto's van ts_parkeerapp, wanneer Electron AntiCheat met resourceProtection wordt gebruikt.",
   "intro": "Electron AntiCheat is geen verplichte dependency van TroyScripts. Gebruik je geen Electron, dan zijn deze whitelist-stappen niet nodig. Wanneer een script screenshots via ts_bridge verstuurt, moeten de betrokken resources apart op de resource-whitelist staan.",
   "table": [
     {
@@ -23,6 +23,10 @@
     {
       "name": "ts_tablet",
       "condition": "Wanneer je TS Tablet gebruikt: de camera maakt foto's en video's via screencapture (of screenshot-basic). Whitelist ts_tablet samen met die screenshot-resource."
+    },
+    {
+      "name": "ts_parkeerapp",
+      "condition": "Wanneer agenten kentekenfoto's maken in Parkeren. De app opent de camera van sky_phone of ts_tablet; whitelist ts_parkeerapp samen met dat apparaat en screencapture (of screenshot-basic)."
     }
   ],
   "steps": [
@@ -66,6 +70,10 @@
     {
       "title": "Camera van TS Tablet maakt geen foto of video",
       "answer": "Zet ts_tablet en screencapture (of screenshot-basic) apart op de resource-whitelist. Meldt de tablet 'De screenshot-resource is niet beschikbaar', controleer dan eerst of screencapture gestart is. Foto's uploaden daarna via de media-instellingen van de tablet (bijvoorbeeld FiveManage); een uploadfout lost de whitelist niet op."
+    },
+    {
+      "title": "Parkeren: kentekenfoto lukt niet of de app springt niet terug",
+      "answer": "Zet ts_parkeerapp, het apparaat waarop je de app gebruikt (sky_phone en/of ts_tablet) en screencapture (of screenshot-basic) apart op de resource-whitelist. Maak daarna een gewone foto met de camera van het apparaat: lukt die ook niet, los dan eerst het probleem bij het apparaat op."
     },
     {
       "title": "Is een speler- of admin-whitelist genoeg?",
