@@ -1,6 +1,30 @@
 [
   {
     "script": "ts_tablet",
+    "version": "0.1.2",
+    "date": "2026-12-08",
+    "status": "published",
+    "highlights": [
+      "Opgelost: de rekenmachine past nu volledig op het tabletscherm."
+    ],
+    "changes": [
+      "In de gewone modus vielen de onderste rijen knoppen van het scherm. De knoppen zijn nu breed met ronde uiteinden, net als in de wetenschappelijke modus."
+    ],
+    "files": [
+      "docs/frontend/src/views/apps/CalculatorApp.vue",
+      "source/html/",
+      "fxmanifest.lua",
+      "NOTICE.md"
+    ],
+    "instructions": [
+      "Download ts_tablet.zip via https://github.com/troyscripts/ts_tablet/releases/latest.",
+      "Bewaar config/config.lua, vervang de rest van de map en herstart ts_tablet.",
+      "Geen SQL-wijziging."
+    ],
+    "sourceNote": "Gebaseerd op NOTICE.md van ts_tablet v0.1.2; goedgekeurd na test op de testserver op 8 december 2026."
+  },
+  {
+    "script": "ts_tablet",
     "version": "0.1.1",
     "date": "2026-12-08",
     "status": "published",
