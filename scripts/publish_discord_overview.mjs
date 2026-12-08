@@ -2,7 +2,7 @@
 /** Publiceer het actuele TroyScripts-overzicht in Discord met de bestaande repository-webhook. */
 import { readFileSync } from 'node:fs';
 import { GROUP_ORDER, absolute, cleanText, latestVersion, siteConfig, validateData } from './core.mjs';
-import { sendWebhook } from './notify_discord.mjs';
+import { sendToAll, webhookTargets } from './notify_discord.mjs';
 
 export function createOverviewPayload(catalog, releases, site) {
   validateData(catalog, releases);
@@ -40,10 +40,11 @@ export async function main(args=process.argv.slice(2), env=process.env) {
     console.log(JSON.stringify(payload,null,2));
     return;
   }
-  if(!env.DISCORD_UPDATES_WEBHOOK) {
+  const webhooks = webhookTargets(env);
+  if(!webhooks.length) {
     throw new Error('GitHub Actions-secret DISCORD_UPDATES_WEBHOOK ontbreekt. Geen bericht verzonden.');
   }
-  await sendWebhook(env.DISCORD_UPDATES_WEBHOOK, payload);
+  await sendToAll(webhooks, payload);
   console.log(`Discord-overzicht succesvol gepubliceerd met ${catalog.length} projecten.`);
 }
 if(process.argv[1] && new URL(`file://${process.argv[1]}`).href === import.meta.url) {

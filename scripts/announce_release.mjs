@@ -4,7 +4,7 @@
  *  Gebruik: node scripts/announce_release.mjs <script> <versie> [--dry-run] */
 import {readFileSync} from 'node:fs';
 import {validateData,siteConfig} from './core.mjs';
-import {createPayload,sendWebhook} from './notify_discord.mjs';
+import {createPayload,sendToAll,webhookTargets} from './notify_discord.mjs';
 
 export function buildAnnouncement(scriptId,version,catalog,releases,site){
   if(!/^[a-z][a-z0-9_]+$/.test(scriptId||''))throw new Error(`Ongeldig script: ${scriptId}`);
@@ -29,8 +29,9 @@ export async function main(args=process.argv.slice(2),env=process.env){
   validateData(catalog,releases);
   const payload=buildAnnouncement(scriptId,version,catalog,releases,siteConfig(env));
   if(dryRun){console.log(JSON.stringify(payload,null,2));return;}
-  if(!env.DISCORD_UPDATES_WEBHOOK)throw new Error('DISCORD_UPDATES_WEBHOOK is niet ingesteld.');
-  await sendWebhook(env.DISCORD_UPDATES_WEBHOOK,payload);
+  const webhooks=webhookTargets(env);
+  if(!webhooks.length)throw new Error('DISCORD_UPDATES_WEBHOOK is niet ingesteld.');
+  await sendToAll(webhooks,payload);
   console.log(`Discord gemeld: ${scriptId} v${version}`);
 }
 if(process.argv[1]&&new URL(`file://${process.argv[1]}`).href===import.meta.url){main().catch(error=>{console.error(error.message||error);process.exitCode=1;});}

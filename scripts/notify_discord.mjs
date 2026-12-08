@@ -40,6 +40,20 @@ export async function sendWebhook(url,payload,{fetcher=fetch,sleep=ms=>new Promi
   }
 }
 
+/** Alle ingestelde webhooks: DISCORD_UPDATES_WEBHOOK en optioneel DISCORD_UPDATES_WEBHOOK_2 (tweede Discord-server). */
+export function webhookTargets(env){
+  return [env.DISCORD_UPDATES_WEBHOOK,env.DISCORD_UPDATES_WEBHOOK_2].map(x=>(x||'').trim()).filter(Boolean);
+}
+
+/** Stuurt naar elke webhook; een fout bij de ene houdt de andere niet tegen. */
+export async function sendToAll(urls,payload,options){
+  const errors=[];
+  for(const [i,url] of urls.entries()){
+    try{await sendWebhook(url,payload,options)}catch(error){errors.push(`webhook ${i+1}: ${error.message}`)}
+  }
+  if(errors.length)throw new Error(errors.join(' | '));
+}
+
 export async function main(args=process.argv.slice(2), env=process.env){
   const beforeFlag=args.indexOf('--before');
   const before=beforeFlag>=0?args[beforeFlag+1]:'';
@@ -53,13 +67,13 @@ export async function main(args=process.argv.slice(2), env=process.env){
   const updates=getNewUpdates(previousCatalog,previousReleases,catalog,releases);
   if(!updates.length){console.log('Geen nieuwe inhoudelijke releases: geen Discord-bericht.');return 0;}
   const site=siteConfig(env);
-  const webhook=env.DISCORD_UPDATES_WEBHOOK;
-  if(!webhook&&!dryRun){console.log('DISCORD_UPDATES_WEBHOOK is nog niet ingesteld: geen Discord-berichten verzonden.');return 0;}
+  const webhooks=webhookTargets(env);
+  if(!webhooks.length&&!dryRun){console.log('DISCORD_UPDATES_WEBHOOK is nog niet ingesteld: geen Discord-berichten verzonden.');return 0;}
   for(const release of updates){
     const script=catalog.find(s=>s.id===release.script);
     const payload=createPayload(script,release,catalog,releases,site);
     if(dryRun)console.log(JSON.stringify(payload,null,2));
-    else {await sendWebhook(webhook,payload);console.log(`Discord gemeld: ${script.id} v${release.version}`);}
+    else {await sendToAll(webhooks,payload);console.log(`Discord gemeld: ${script.id} v${release.version}`);}
   }
   return updates.length;
 }
