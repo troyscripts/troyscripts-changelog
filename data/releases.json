@@ -1,5 +1,41 @@
 [
   {
+    "script": "tgc_bot",
+    "version": "4.0.0",
+    "date": "2026-12-09",
+    "status": "published",
+    "highlights": [
+      "Tickets per type instellen met /ticket-type: eigen rollen (bijvoorbeeld alleen Management), pings, kanaalnaam, openingsbericht in NL en EN en tot 5 eigen vragen.",
+      "Tickets sluiten met archief en Heropenen-knop, automatisch sluiten bij inactiviteit, een sterrenbeoordeling via DM en /ticket-stats.",
+      "Moderatie met casenummers (/case), tijdelijke ban, ban bij herhaalde kick, verlopende waarschuwingen, /lock, /unlock, /slowmodus tot 24 uur, staffnotities, een invitefilter en een melding bij nieuwe accounts.",
+      "/say met formulier en enters, meerdere tags die echt pingen, titel, afbeelding, @everyone/@here en /say-bewerken."
+    ],
+    "changes": [
+      "Nieuw /ticket-type: per tickettype de rollen met toegang (vervangt de minimumrol; de Developer-rol krijgt dan niet automatisch toegang), de rollen die gepingd worden, een kanaalnaamsjabloon met {username}, {nummer} en {type}, een eigen openingsbericht in NL en EN en tot 5 eigen vragen in het openingsformulier.",
+      "Tickets.CloseMode: delete (zoals voorheen) of archive. Bij archive verliest de klant toegang, gaat het kanaal optioneel naar Tickets.ArchiveCategory en krijgt staff de knoppen Heropenen en Verwijderen. Tickets.ArchiveDeleteHours verwijdert gesloten tickets automatisch.",
+      "Tickets.InactiveReminderHours stuurt een herinnering na een periode zonder berichten; Tickets.InactiveCloseHours sluit het ticket daarna automatisch, met transcript.",
+      "Na het sluiten krijgt de klant via DM een beoordeling van 1 tot 5 sterren (Tickets.Rating, standaard aan); de score komt in het ticketlog. Nieuw /ticket-stats met open en gesloten tickets, gemiddelde eerste reactie, gemiddelde beoordeling, meeste claims en aantallen per categorie. Tickets.Color stelt de kleur van ticketberichten in.",
+      "Casenummers voor ban, tijdelijke ban, unban, kick, time-out en waarschuwing, met /case bekijken, lijst en reden.",
+      "Tijdelijke ban met /ban duur: (1 minuut tot 365 dagen); de bot heft de ban zelf op, ook na een herstart. Warnings.BanAtKicks maakt van de zoveelste kick een ban; Warnings.ExpireDays laat waarschuwingen na een aantal dagen niet meer meetellen.",
+      "Nieuw /lock en /unlock (optioneel met duur) en /slowmodus voor Admin en hoger tot 24 uur; boven de 6 uur handhaaft de bot de slowmodus zelf.",
+      "Nieuw /notitie voor staffnotities over leden; met Notes.Share zijn ze ook zichtbaar op andere servers die de bot gebruiken, via de hub.",
+      "Invitefilter (InviteFilter.*) met uitzonderingen voor kanalen, rollen, leden en toegestane invites. NewAccountAlert.* meldt heel nieuwe accounts in het log, zonder automatische actie.",
+      "/clear maakt de chat leeg (zonder aantal het hele kanaal, na bevestiging); /purge verwijdert alleen berichten van één gekozen gebruiker. /unban en /untimeout hebben een optionele reden; een verlopen time-out blokkeert geen nieuwe /timeout meer.",
+      "/say: \\n wordt een nieuwe regel, zonder tekst opent een formulier met enters, meerdere @gebruikers en @rollen pingen echt (bij een embed staan de tags erboven), nieuwe opties titel, afbeelding, afzender en ping, en nieuw /say-bewerken.",
+      "Welkomst- en vertrekberichten tonen geen ID's meer; het vertrekbericht tagt niemand en toont de gebruikersnaam als code.",
+      "Voice-XP (Levels.VoiceXP) en kanalen of rollen zonder XP (Levels.NoXPChannels, Levels.NoXPRoles). /giveaway opnieuw-trekken kiest een nieuwe winnaar. De ideeënbus heeft de status Uitgevoerd.",
+      "Foutmeldingen van /pay, /deposit, /withdraw, /daily, /work, /give en /economy-reset verschijnen direct privé, zonder openbare flikkering."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up, neem de volledige release over (bewaar .env, database en eigen configuratie) en voer npm ci uit.",
+      "Voer npm run deploy uit: er zijn nieuwe commands (/case, /lock, /unlock, /slowmodus, /notitie, /ticket-type, /ticket-stats, /say-bewerken) en gewijzigde opties.",
+      "Nieuwe databasetabellen en extra kolommen in tickets worden automatisch aangemaakt; bestaande gegevens blijven behouden.",
+      "Alle nieuwe functies staan standaard uit, behalve de ticketbeoordeling. Gedeelde staffnotities werken alleen als de centrale bot ook op 4.0.0 staat. Geen nieuwe dependencies."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.0.0; getest op de testserver."
+  },
+  {
     "script": "ts_tablet",
     "version": "0.2.0",
     "date": "2026-12-09",

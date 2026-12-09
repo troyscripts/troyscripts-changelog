@@ -615,7 +615,7 @@
     },
     "tgc_bot": {
       "type": "bot",
-      "summary": "Discord bot for ticketing, economy, notifications, moderation with warning management, a suggestion box, reminders, temporary voice channels, a translated NL ↔ EN chat bridge, radio and the central hub.",
+      "summary": "Discord bot for ticketing (configurable per type, with archive and ratings), economy, notifications, moderation with case numbers and temporary bans, a suggestion box, reminders, temporary voice channels, a translated NL ↔ EN chat bridge, radio and the central hub.",
       "providers": [],
       "needs": [],
       "onesync": false,
@@ -623,7 +623,8 @@
         "Node.js 24.x on existing bot hosting, a Discord application and your own bot token.",
         "Complete bot files, including package.json and package-lock.json.",
         "Persistent storage for the SQLite database, logs and backups. Node.js 22 is no longer supported.",
-        "Bot permissions for the optional features: Manage Channels and Move Members (temporary voice channels), Create Public Threads in the suggestion channel, Moderate Members/Kick Members (warning escalation) and Manage Webhooks in both chat bridge channels."
+        "Bot permissions for the optional features: Manage Channels and Move Members (temporary voice channels), Create Public Threads in the suggestion channel, Moderate Members/Kick Members (warning escalation) and Manage Webhooks in both chat bridge channels.",
+        "For the v4 features: Manage Channels (/lock, /slowmodus, ticket archive), Manage Messages (invite filter, /clear, /purge) and Ban Members (temporary bans and ban on repeated kick)."
       ],
       "install": [
         "Create your application in the Discord Developer Portal, enable required gateway intents and grant appropriate role permissions.",
@@ -635,12 +636,16 @@
         "Optional – temporary voice channels: create a voice channel such as \"➕ Create channel\", set it with /config instellen instelling:TempVoice.CreateChannel and set TempVoice.Enabled to ja. Members manage their channel with /voice naam, limiet, slot and overnemen.",
         "Reminders (/herinner nieuw, lijst, verwijderen) are enabled by default; set the maximum per member with Reminders.MaxPerUser.",
         "Optional – automatic warning escalation: set Warnings.Escalation to ja and choose Warnings.TimeoutAt, Warnings.TimeoutMinutes and Warnings.KickAt. Staff revoke warnings with /warnings verwijderen or /warnings wissen.",
-        "Optional – NL ↔ EN chat bridge: give the bot Manage Webhooks in both channels, set /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl and ChatBridge.ChannelEN waarde:#chat-en, then set ChatBridge.Enabled to ja. Requires GROQ_API_KEY in .env."
+        "Optional – NL ↔ EN chat bridge: give the bot Manage Webhooks in both channels, set /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl and ChatBridge.ChannelEN waarde:#chat-en, then set ChatBridge.Enabled to ja. Requires GROQ_API_KEY in .env.",
+        "Optional – tickets per type: /ticket-type rollen, pings, kanaalnaam, bericht and vragen. Closing with an archive: set Tickets.CloseMode to archive and choose Tickets.ArchiveCategory. Inactivity: Tickets.InactiveReminderHours and Tickets.InactiveCloseHours.",
+        "Optional – moderation: Warnings.BanAtKicks (ban on the nth kick), Warnings.ExpireDays (expiring warnings), InviteFilter.Enabled with the exceptions InviteFilter.AllowedChannels/Roles/Users/Invites, NewAccountAlert.Enabled and Notes.Share (share staff notes through the hub).",
+        "Optional – levels: Levels.VoiceXP, Levels.NoXPChannels and Levels.NoXPRoles."
       ],
       "update": [
         "Stop the central hub and connected bots. Back up the database, .env, uploads and custom settings.",
         "Upload the entire release, including matching package.json and package-lock.json. Do not upload Windows node_modules to a Linux host.",
         "Run npm ci. Start the hub first, followed by connected bots.",
+        "Run npm run deploy when the release contains new or changed slash commands (as in 4.0.0).",
         "Check radio playback after FFmpeg or voice dependency updates and document any environment changes."
       ],
       "verify": [
@@ -649,14 +654,16 @@
         "Test radio playback after updating FFmpeg or voice dependencies.",
         "After configuring, test the suggestion box (/suggestie), a reminder (/herinner nieuw wanneer:2m) and creating and cleaning up a temporary voice channel.",
         "Check that the console shows the version checker reporting \"is actueel\" (version list from the site).",
-        "Test the chat bridge: send, reply to, edit and delete a message in the NL channel and check the translated copy in the EN channel (and vice versa)."
+        "Test the chat bridge: send, reply to, edit and delete a message in the NL channel and check the translated copy in the EN channel (and vice versa).",
+        "After 4.0.0: test /ticket-type with a ticket, closing and reopening in archive mode, the star rating DM, /case after a /ban duur:5m, /lock and /unlock, /slowmodus and a /say message with tags and /say-bewerken."
       ],
       "warnings": [
         "This is a standalone Discord bot, not a FiveM resource. Do not add an ensure line to server.cfg.",
         "Never upload TOKEN, .env, databases or other private files to the public changelog website.",
         "Temporary voice channels require the bot permissions Manage Channels and Move Members; without them no channels are created.",
         "Every chat bridge message is one Groq request; a busy chat reaches the Groq usage limit sooner. Messages are then forwarded untranslated.",
-        "If the bundled FFmpeg crashes on your host (console: \"meegeleverde FFmpeg: signaal SIGSEGV\"), set RADIO_FFMPEG=systeem in .env and restart. The system FFmpeg must then be installed on the host."
+        "If the bundled FFmpeg crashes on your host (console: \"meegeleverde FFmpeg: signaal SIGSEGV\"), set RADIO_FFMPEG=systeem in .env and restart. The system FFmpeg must then be installed on the host.",
+        "Shared staff notes (Notes.Share) only work when the central bot also runs 4.0.0 or higher."
       ],
       "preserve": [
         ".env",
