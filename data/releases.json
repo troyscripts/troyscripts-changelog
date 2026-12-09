@@ -1,5 +1,48 @@
 [
   {
+    "script": "ts_tablet",
+    "version": "0.2.0",
+    "date": "2026-12-09",
+    "status": "draft",
+    "highlights": [
+      "Nieuw: alle fixes en functies van Sky Phone 1.6.2 tot en met 1.7.0, met behoud van de tablet-layout.",
+      "Nieuw: draait de tablet naast een telefoon (bijv. sky_phone), dan komen custom apps op beide toestellen, zonder de telefoon aan te passen."
+    ],
+    "changes": [
+      "Companies-werkscherm voor aanvragen en wachtrij.",
+      "Melding over push-to-talk als de camera open staat.",
+      "Uploaden via Qbox CDN of een eigen media-provider (Config.Media); de database-kolom wordt automatisch aangemaakt.",
+      "Ondersteuning voor FiveM Enhanced (stream_enhanced/).",
+      "Fixes voor berichten, meldingen, Feather-posts en Companies-meldingen.",
+      "Nieuwe ingame instelling Custom Apps → Apps delen met telefoon (Config.CustomApps.PhoneSync) voor apps van lb-phone, 17mov, high-phone, qs-smartphone en yseries."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "config/config.lua",
+      "config/media.lua",
+      "config/WebHooks.lua",
+      "config/locales/",
+      "source/bridge/phones/",
+      "source/client/",
+      "source/server/",
+      "source/shared/config_default.lua",
+      "source/html/",
+      "sql/install.sql",
+      "stream_enhanced/",
+      "docs/frontend/src/",
+      "README_SKY_PHONE.md",
+      "README.md",
+      "NOTICE.md"
+    ],
+    "instructions": [
+      "Download ts_tablet.zip via https://github.com/troyscripts/ts_tablet/releases/latest.",
+      "Bewaar config/config.lua, vervang de rest van de map, herstart ts_tablet en daarna je app-resources.",
+      "Geen handmatige SQL-wijziging: de nieuwe kolom wordt automatisch toegevoegd.",
+      "Draai je naast sky_phone: zet ts_tablet aan in sky_phone onder Custom Apps → Vertrouwde Adapters."
+    ],
+    "sourceNote": "Gebaseerd op NOTICE.md en README_SKY_PHONE.md van ts_tablet v0.2.0; goedgekeurd na test op de testserver op 9 december 2026."
+  },
+  {
     "script": "ts_parkeerapp",
     "version": "1.3.3",
     "date": "2026-12-08",

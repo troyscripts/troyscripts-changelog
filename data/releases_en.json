@@ -325,5 +325,8 @@
   },
   "ts_parkeerapp@1.3.3": {
     "summary": "Fixed: with Locale = 'en' the app is now fully English. The confirmation after issuing a fine was still hardcoded in Dutch and now comes from locales/ (boete_uitgeschreven). If you customised locales/, add the new boete_uitgeschreven line to nl.lua and en.lua. No config or SQL changes."
+  },
+  "ts_tablet@0.2.0": {
+    "summary": "New: all fixes and features of Sky Phone 1.6.2 through 1.7.0 (Companies work screen, camera push-to-talk notice, Qbox CDN and custom media providers, FiveM Enhanced, message and notification fixes) while keeping the tablet layout. Running next to a phone such as sky_phone, custom apps now show on both devices without modifying the phone (Custom Apps → Share apps with phone). Keep config/config.lua, replace the rest, restart ts_tablet and then your app resources; the database column is added automatically."
   }
 }

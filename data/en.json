@@ -763,15 +763,17 @@
         "Import sql/install.sql (tables are called ts_tablet_*).",
         "Add the items ts_tablet, ts_tablet_sim_registered and ts_tablet_sim_anonymous to your inventory; images are in config/images.",
         "Add ensure ts_tablet to server.cfg after oxmysql and your framework.",
-        "Give admins access to the configurator: add_ace group.admin ts_tablet.phonepanel allow."
+        "Give admins access to the configurator: add_ace group.admin ts_tablet.phonepanel allow.",
+        "Running next to sky_phone: enable ts_tablet in sky_phone under Custom Apps → Trusted Adapters. See README_SKY_PHONE.md."
       ],
       "update": [
         "Keep config/config.lua.",
-        "Replace the full folder and restart ts_tablet. Data stays in the ts_tablet_* tables."
+        "Replace the full folder, restart ts_tablet and then your app resources. Data stays in the ts_tablet_* tables; new columns are added automatically."
       ],
       "verify": [
         "Use the ts_tablet item or press F3: the tablet opens.",
-        "Open /tabletpanel as admin: the configurator opens."
+        "Open /tabletpanel as admin: the configurator opens.",
+        "Next to a phone: custom apps show on both the tablet and the phone, and F8 shows no 'staat alleen op de telefoon' message."
       ],
       "warnings": [
         "TS Tablet is not an official Sky-Systems product."
