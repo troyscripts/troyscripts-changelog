@@ -3,7 +3,7 @@
     "script": "ts_tablet",
     "version": "0.2.0",
     "date": "2026-12-09",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "Nieuw: alle fixes en functies van Sky Phone 1.6.2 tot en met 1.7.0, met behoud van de tablet-layout.",
       "Nieuw: draait de tablet naast een telefoon (bijv. sky_phone), dan komen custom apps op beide toestellen, zonder de telefoon aan te passen."
