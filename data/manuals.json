@@ -695,7 +695,8 @@
       "Voeg de items ts_tablet, ts_tablet_sim_registered en ts_tablet_sim_anonymous toe aan je inventory; de plaatjes staan in config/images.",
       "Zet ensure ts_tablet in server.cfg, na oxmysql en je framework.",
       "Geef beheerders toegang tot de configurator: add_ace group.admin ts_tablet.phonepanel allow.",
-      "Draai je naast sky_phone: zet in sky_phone ts_tablet aan onder Custom Apps → Vertrouwde Adapters. Zie README_SKY_PHONE.md."
+      "Draai je naast sky_phone: zet in sky_phone ts_tablet aan onder Custom Apps → Vertrouwde Adapters. Zie README_SKY_PHONE.md.",
+      "Custom apps op tablet én telefoon: wijst een app-script naar sky_phone (bijv. jc_gym_app_sky), vervang dan sky_phone door ts_tablet in de config van dat script (bijv. Config.PhoneResourceName = \"ts_tablet\") én in de dependencies van zijn fxmanifest.lua. De tablet zet de app dan ook op sky_phone. Staat sky_phone vast in de (escrow-)code van een script, dan komt die app alleen op de telefoon."
     ],
     "update": [
       "Bewaar config/config.lua.",
@@ -704,7 +705,8 @@
     "verify": [
       "Gebruik het item ts_tablet of druk op F3: de tablet opent.",
       "Open als beheerder /tabletpanel: de configurator opent.",
-      "Naast een telefoon: custom apps staan op tablet én telefoon en F8 toont geen melding 'staat alleen op de telefoon'."
+      "Naast een telefoon: custom apps staan op tablet én telefoon en F8 toont geen melding 'staat alleen op de telefoon'.",
+      "Een app-script dat je op ts_tablet hebt gezet, staat op tablet én telefoon en opent op allebei."
     ],
     "warnings": [
       "TS Tablet is geen officieel product van Sky-Systems."

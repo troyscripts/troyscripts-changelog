@@ -1,4 +1,7 @@
 {
+  "ts_tablet@0.2.1": {
+    "summary": "New: apps that register directly with ts_tablet are now also placed on the phone (for example sky_phone). This brings apps made only for sky_phone, such as Iron Pulse (jc_gym_app_sky), to both devices. Client app exports (add, update, remove, messages, notifications, open and close) and server app policies and messages are mirrored to the phone with the app script as owner. For such an app script, replace sky_phone with ts_tablet in its config (for example Config.PhoneResourceName = \"ts_tablet\") and in the dependencies of its fxmanifest.lua, then restart it. Keep config/config.lua, replace the rest and restart ts_tablet and then your app resources; no SQL changes."
+  },
   "tgc_bot@4.0.2": {
     "summary": "/config instellen now shows a pick list for the value field: yes/no, fixed choices such as delete/archive, the server's roles, channels or categories, or a number's limits; lists such as StaffRoles let you add several roles in a row, and typing your own value still works. An ℹ️ line at the top shows the explanation, choices and current value without changing anything. Exports from /config exporteren and /config bekijken start each section with a _uitleg block (Dutch) describing every setting; /config importeren skips it. Run npm ci and npm run deploy after updating; no database changes or new dependencies."
   },

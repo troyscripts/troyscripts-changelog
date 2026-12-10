@@ -1,5 +1,35 @@
 [
   {
+    "script": "ts_tablet",
+    "version": "0.2.1",
+    "date": "2026-12-10",
+    "status": "draft",
+    "highlights": [
+      "Nieuw: apps die zich rechtstreeks bij ts_tablet aanmelden, zet de tablet ook op de telefoon (bijv. sky_phone). Zo komen ook apps die alleen voor sky_phone zijn gemaakt, zoals Iron Pulse (jc_gym_app_sky), op beide toestellen."
+    ],
+    "changes": [
+      "Eigen app-exports van de tablet (AddCustomApp, UpdateCustomApp, RemoveCustomApp, berichten, meldingen, openen en sluiten) gaan via de adapter-exports ook naar de telefoon, met het app-script als eigenaar.",
+      "Serverkant: app-policies (AddCustomAppPolicy, UpdateCustomAppPolicy, RemoveCustomAppPolicy) en serverberichten (SendCustomAppMessage) gaan ook naar de telefoon.",
+      "Een app-script voor sky_phone zet je op ts_tablet door in de config van dat script en in de dependencies van zijn fxmanifest.lua sky_phone te vervangen door ts_tablet."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "source/client/public_api.lua",
+      "source/server/public_api.lua",
+      "source/bridge/phones/client/core.lua",
+      "source/bridge/phones/server/core.lua",
+      "README_SKY_PHONE.md",
+      "README.md"
+    ],
+    "instructions": [
+      "Download ts_tablet.zip via https://github.com/troyscripts/ts_tablet/releases/latest.",
+      "Bewaar config/config.lua, vervang de rest van de map, herstart ts_tablet en daarna je app-resources.",
+      "Geen SQL-wijziging.",
+      "App-script dat alleen voor sky_phone is gemaakt (bijv. jc_gym_app_sky): vervang sky_phone door ts_tablet in de config van dat script (bijv. Config.PhoneResourceName = \"ts_tablet\") en in de dependencies van zijn fxmanifest.lua, en herstart het script. De app staat dan op tablet én telefoon."
+    ],
+    "sourceNote": "Gebaseerd op README_SKY_PHONE.md van ts_tablet v0.2.1; goedgekeurd na test op de testserver (Iron Pulse op tablet en telefoon) op 10 december 2026."
+  },
+  {
     "script": "tgc_bot",
     "version": "4.0.2",
     "date": "2026-12-10",
