@@ -1,6 +1,27 @@
 [
   {
     "script": "tgc_bot",
+    "version": "4.0.2",
+    "date": "2026-12-10",
+    "status": "published",
+    "highlights": [
+      "/config instellen toont bij waarde een keuzelijst met de toegestane waarden en uitleg; exports krijgen per onderdeel een _uitleg-blok."
+    ],
+    "changes": [
+      "/config instellen: het veld waarde heeft een keuzelijst met ja/nee, vaste keuzes (zoals delete/archive), de rollen, kanalen of categorieën van de server, of de grenzen van een getal. Bij lijsten zoals StaffRoles kun je meerdere rollen na elkaar kiezen. Zelf typen blijft mogelijk.",
+      "Bovenaan de keuzelijst staat een ℹ️-regel: die toont uitleg, keuzes en de huidige waarde zonder iets te wijzigen.",
+      "/config exporteren en /config bekijken: elk onderdeel begint met een _uitleg-blok met per instelling de mogelijke waarden en wat de instelling doet. /config importeren slaat dit blok over."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up, neem de volledige release over (bewaar .env, database en eigen configuratie) en voer npm ci uit.",
+      "Voer npm run deploy uit: het veld waarde van /config instellen is gewijzigd.",
+      "Geen databasewijzigingen en geen nieuwe dependencies."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.0.2; getest op de testserver."
+  },
+  {
+    "script": "tgc_bot",
     "version": "4.0.1",
     "date": "2026-12-10",
     "status": "published",

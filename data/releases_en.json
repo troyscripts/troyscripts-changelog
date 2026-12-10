@@ -1,4 +1,7 @@
 {
+  "tgc_bot@4.0.2": {
+    "summary": "/config instellen now shows a pick list for the value field: yes/no, fixed choices such as delete/archive, the server's roles, channels or categories, or a number's limits; lists such as StaffRoles let you add several roles in a row, and typing your own value still works. An ℹ️ line at the top shows the explanation, choices and current value without changing anything. Exports from /config exporteren and /config bekijken start each section with a _uitleg block (Dutch) describing every setting; /config importeren skips it. Run npm ci and npm run deploy after updating; no database changes or new dependencies."
+  },
   "tgc_bot@4.0.1": {
     "summary": "New /config importeren: load a file from /config exporteren (or one section from /config bekijken) back in, also on another server. Only settings in the file are applied; every value is checked like /config instellen and nothing is saved if one value is invalid. You get the previous settings back as a JSON attachment to undo the import, and the bot warns when role or channel IDs do not exist on the server. Bot-wide values such as Version and Owners are ignored. Run npm ci and npm run deploy after updating; no database changes or new dependencies."
   },
