@@ -33,3 +33,15 @@ test('Telefoonkeuze toont telefoonstappen en zet sky_phone in de startvolgorde',
   assert.match(src,/data-phone/);
   assert.match(src,/state\.phone && m\.phone\?\.length\) providerSet\.add\('sky_phone'\)/);
 });
+
+test('css- en js-links krijgen een versienummer tegen oude browsercache',async()=>{
+  const {assetVersion,assetUrl}=await import('../scripts/core.mjs');
+  const {fileURLToPath}=await import('node:url');
+  const v=assetVersion(fileURLToPath(new URL('..',import.meta.url)));
+  assert.match(v,/^[0-9a-f]{10}$/);
+  assert.equal(assetUrl('https://example.test/site/','assets/app.js',v),'https://example.test/site/assets/app.js?v='+v);
+  for(const file of ['build.mjs','build_en.mjs']){
+    const src=readFileSync(new URL('../scripts/'+file,import.meta.url),'utf8');
+    assert.doesNotMatch(src,/absolute\((site|nlHome),'assets\//,file);
+  }
+});

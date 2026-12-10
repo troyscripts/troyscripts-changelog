@@ -1,3 +1,6 @@
+import {createHash} from 'node:crypto';
+import {readFileSync,readdirSync,statSync} from 'node:fs';
+import {join} from 'node:path';
 export const GROUP_ORDER = ['Basis scripts', 'Voertuigen', 'Hulpdiensten & toegang', 'Gameplay', 'Overige scripts', 'Discord-bot'];
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:[-.]([A-Za-z0-9.-]+))?$/;
 export function versionParts(version) {
@@ -66,3 +69,14 @@ export function siteConfig(env=process.env){
   return u.href;
 }
 export function absolute(siteUrl,path=''){return new URL(path,siteUrl).href;}
+
+/* Versienummer voor css/js-links: hash van assets/ en de vertaling van de installatiehulp.
+   Na elke wijziging verandert de link, zodat browsers niet de oude versie uit hun cache blijven gebruiken. */
+export function assetVersion(rootDir){
+  const hash=createHash('sha256');
+  const files=readdirSync(join(rootDir,'assets'),{recursive:true}).map(String).sort();
+  for(const file of files){const full=join(rootDir,'assets',file);if(statSync(full).isFile()){hash.update(file);hash.update(readFileSync(full));}}
+  hash.update(readFileSync(join(rootDir,'scripts','build_en.mjs')));
+  return hash.digest('hex').slice(0,10);
+}
+export function assetUrl(siteUrl,path,version){return absolute(siteUrl,path)+'?v='+version;}

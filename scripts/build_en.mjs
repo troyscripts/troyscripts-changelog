@@ -1,13 +1,14 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {GROUP_ORDER,escapeHtml as h,latestVersion,releasesFor,publishedReleases,siteConfig,absolute} from './core.mjs';
+import {GROUP_ORDER,escapeHtml as h,latestVersion,releasesFor,publishedReleases,siteConfig,absolute,assetVersion,assetUrl} from './core.mjs';
 import {renderConfigSection,renderGeneral} from './configs.mjs';
 import {renderSupport} from './support.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const dist=join(root,'dist');
 const nlHome=siteConfig(), enHome=absolute(nlHome,'en/');
+const assetV=assetVersion(root);
 const catalog=JSON.parse(readFileSync(join(root,'data/catalog.json'),'utf8'));
 const releases=JSON.parse(readFileSync(join(root,'data/releases.json'),'utf8'));
 const en=JSON.parse(readFileSync(join(root,'data/en.json'),'utf8'));
@@ -45,9 +46,9 @@ function page({title,description,body,active,route=''}) {
  '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#070c19"><meta name="description" content="'+h(description)+'">'+
  '<title>'+h(title)+' | TroyScripts</title><link rel="canonical" href="'+h(enUrl)+'">'+
  '<link rel="alternate" hreflang="en" href="'+h(enUrl)+'"><link rel="alternate" hreflang="nl" href="'+h(nlUrl)+'">'+
- '<link rel="stylesheet" href="'+h(absolute(nlHome,'assets/style.css'))+'"><link rel="stylesheet" href="'+h(absolute(nlHome,'assets/anticheat.css'))+'">'+
- '<link rel="stylesheet" href="'+h(absolute(nlHome,'assets/language.css'))+'"><script src="'+h(absolute(nlHome,'assets/app.js'))+'" defer></script>'+
- '<script src="'+h(absolute(nlHome,'assets/installer-en.js'))+'" defer></script></head><body>'+
+ '<link rel="stylesheet" href="'+h(assetUrl(nlHome,'assets/style.css',assetV))+'"><link rel="stylesheet" href="'+h(assetUrl(nlHome,'assets/anticheat.css',assetV))+'">'+
+ '<link rel="stylesheet" href="'+h(assetUrl(nlHome,'assets/language.css',assetV))+'"><script src="'+h(assetUrl(nlHome,'assets/app.js',assetV))+'" defer></script>'+
+ '<script src="'+h(assetUrl(nlHome,'assets/installer-en.js',assetV))+'" defer></script></head><body>'+
  '<header class="topbar"><div class="topbar-inner"><a class="brand" href="'+h(enHome)+'" aria-label="TroyScripts home"><span class="brand-mark"><span>T</span>S</span><span>Troy<span class="brand-accent">Scripts</span><small>DOCUMENTATION & UPDATES</small></span></a>'+
  '<nav class="top-links"><a href="'+h(enHome)+'">Overview</a><a href="'+h(url('#scripts'))+'">Projects</a><a href="'+h(url('#updates'))+'">Updates</a><a href="'+h(url('installatie/'))+'">Installation guide</a><a href="'+h(url('anticheat/'))+'">AntiCheat</a><a href="'+h(url('webhooks/'))+'">Webhooks</a><a href="https://troy-scripts.tebex.store/" target="_blank" rel="noopener noreferrer">Tebex ↗</a></nav>'+
  '<label class="language-picker"><span>🌐</span><select data-language data-language-root="'+h(nlHome)+'" aria-label="Choose language"><option value="nl">Nederlands</option><option value="en" selected>English</option></select></label></div></header>'+
