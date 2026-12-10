@@ -3,7 +3,7 @@
     "script": "ts_tablet",
     "version": "0.2.1",
     "date": "2026-12-10",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "Nieuw: apps die zich rechtstreeks bij ts_tablet aanmelden, zet de tablet ook op de telefoon (bijv. sky_phone). Zo komen ook apps die alleen voor sky_phone zijn gemaakt, zoals Iron Pulse (jc_gym_app_sky), op beide toestellen."
     ],
