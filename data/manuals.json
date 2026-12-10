@@ -694,9 +694,7 @@
       "Importeer sql/install.sql (de tabellen heten ts_tablet_*).",
       "Voeg de items ts_tablet, ts_tablet_sim_registered en ts_tablet_sim_anonymous toe aan je inventory; de plaatjes staan in config/images.",
       "Zet ensure ts_tablet in server.cfg, na oxmysql en je framework.",
-      "Geef beheerders toegang tot de configurator: add_ace group.admin ts_tablet.phonepanel allow.",
-      "Draai je naast sky_phone: zet in sky_phone ts_tablet aan onder Custom Apps → Vertrouwde Adapters. Zie README_SKY_PHONE.md.",
-      "Custom apps op tablet én telefoon: wijst een app-script naar sky_phone (bijv. jc_gym_app_sky), vervang dan sky_phone door ts_tablet in de config van dat script (bijv. Config.PhoneResourceName = \"ts_tablet\") én in de dependencies van zijn fxmanifest.lua. De tablet zet de app dan ook op sky_phone. Staat sky_phone vast in de (escrow-)code van een script, dan komt die app alleen op de telefoon."
+      "Geef beheerders toegang tot de configurator: add_ace group.admin ts_tablet.phonepanel allow."
     ],
     "update": [
       "Bewaar config/config.lua.",
@@ -704,9 +702,15 @@
     ],
     "verify": [
       "Gebruik het item ts_tablet of druk op F3: de tablet opent.",
-      "Open als beheerder /tabletpanel: de configurator opent.",
-      "Naast een telefoon: custom apps staan op tablet én telefoon en F8 toont geen melding 'staat alleen op de telefoon'.",
-      "Een app-script dat je op ts_tablet hebt gezet, staat op tablet én telefoon en opent op allebei."
+      "Open als beheerder /tabletpanel: de configurator opent."
+    ],
+    "phone": [
+      "Start sky_phone vóór ts_tablet in server.cfg, en beide vóór je app-scripts.",
+      "Zet in sky_phone ts_tablet aan onder Custom Apps → Vertrouwde Adapters (in config.lua: TrustedAdapters = { ts_tablet = true }). De ingame waarde gaat vóór config.lua.",
+      "In de tablet staat /tabletpanel → Custom Apps → Apps delen met telefoon standaard aan. Heet je telefoon niet sky_phone, vul dan PhoneResource in.",
+      "Wijst een app-script naar sky_phone (bijv. jc_gym_app_sky), vervang dan sky_phone door ts_tablet in de config van dat script (bijv. Config.PhoneResourceName = \"ts_tablet\") én in de dependencies van zijn fxmanifest.lua. De tablet zet de app dan ook op sky_phone. Staat sky_phone vast in de (escrow-)code van een script, dan komt die app alleen op de telefoon.",
+      "Controleer: custom apps staan op tablet én telefoon en openen op allebei; F8 toont geen melding 'staat alleen op de telefoon' of 'weigert apps van de tablet'.",
+      "Meer uitleg en een checklist na een sky_phone-update: README_SKY_PHONE.md."
     ],
     "warnings": [
       "TS Tablet is geen officieel product van Sky-Systems."

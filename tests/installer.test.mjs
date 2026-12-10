@@ -23,3 +23,13 @@ test('Kentekenmigratie is een tool en komt nooit in server.cfg',()=>{
   assert.match(src,/manual\(id\)\?\.type !== 'tool'/);
   assert.match(src,/filter\(s=>manual\(s\.id\)\?\.type!=='tool'\)/);
 });
+
+test('Telefoonkeuze toont telefoonstappen en zet sky_phone in de startvolgorde',()=>{
+  const en=JSON.parse(readFileSync(new URL('../data/en.json',import.meta.url)));
+  assert.ok(manuals.ts_tablet.phone.length);
+  assert.equal(manuals.ts_tablet.phone.length,en.manuals.ts_tablet.phone.length);
+  assert.ok(manuals.ts_tablet.phone.some(step=>step.includes('fxmanifest.lua')));
+  const src=readFileSync(new URL('../assets/installer.js',import.meta.url),'utf8');
+  assert.match(src,/data-phone/);
+  assert.match(src,/state\.phone && m\.phone\?\.length\) providerSet\.add\('sky_phone'\)/);
+});

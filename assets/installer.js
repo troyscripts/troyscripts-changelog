@@ -2,7 +2,7 @@
   const root = document.getElementById('installer');
   if (!root) return;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const state = {selected: new Set(), mode:'install'};
+  const state = {selected: new Set(), mode:'install', phone:false};
   const providerLabels = {oxmysql:'oxmysql',es_extended:'es_extended (ESX)',ox_lib:'ox_lib',ox_inventory:'ox_inventory',ox_target:'ox_target',sky_phone:'sky_phone'};
   const preferenceOrder = ['oxmysql','ox_lib','es_extended','ox_target','ox_inventory','sky_phone','ts_gemertmap','ts_bridge','ts_antipunch','ts_nohelmet','ts_hostage','ts_nlplates','ts_flatbed','ts_repairpoints','ts_keycard','ts_parkeerapp'];
   const addons = {'ts_flatbed':['Start eventueel gebruikte voertuigresources vóór ts_flatbed.'],'ts_keycard':['0r_idcard is optioneel; start deze na ts_keycard als je werkpassen gebruikt.'],'ts_hostage':['screenshot-basic is optioneel en moet vóór ts_hostage draaien als je foto-webhooks gebruikt.'],'ts_repairpoints':['Voor uitsluitend markerpunten kan ox_target achterwege blijven.'],'ts_parkeerapp':['Sky Phone moet vooraf al volledig zijn geconfigureerd.']};
@@ -21,6 +21,7 @@
       if (!m || (m.type !== 'fivem' && m.type !== 'tool')) continue;
       for (const p of m.providers || []) providerSet.add(p);
       if (m.onesync) onesync = true;
+      if (state.phone && m.phone?.length) providerSet.add('sky_phone');
     }
     const resources = [...new Set([...providerSet,...full].filter(id => id !== 'tgc_bot' && manual(id)?.type !== 'tool'))].sort((a,b)=> {
       const x=preferenceOrder.indexOf(a),y=preferenceOrder.indexOf(b);
@@ -55,6 +56,7 @@
       <h2>Kies jouw scripts <span class="counter">${selectedCount} geselecteerd</span></h2>
       <p class="muted">ts_bridge wordt automatisch meegenomen zodra een gekozen resource deze vereist. Een Discord-bot wordt nooit aan server.cfg toegevoegd.</p>
       <div class="pick-grid">${ids.map(s=>`<label class="pick-card ${state.selected.has(s.id)?'picked':''}"><input type="checkbox" value="${esc(s.id)}" ${state.selected.has(s.id)?'checked':''}><span class="pick-emoji">${esc(s.icon)}</span><span><strong>${esc(s.id)}</strong><small>${esc(s.description)}</small></span>${s.id==='ts_bridge'?'<span class="pick-note">Basis</span>':''}</label>`).join('')}</div>
+      <label class="bot-selector"><input type="checkbox" data-phone ${state.phone?'checked':''}><span>📱</span><span><strong>Ik gebruik een telefoon-script</strong><small>Bijvoorbeeld sky_phone naast ts_tablet: extra stappen zodat apps op beide toestellen staan</small></span></label>
       <label class="bot-selector"><input type="checkbox" value="tgc_bot" ${hasBot?'checked':''}><span>🤖</span><span><strong>Troy’s Game Community Bot</strong><small>Optionele aparte Node.js-handleiding — geen FiveM-resource</small></span></label>
       <section class="generated-guide" aria-live="polite"><div class="section-kicker">JOUW GEGENEREERDE HANDLEIDING</div><h2>${state.mode==='install'?'Nieuwe installatie':'Bestaande installatie bijwerken'} — ${selectedCount} gekozen</h2>
       ${selectedCount===0?'<div class="guide-empty">Selecteer hierboven één of meer scripts om jouw handleiding samen te stellen.</div>':`
@@ -66,7 +68,7 @@
       <div class="guide-step"><span class="step-number">${itemData.picked.length?4:3}</span><div><h3>${state.mode==='install'?'Stappen per script':'Update-instructies per script'}</h3>
       ${data.catalog.filter(s=>full.has(s.id)).map(s=>{
         const m=manual(s.id);
-        return `<details class="setup-script" ${full.size===1?'open':''}><summary>${esc(s.icon)} <strong>${esc(displayName(s))}</strong><span>v${esc(s.initialVersion)}</span></summary><div><p>${esc(m.summary)}</p><h4>Vereisten</h4>${sectionList(m.requirements)}<h4>${state.mode==='install'?'Installatiestappen':'Update en behoud van gegevens'}</h4>${sectionList(state.mode==='install'?m.install:m.update)}${m.preserve?.length?`<h4>Bewaar je eigen gegevens</h4><p>${m.preserve.map(p=>`<code>${esc(p)}</code>`).join(' · ')}</p>`:''}${addons[s.id]?`<h4>Aanvullend</h4>${sectionList(addons[s.id])}`:''}<h4>Na afloop controleren</h4>${sectionList(m.verify)}${m.warnings?.length?`<div class="setup-warning">${m.warnings.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}</div></details>`;
+        return `<details class="setup-script" ${full.size===1?'open':''}><summary>${esc(s.icon)} <strong>${esc(displayName(s))}</strong><span>v${esc(s.initialVersion)}</span></summary><div><p>${esc(m.summary)}</p><h4>Vereisten</h4>${sectionList(m.requirements)}<h4>${state.mode==='install'?'Installatiestappen':'Update en behoud van gegevens'}</h4>${sectionList(state.mode==='install'?m.install:m.update)}${m.preserve?.length?`<h4>Bewaar je eigen gegevens</h4><p>${m.preserve.map(p=>`<code>${esc(p)}</code>`).join(' · ')}</p>`:''}${addons[s.id]?`<h4>Aanvullend</h4>${sectionList(addons[s.id])}`:''}${state.phone&&m.phone?.length?`<h4>Met een telefoon</h4>${sectionList(m.phone)}`:''}<h4>Na afloop controleren</h4>${sectionList(m.verify)}${m.warnings?.length?`<div class="setup-warning">${m.warnings.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}</div></details>`;
       }).join('')}</div></div>
       <div class="guide-step"><span class="step-number">${itemData.picked.length?5:4}</span><div><h3>Afronden en controleren</h3><p>Herstart de server na wijzigingen aan de startvolgorde, inventory-items, SQL of streamingbestanden. Test iedere geselecteerde resource afzonderlijk en controleer de serverconsole. Gebruik geen wachtwoorden, API-sleutels of webhook-URL's in publieke GitHubbestanden.</p>${hasBot?'<p>De Discord-bot draait op een afzonderlijke Node.js 24-hosting. Hij heeft geen server.cfg-regels; volg de botsectie hierboven.</p>':''}</div></div>
       `}</section>`;
@@ -74,6 +76,7 @@
       if (input.checked) state.selected.add(input.value);else state.selected.delete(input.value);
       render();
     }));
+    root.querySelectorAll('[data-phone]').forEach(input=>input.addEventListener('change',()=>{state.phone=input.checked;render()}));
     root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{state.mode=b.dataset.mode;render()}));
     root.querySelectorAll('[data-select]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.select==='all') ids.filter(s=>manual(s.id)?.type!=='tool').forEach(s=>state.selected.add(s.id));else state.selected.clear();render()}));
     root.querySelectorAll('.copy-install').forEach(b=>b.addEventListener('click',async()=>{
@@ -90,6 +93,7 @@
     const chosen=params.get('script');
     if(chosen && json.manuals[chosen])state.selected.add(chosen);
     if(params.get('mode')==='update')state.mode='update';
+    if(params.get('phone')==='1')state.phone=true;
     render();
   }).catch(e=>{root.textContent='De installatiegegevens konden niet worden geladen. Vernieuw de pagina of probeer het later opnieuw. ('+e.message+')';});
 })();
