@@ -1,6 +1,28 @@
 [
   {
     "script": "tgc_bot",
+    "version": "4.0.1",
+    "date": "2026-12-10",
+    "status": "published",
+    "highlights": [
+      "Nieuw /config importeren: laad een geëxporteerde configuratie terug in, ook op een andere server, met automatische back-up van de vorige instellingen."
+    ],
+    "changes": [
+      "/config importeren bestand:<json> bevestigen:Ja laadt een bestand van /config exporteren of één onderdeel van /config bekijken. Alleen instellingen in het bestand worden overgenomen; de rest blijft staan.",
+      "Elke waarde wordt gecontroleerd zoals bij /config instellen. Bij één ongeldige waarde wordt niets opgeslagen en zie je per instelling wat er mis is.",
+      "Na het importeren krijg je de vorige instellingen als JSON-bijlage; importeer die om alles terug te draaien.",
+      "Waarschuwing als rol- of kanaal-ID's uit het bestand niet op de server bestaan, bijvoorbeeld bij een export van een andere server. Botbrede waarden (Version, Owners, Developers, Database, Bot.Status) worden genegeerd."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up, neem de volledige release over (bewaar .env, database en eigen configuratie) en voer npm ci uit.",
+      "Voer npm run deploy uit: /config heeft het nieuwe subcommand importeren.",
+      "Geen databasewijzigingen en geen nieuwe dependencies."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.0.1; getest op de testserver."
+  },
+  {
+    "script": "tgc_bot",
     "version": "4.0.0",
     "date": "2026-12-09",
     "status": "published",
