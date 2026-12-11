@@ -1,4 +1,7 @@
 {
+  "tgc_bot@4.0.3": {
+    "summary": "Maintenance update: undici (the HTTP client used by discord.js) updated to 6.29.2; npm audit reports no vulnerabilities. discord-html-transcripts deliberately stays on 3.2.0, because 3.3.0 requires React 19 while the components that build the transcript only support React 18, so ticket transcripts keep working. No new features or settings. Run npm ci after updating; npm run deploy is not needed, and there are no database changes or new dependencies."
+  },
   "ts_tablet@0.2.1": {
     "summary": "New: apps that register directly with ts_tablet are now also placed on the phone (for example sky_phone). This brings apps made only for sky_phone, such as Iron Pulse (jc_gym_app_sky), to both devices. Client app exports (add, update, remove, messages, notifications, open and close) and server app policies and messages are mirrored to the phone with the app script as owner. For such an app script, replace sky_phone with ts_tablet in its config (for example Config.PhoneResourceName = \"ts_tablet\") and in the dependencies of its fxmanifest.lua, then restart it. Keep config/config.lua, replace the rest and restart ts_tablet and then your app resources; no SQL changes."
   },

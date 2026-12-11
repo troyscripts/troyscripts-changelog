@@ -1,5 +1,26 @@
 [
   {
+    "script": "tgc_bot",
+    "version": "4.0.3",
+    "date": "2026-12-11",
+    "status": "published",
+    "highlights": [
+      "Onderhoudsupdate: undici (HTTP-client van discord.js) bijgewerkt naar 6.29.2; geen nieuwe functies of instellingen."
+    ],
+    "changes": [
+      "undici 6.29.1 → 6.29.2 (HTTP-client van discord.js), onderhoudsupdate. npm audit meldt geen kwetsbaarheden.",
+      "discord-html-transcripts blijft bewust op 3.2.0: versie 3.3.0 vereist React 19, terwijl de onderdelen die het transcript opbouwen alleen React 18 ondersteunen. Zo blijven tickettranscripts werken.",
+      "De overige pakketten (discord.js 14.28.1, @discordjs/voice 0.19.2, better-sqlite3 13.2.0 en de rest) stonden al op de nieuwste versie."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up, neem de volledige release over (bewaar .env, database en eigen configuratie) en voer npm ci uit.",
+      "npm run deploy is niet nodig: er zijn geen commands gewijzigd.",
+      "Geen databasewijzigingen en geen nieuwe dependencies."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.0.3; getest op de testserver."
+  },
+  {
     "script": "ts_tablet",
     "version": "0.2.1",
     "date": "2026-12-10",
