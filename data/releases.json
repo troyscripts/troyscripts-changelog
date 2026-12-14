@@ -1,5 +1,41 @@
 [
   {
+    "script": "ts_tablet",
+    "version": "0.2.2",
+    "date": "2026-12-14",
+    "status": "published",
+    "highlights": [
+      "Nieuw: de Flitser-app. Spelers met een abonnement zien waar flitsers staan en krijgen een waarschuwing als ze er tijdens het rijden een naderen."
+    ],
+    "changes": [
+      "Flitser-app in de App Store van de tablet: flitsers gesorteerd op afstand, met straat, maximumsnelheid en een routeknop.",
+      "Abonnement per character: standaard 15.000 per 7 dagen van de bank, optioneel automatisch verlengen (gaat uit bij te weinig saldo). Instelbaar in Config.Flitser.Subscription.",
+      "Een actief abonnement in de Speed Cams-app van sky_policejob geeft ook toegang op de tablet.",
+      "De flitsers komen live uit sky_job_speedcams (sky_policejob); kapotte flitsers worden overgeslagen. Zonder dat script kun je vaste flitsers invullen in Config.Flitser.ExtraCameras.",
+      "Waarschuwing met geluid tijdens het rijden, ook met de tablet dicht (Config.Flitser.Warnings)."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "config/config.lua",
+      "config/locales/en.lua",
+      "config/locales/nl.lua",
+      "source/client/flitser.lua",
+      "source/server/flitser.lua",
+      "source/server/db_migrate.lua",
+      "source/html/",
+      "sql/install.sql",
+      "sql/uninstall.sql",
+      "README.md"
+    ],
+    "instructions": [
+      "Download ts_tablet.zip via https://github.com/troyscripts/ts_tablet/releases/latest.",
+      "Bewaar config/config.lua, vervang de rest van de map en herstart ts_tablet.",
+      "Geen SQL-import nodig: de tabel ts_tablet_flitser_subscriptions wordt bij het starten automatisch aangemaakt.",
+      "Wil je prijs, periode of waarschuwingen aanpassen, kopieer dan het blok Config.Flitser uit de nieuwe config/config.lua naar je eigen config. Zonder dat blok gelden de standaardwaarden. Uitzetten: Config.Apps.flitser = false."
+    ],
+    "sourceNote": "Gebaseerd op README.md en de commits van ts_tablet v0.2.2; op verzoek van Troy uitgebracht zonder testronde op de testserver."
+  },
+  {
     "script": "tgc_bot",
     "version": "4.0.3",
     "date": "2026-12-11",

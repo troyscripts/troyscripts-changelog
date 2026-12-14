@@ -698,7 +698,8 @@
     ],
     "update": [
       "Bewaar config/config.lua.",
-      "Vervang de volledige map, herstart ts_tablet en daarna je app-resources. Gegevens blijven in de ts_tablet_*-tabellen; nieuwe kolommen worden automatisch toegevoegd."
+      "Vervang de volledige map, herstart ts_tablet en daarna je app-resources. Gegevens blijven in de ts_tablet_*-tabellen; nieuwe kolommen worden automatisch toegevoegd.",
+      "Nieuwe instellingen (zoals het blok Config.Flitser) staan in de nieuwe config/config.lua. Kopieer ze naar je eigen config als je ze wilt aanpassen; zonder blok gelden de standaardwaarden."
     ],
     "verify": [
       "Gebruik het item ts_tablet of druk op F3: de tablet opent.",
