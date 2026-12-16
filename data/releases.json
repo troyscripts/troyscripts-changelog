@@ -3,7 +3,7 @@
     "script": "ts_tablet",
     "version": "0.2.3",
     "date": "2026-12-16",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "De tablet laadt je instellingen uit /phonepanel weer betrouwbaar, ook als het antwoord van de server tijdens het inladen van het spel te lang duurt."
     ],
