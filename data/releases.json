@@ -1,6 +1,27 @@
 [
   {
     "script": "tgc_bot",
+    "version": "4.0.5",
+    "date": "2026-12-16",
+    "status": "published",
+    "highlights": [
+      "Snellere opstart: de opstartscan pauzeert alleen nog na kanalen waar echt berichten worden opgehaald, waardoor de bot bij honderden kanalen ruim een minuut eerder volledig klaar is."
+    ],
+    "changes": [
+      "De opstartscan wacht (StartupMessageScan.DelayMs, standaard 150 ms) alleen nog na kanalen waarin de bot berichten bij Discord ophaalt. Kanalen zonder nieuwe berichten, categorieën, spraakkanalen zonder chat en kanalen zonder leesrechten kosten geen wachttijd meer. Bij een fout blijft de pauze gelden.",
+      "Op de testserver met 451 kanalen duurde de scan ongeveer 16 seconden in plaats van ongeveer 100 seconden; het opstartrapport verschijnt daardoor eerder.",
+      "Het aantal Discord-aanvragen blijft gelijk en de bescherming tegen rate-limits werkt zoals voorheen. Gemiste XP wordt nog steeds ingehaald."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up, neem de volledige release over (bewaar .env, database en eigen configuratie) en start de bot.",
+      "npm ci en npm run deploy zijn niet nodig: er zijn geen dependencies of commands gewijzigd.",
+      "Geen databasewijzigingen en geen nieuwe instellingen."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.0.5; getest op de testserver."
+  },
+  {
+    "script": "tgc_bot",
     "version": "4.0.4",
     "date": "2026-12-16",
     "status": "published",

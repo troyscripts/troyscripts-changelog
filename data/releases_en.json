@@ -1,4 +1,7 @@
 {
+  "tgc_bot@4.0.5": {
+    "summary": "Faster startup: the startup scan now only pauses (StartupMessageScan.DelayMs, 150 ms by default) after channels where the bot actually fetches messages from Discord. Channels without new messages, categories, voice channels without chat and channels without read access no longer cost any waiting time; after an error the pause still applies. On the test server with 451 channels the scan took about 16 seconds instead of about 100, so the startup report appears sooner. The number of Discord requests and the rate-limit protection are unchanged, and missed XP is still caught up. No npm ci, npm run deploy, database changes or new settings are needed."
+  },
   "tgc_bot@4.0.4": {
     "summary": "/say can now tag anyone: the new tag to tag5 options let you pick up to 5 players or roles from the Discord list, who are tagged and pinged (above the embed when using an embed), also together with the form. More tags can go in the text itself. In the /say form and in /say-bewerken, @name or @rolename becomes a real tag when the name matches exactly one member or role (username, display name or nickname); if it matches several it stays plain text, and an @ inside a word such as an email address is never a tag. @everyone and @here remain available only through the ping option. Run npm ci and npm run deploy after updating; there are no database changes or new dependencies."
   },
