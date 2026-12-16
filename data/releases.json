@@ -1,6 +1,31 @@
 [
   {
     "script": "ts_tablet",
+    "version": "0.2.3",
+    "date": "2026-12-16",
+    "status": "draft",
+    "highlights": [
+      "De tablet laadt je instellingen uit /phonepanel weer betrouwbaar, ook als het antwoord van de server tijdens het inladen van het spel te lang duurt."
+    ],
+    "changes": [
+      "De tablet vroeg zijn configuratie maar één keer op tijdens het inladen. Kwam het antwoord niet op tijd, dan volgde een scriptfout in phone_configurator.lua en bleef de tablet op de standaardwaarden draaien. Nu probeert hij het op de achtergrond opnieuw tot de configuratie binnen is.",
+      "Apps die zich zelf al bij de telefoon aanmelden (bijvoorbeeld via lb-phone-compat) geven geen meldingen app_adapter_mismatch en Rejected duplicate custom app meer in F8."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "source/client/phone_configurator.lua",
+      "source/bridge/phones/client/core.lua",
+      "source/bridge/phones/server/core.lua"
+    ],
+    "instructions": [
+      "Download ts_tablet.zip via https://github.com/troyscripts/ts_tablet/releases/latest.",
+      "Bewaar config/config.lua, vervang de rest van de map en herstart ts_tablet.",
+      "Gebruik je Electron AntiCheat, zet ts_tablet dan op de resource-whitelist. Anders installeert Electron zich na het vervangen opnieuw in ts_tablet en krijgt de tablet vanaf de volgende herstart geen antwoord meer van de server."
+    ],
+    "sourceNote": "Gebaseerd op de commits van ts_tablet v0.2.3; getest op de testserver."
+  },
+  {
+    "script": "ts_tablet",
     "version": "0.2.2",
     "date": "2026-12-14",
     "status": "published",

@@ -1,6 +1,6 @@
 {
   "title": "Electron AntiCheat — resource-whitelist & webhookfoto's",
-  "updated": "2026-12-08",
+  "updated": "2026-12-16",
   "scope": "Voor TroyScripts-resources die screenshots naar Discord-webhooks sturen, en voor de camera van TS Tablet en de kentekenfoto's van ts_parkeerapp, wanneer Electron AntiCheat met resourceProtection wordt gebruikt.",
   "intro": "Electron AntiCheat is geen verplichte dependency van TroyScripts. Gebruik je geen Electron, dan zijn deze whitelist-stappen niet nodig. Wanneer een script screenshots via ts_bridge verstuurt, moeten de betrokken resources apart op de resource-whitelist staan.",
   "table": [
@@ -22,7 +22,7 @@
     },
     {
       "name": "ts_tablet",
-      "condition": "Wanneer je TS Tablet gebruikt: de camera maakt foto's en video's via screencapture (of screenshot-basic). Whitelist ts_tablet samen met die screenshot-resource."
+      "condition": "Altijd wanneer je TS Tablet gebruikt. Zonder whitelist installeert Electron zich in ts_tablet en krijgt de tablet geen antwoord meer van de server (alle callbacks lopen tegen een timeout). De camera maakt foto's en video's via screencapture (of screenshot-basic): whitelist ts_tablet samen met die screenshot-resource."
     },
     {
       "name": "ts_parkeerapp",

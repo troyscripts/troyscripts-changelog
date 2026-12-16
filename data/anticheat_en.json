@@ -20,7 +20,7 @@
     },
     {
       "name": "ts_tablet",
-      "condition": "When you use TS Tablet: its camera takes photos and videos through screencapture (or screenshot-basic). Whitelist ts_tablet together with that screenshot resource."
+      "condition": "Always when you use TS Tablet. Without the whitelist Electron installs itself into ts_tablet and the tablet stops getting answers from the server (every callback times out). Its camera takes photos and videos through screencapture (or screenshot-basic): whitelist ts_tablet together with that screenshot resource."
     },
     {
       "name": "ts_parkeerapp",
