@@ -1,4 +1,7 @@
 {
+  "tgc_bot@4.0.4": {
+    "summary": "/say can now tag anyone: the new tag to tag5 options let you pick up to 5 players or roles from the Discord list, who are tagged and pinged (above the embed when using an embed), also together with the form. More tags can go in the text itself. In the /say form and in /say-bewerken, @name or @rolename becomes a real tag when the name matches exactly one member or role (username, display name or nickname); if it matches several it stays plain text, and an @ inside a word such as an email address is never a tag. @everyone and @here remain available only through the ping option. Run npm ci and npm run deploy after updating; there are no database changes or new dependencies."
+  },
   "tgc_bot@4.0.3": {
     "summary": "Maintenance update: undici (the HTTP client used by discord.js) updated to 6.29.2; npm audit reports no vulnerabilities. discord-html-transcripts deliberately stays on 3.2.0, because 3.3.0 requires React 19 while the components that build the transcript only support React 18, so ticket transcripts keep working. No new features or settings. Run npm ci after updating; npm run deploy is not needed, and there are no database changes or new dependencies."
   },

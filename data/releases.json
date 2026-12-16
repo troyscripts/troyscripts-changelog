@@ -1,5 +1,27 @@
 [
   {
+    "script": "tgc_bot",
+    "version": "4.0.4",
+    "date": "2026-12-16",
+    "status": "published",
+    "highlights": [
+      "/say kan nu iedereen taggen: kies tot 5 spelers of rollen met tag t/m tag5, en @naam in het formulier wordt een echte tag."
+    ],
+    "changes": [
+      "/say heeft de opties tag t/m tag5: kies tot 5 spelers of rollen uit de Discord-lijst. Die worden getagd en gepingd, bij een embed boven de embed. Werkt ook samen met het formulier. Meer tags kunnen in de tekst zelf, zonder maximum.",
+      "In het formulier van /say en in /say-bewerken wordt @naam of @rolnaam een echte tag als de naam bij precies één lid of rol past (gebruikersnaam, weergavenaam of bijnaam; hoofdletters maken niet uit, namen met spaties werken ook).",
+      "Past een naam bij meerdere leden of rollen, dan blijft het gewone tekst, zodat nooit de verkeerde persoon wordt gepingd. Een @ midden in een woord, zoals in een e-mailadres, wordt nooit een tag.",
+      "@everyone en @here blijven alleen via de optie ping mogelijk."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up, neem de volledige release over (bewaar .env, database en eigen configuratie) en voer npm ci uit.",
+      "Voer npm run deploy uit: /say heeft nieuwe opties (tag t/m tag5).",
+      "Geen databasewijzigingen en geen nieuwe dependencies."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.0.4; getest op de testserver."
+  },
+  {
     "script": "ts_tablet",
     "version": "0.2.3",
     "date": "2026-12-16",
