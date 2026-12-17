@@ -182,7 +182,8 @@
       "Vervang de scriptbestanden; neem de eigen modellen, rechten en instellingen in de nieuwste config.lua over.",
       "Behoud calibration.json: daarin staan eerder opgeslagen voertuigafstellingen.",
       "Vanaf 1.0.5: neem Config.IngameConfig = true over en zet Config.Version = '1.1.3'. Bij de eerste start worden je waarden uit config.lua eenmalig overgenomen; daarna stel je ze in met /tsconfig (ts_bridge 1.3.0 of nieuwer).",
-      "Vanaf 1.1.0: neem Config.Locale = 'nl' over en zet Config.Version = '1.1.4'. Kopieer ook de nieuwe map locales/ en shared/locale.lua mee."
+      "Vanaf 1.1.0: neem Config.Locale = 'nl' over en zet Config.Version = '1.1.4'. Kopieer ook de nieuwe map locales/ en shared/locale.lua mee.",
+      "Vanaf 1.1.1: geen configwijziging. Werk ts_bridge bij naar 1.7.0 zodat een karakterwissel netjes wordt opgevangen."
     ],
     "verify": [
       "Test rijplaten, lier laden/lossen en remmen op vlak terrein.",
@@ -234,7 +235,8 @@
       "Vanaf 1.2.0: werk eerst ts_bridge bij naar 1.3.0, neem Config.IngameConfig = true over en zet Config.Version = '1.2.0'. Bij de eerste start worden je waarden uit config.lua eenmalig overgenomen.",
       "Vanaf 1.2.1: neem Config.Locale = 'nl' over en zet Config.Version = '1.2.1'. Bewaar eigen tekstaanpassingen in locales/ en zet ze terug na de update.",
       "Vanaf 1.2.2: geen configwijziging. Vervang de volledige map, inclusief config/schema.json; anders verschijnt het tabblad Locaties niet.",
-      "Vanaf 1.3.0: eerst ts_bridge 1.4.0. Bij DutyMode = custom krijgt IsRepairMechanicOnDuty de spelerinfo van de bridge in plaats van een ESX-xPlayer."
+      "Vanaf 1.3.0: eerst ts_bridge 1.4.0. Bij DutyMode = custom krijgt IsRepairMechanicOnDuty de spelerinfo van de bridge in plaats van een ESX-xPlayer.",
+      "Vanaf 1.3.1: geen configwijziging. Werk ts_bridge bij naar 1.7.0 zodat een karakterwissel netjes wordt opgevangen."
     ],
     "verify": [
       "Controleer of een punt verdwijnt wanneer een monteur in dienst is.",
@@ -348,7 +350,8 @@
       "Vervang de oude resourcemap en gebruik het nieuwe fxmanifest.lua.",
       "Neem oude config.lua-waarden over in config/config.lua en server_config.lua-waarden in config/server_config.lua.",
       "Herstart ts_hostage na een bridgeherstart.",
-      "Vanaf 1.3.0: werk ts_bridge bij naar 1.3.3, neem Config.IngameConfig = true over en zet Config.Version = '1.2.0'. Bij de eerste start worden je waarden uit beide configbestanden eenmalig overgenomen."
+      "Vanaf 1.3.0: werk ts_bridge bij naar 1.3.3, neem Config.IngameConfig = true over en zet Config.Version = '1.2.0'. Bij de eerste start worden je waarden uit beide configbestanden eenmalig overgenomen.",
+      "Vanaf 1.3.1: geen configwijziging. Werk ts_bridge bij naar 1.7.0 zodat een karakterwissel netjes wordt opgevangen."
     ],
     "verify": [
       "Test handen omhoog, gijzelen, loslaten en wapenstatus met twee spelers.",

@@ -364,5 +364,14 @@
   },
   "ts_bridge@1.7.0": {
     "summary": "Integrations with Apex Scriptz. IsInGroup and /tsconfig access also recognise the staff group from Apex Admin Menu; if the framework group is 'user', GetPlayerData returns the staff group. With Server.DutySource = 'apex_bossmenu', on-duty status follows clock-ins in Apex Boss Menu (2.6.0+); the default 'framework' keeps the old behaviour. Job alerts skip players in the Apex Multicharacter selection screen, and the new server event ts_bridge:playerLogout fires on logout or character switch. Config schema 0.4.0 → 0.5.0: set Version = '0.5.0' and add DutySource = 'framework' to TSBridgeConfig.Server."
+  },
+  "ts_hostage@1.3.1": {
+    "summary": "Een character switch (ts_bridge 1.7.0+, e.g. Apex Multicharacter) now ends a running hostage situation, just like a disconnect. The cooldown stays in place. No config changes; config version stays 1.2.0."
+  },
+  "ts_repairpoints@1.3.1": {
+    "summary": "A character switch (ts_bridge 1.7.0+, e.g. Apex Multicharacter) now closes an open repair session, just like a disconnect, so the payment cannot end up with the new character. The cooldown stays in place. No config changes; config schema stays 1.2.1."
+  },
+  "ts_flatbed@1.1.1": {
+    "summary": "A character switch (ts_bridge 1.7.0+, e.g. Apex Multicharacter) now releases a running action and the lift control, just like a disconnect, so a secured vehicle does not stay frozen. No config changes; config stays 1.1.4."
   }
 }

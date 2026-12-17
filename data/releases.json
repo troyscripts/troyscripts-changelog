@@ -1,5 +1,89 @@
 [
   {
+    "script": "ts_flatbed",
+    "version": "1.1.1",
+    "date": "2026-12-17",
+    "status": "draft",
+    "highlights": [
+      "Een karakterwissel laat een lopende actie en de liftbediening los."
+    ],
+    "changes": [
+      "Uitloggen of wisselen van karakter (ts_bridge 1.7.0+, bijvoorbeeld Apex Multicharacter) laat een lopende actie en de liftbediening los, net als een disconnect. Een vastgezet voertuig blijft niet bevroren staan.",
+      "Geen configwijziging; config blijft 1.1.4. Met een oudere ts_bridge werkt alles zoals in 1.1.0."
+    ],
+    "files": [
+      "server/main.lua",
+      "tests/scenarios.lua",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md"
+    ],
+    "instructions": [
+      "Maak een back-up van config.lua.",
+      "Download de officiële update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map (verwijder ook een oude .fxap).",
+      "Zet je eigen config.lua terug; er is niets aan veranderd.",
+      "Werk ts_bridge bij naar 1.7.0 en herstart ts_flatbed na de bridge."
+    ],
+    "sourceNote": "Gebaseerd op de README van ts_flatbed v1.1.1; getest op de testserver."
+  },
+  {
+    "script": "ts_repairpoints",
+    "version": "1.3.1",
+    "date": "2026-12-17",
+    "status": "draft",
+    "highlights": [
+      "Een karakterwissel sluit een open reparatiesessie."
+    ],
+    "changes": [
+      "Uitloggen of wisselen van karakter (ts_bridge 1.7.0+, bijvoorbeeld Apex Multicharacter) sluit een open reparatiesessie, net als een disconnect. De afrekening komt zo niet bij het nieuwe karakter terecht.",
+      "De cooldown blijft staan bij een karakterwissel.",
+      "Geen configwijziging; configschema blijft 1.2.1. Met een oudere ts_bridge werkt alles zoals in 1.3.0."
+    ],
+    "files": [
+      "server/main.lua",
+      "fxmanifest.lua",
+      "README.md",
+      "docs/CHANGELOG.md"
+    ],
+    "instructions": [
+      "Maak een back-up van config/ en data/ (points.json, compensation.json).",
+      "Download de officiële update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map (verwijder ook een oude .fxap).",
+      "Zet je eigen config en data terug; er is niets aan veranderd.",
+      "Werk ts_bridge bij naar 1.7.0 en herstart ts_repairpoints na de bridge."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_repairpoints v1.3.1; getest op de testserver."
+  },
+  {
+    "script": "ts_hostage",
+    "version": "1.3.1",
+    "date": "2026-12-17",
+    "status": "draft",
+    "highlights": [
+      "Een karakterwissel beëindigt een lopende gijzeling."
+    ],
+    "changes": [
+      "Uitloggen of wisselen van karakter (ts_bridge 1.7.0+, bijvoorbeeld Apex Multicharacter) beëindigt een lopende gijzeling, net als een disconnect.",
+      "De cooldown blijft staan bij een karakterwissel.",
+      "Geen configwijziging; configversie blijft 1.2.0. Met een oudere ts_bridge werkt alles zoals in 1.3.0."
+    ],
+    "files": [
+      "server/main.lua",
+      "tests/server_unit_spec.lua",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/UPDATE-INSTALLATIE.md"
+    ],
+    "instructions": [
+      "Maak een back-up van config/config.lua en config/server_config.lua.",
+      "Download de officiële update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map (verwijder ook een oude .fxap).",
+      "Zet je eigen config terug; er is niets aan veranderd.",
+      "Werk ts_bridge bij naar 1.7.0 en herstart ts_hostage na de bridge."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_hostage v1.3.1; getest op de testserver."
+  },
+  {
     "script": "ts_bridge",
     "version": "1.7.0",
     "date": "2026-12-17",
