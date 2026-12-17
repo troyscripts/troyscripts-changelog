@@ -1,6 +1,42 @@
 [
   {
     "script": "ts_bridge",
+    "version": "1.7.0",
+    "date": "2026-12-17",
+    "status": "draft",
+    "highlights": [
+      "Koppelingen met Apex Admin Menu, Apex Boss Menu en Apex Multicharacter."
+    ],
+    "changes": [
+      "Apex Admin Menu: IsInGroup en de toegang tot /tsconfig herkennen ook de staffgroep. Is de frameworkgroep 'user', dan geeft GetPlayerData de staffgroep.",
+      "Apex Boss Menu (2.6.0+): met Server.DutySource = 'apex_bossmenu' is de dienststatus (onDuty) gelijk aan ingeklokt in het Boss Menu. Standaard 'framework': gedrag ongewijzigd.",
+      "Apex Multicharacter: jobmeldingen (AlertJobs) gaan niet naar spelers in het karakterscherm. Nieuw serverevent ts_bridge:playerLogout bij uitloggen of karakterwissel.",
+      "Configschema 0.4.0 → 0.5.0: nieuw veld Server.DutySource (standaard 'framework'). Bestaande waarden, exports en events blijven werken."
+    ],
+    "files": [
+      "server/core/framework.lua",
+      "server/core/main.lua",
+      "config/config.lua",
+      "shared/config_validation.lua",
+      "shared/config_version.lua",
+      "server/services/updates.lua",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/APEX.md",
+      "docs/INSTALLATIE.md"
+    ],
+    "instructions": [
+      "Maak een back-up van config/config.lua en config/webhook_config.lua.",
+      "Download de officiële update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map (verwijder ook een oude .fxap).",
+      "Zet in config/config.lua Version = '0.5.0' en neem in TSBridgeConfig.Server onder OxResource over: DutySource = 'framework'. Zet 'apex_bossmenu' alleen als je de inklok-uren van Apex Boss Menu gebruikt.",
+      "Start apex_adminmenu, apex_bossmenu en apex_multicharacter (als je die gebruikt) vóór ts_bridge en voer ts_bridge_check uit."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_bridge v1.7.0; getest op de testserver."
+  },
+  {
+    "script": "ts_bridge",
     "version": "1.6.0",
     "date": "2026-12-17",
     "status": "published",

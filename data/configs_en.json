@@ -67,7 +67,7 @@
           "options": [
             {
               "key": "TSBridgeConfig.Version",
-              "default": "'0.4.0'",
+              "default": "'0.5.0'",
               "text": "Config schema. Do not change it yourself; only update it after copying the new fields from an update."
             },
             {
@@ -244,6 +244,11 @@
               "key": "Server.OxResource",
               "default": "'ox_core'",
               "text": "Name of your ox_core resource; only change it if you renamed it."
+            },
+            {
+              "key": "Server.DutySource",
+              "default": "'framework'",
+              "text": "On-duty status: 'framework' = the framework's flag; 'apex_bossmenu' = clocked in on Apex Boss Menu (2.6.0+). Only choose 'apex_bossmenu' if you use the clock-in hours, otherwise everyone is off duty."
             },
             {
               "key": "Server.AdminGroups",

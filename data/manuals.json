@@ -13,7 +13,8 @@
       "Voor foto's in webhooks: screencapture (aanbevolen, release-zip) of screenshot-basic. Start die vóór ts_bridge en start ze niet allebei.",
       "Scripts met inventory-hooks of kofferbak/handschoenenkastje (ts_keycard, ts_nlplates) vragen ox_inventory, ook op QBCore en Qbox.",
       "Optioneel: Prism UI, Prism HUD Manager, Prism Banking en Prism Deathscreen worden herkend (zie docs/PRISM.md). Start ze vóór ts_bridge.",
-      "Optioneel: ox_doorlock (deur-exports) en ox_fuel (brandstof en afrekenen via de bridge) worden gekoppeld (zie docs/OX.md). Start ze vóór ts_bridge."
+      "Optioneel: ox_doorlock (deur-exports) en ox_fuel (brandstof en afrekenen via de bridge) worden gekoppeld (zie docs/OX.md). Start ze vóór ts_bridge.",
+      "Optioneel: Apex Admin Menu, Apex Boss Menu en Apex Multicharacter worden herkend (zie docs/APEX.md). Start ze vóór ts_bridge."
     ],
     "install": [
       "Plaats de volledige map als resources/[troyscripts]/ts_bridge met fxmanifest.lua direct in die map.",
@@ -32,7 +33,8 @@
       "Vanaf 1.3.3: geen configwijziging. Vervang de volledige map (verwijder ook een oude .fxap) en controleer dat de console [ts_bridge] 1.3.3 gestart toont.",
       "Vanaf 1.4.0: zet Version = '0.3.0' en neem QBCoreResource, QbxResource en AdminGroups over in TSBridgeConfig.Server. 'auto' is optioneel; bestaande waarden blijven werken.",
       "Vanaf 1.5.0: geen configwijziging. UIProvider en NotifyProvider (standaard 'auto') zijn optioneel; zie docs/PRISM.md.",
-      "Vanaf 1.6.0: zet Version = '0.4.0', neem Doors en Fuel over na DeadStateKeys en OxResource in TSBridgeConfig.Server. Optioneel: auditwebhooks doors, jobs en licenses in config/webhook_config.lua."
+      "Vanaf 1.6.0: zet Version = '0.4.0', neem Doors en Fuel over na DeadStateKeys en OxResource in TSBridgeConfig.Server. Optioneel: auditwebhooks doors, jobs en licenses in config/webhook_config.lua.",
+      "Vanaf 1.7.0: zet Version = '0.5.0' en neem DutySource = 'framework' over in TSBridgeConfig.Server. Zet 'apex_bossmenu' alleen als je de inklok-uren van Apex Boss Menu gebruikt."
     ],
     "verify": [
       "Voer ts_bridge_check uit in de serverconsole.",
@@ -42,7 +44,8 @@
       "Open ingame /tsconfig: aangesloten scripts staan in het menu met status en versie.",
       "Voer ts_bridge_check uit: de regel Framework toont framework, inventory, bank, bedrijfsrekeningen en voertuigtabel. Stuur die regel mee bij een supportvraag.",
       "Met Prism Scripts: meldingen en invoervensters verschijnen in Prism-stijl en ts_bridge_check toont prism_banking als bedrijfsrekening.",
-      "Met ox_core: ts_bridge_check toont ox als framework, ox_core als bedrijfsrekening en vehicles als voertuigtabel."
+      "Met ox_core: ts_bridge_check toont ox als framework, ox_core als bedrijfsrekening en vehicles als voertuigtabel.",
+      "Met Apex Admin Menu: een staflid met frameworkgroep 'user' kan /tsconfig openen als zijn staffgroep in Configurator.EsxGroups staat."
     ],
     "warnings": [
       "Echte webhook-URL's en tokens horen niet op de openbare website of in GitHub.",

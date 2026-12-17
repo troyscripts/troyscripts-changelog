@@ -361,5 +361,8 @@
   },
   "ts_bridge@1.6.0": {
     "summary": "Support for Overextended. ox_core works as a framework: Framework = 'auto' detects it, or choose 'ox'. Players (charId as identifier), jobs (active group with grade and group labels), groups via ACE, money (cash = money item in ox_inventory, bank = character account), society accounts (group accounts), vehicle owners (vehicles and characters tables) and events work the same as on ESX, QBCore and Qbox. New exports for ox_doorlock (GetDoor, SetDoorLocked, RegisterDoorHook, RemoveDoorHook) and fuel (GetVehicleFuel, SetVehicleFuel); with Fuel.Payment = 'cash' or 'bank', ox_fuel charges through the bridge. RegisterInventoryHook also accepts openShop, buyItem, craftItem and usingItem. New audit webhooks doors, jobs and licenses. Config schema 0.3.0 → 0.4.0: set Version = '0.4.0' and copy Doors, Fuel and Server.OxResource; existing values keep working."
+  },
+  "ts_bridge@1.7.0": {
+    "summary": "Integrations with Apex Scriptz. IsInGroup and /tsconfig access also recognise the staff group from Apex Admin Menu; if the framework group is 'user', GetPlayerData returns the staff group. With Server.DutySource = 'apex_bossmenu', on-duty status follows clock-ins in Apex Boss Menu (2.6.0+); the default 'framework' keeps the old behaviour. Job alerts skip players in the Apex Multicharacter selection screen, and the new server event ts_bridge:playerLogout fires on logout or character switch. Config schema 0.4.0 → 0.5.0: set Version = '0.5.0' and add DutySource = 'framework' to TSBridgeConfig.Server."
   }
 }

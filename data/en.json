@@ -84,7 +84,8 @@
         "For photos in webhooks: screencapture (recommended, release zip) or screenshot-basic. Start it before ts_bridge and do not run both.",
         "Scripts using inventory hooks or trunks/gloveboxes (ts_keycard, ts_nlplates) need ox_inventory, also on QBCore and Qbox.",
         "Optional: Prism UI, Prism HUD Manager, Prism Banking and Prism Deathscreen are detected (see docs/PRISM.md). Start them before ts_bridge.",
-        "Optional: ox_doorlock (door exports) and ox_fuel (fuel and charging through the bridge) are connected (see docs/OX.md). Start them before ts_bridge."
+        "Optional: ox_doorlock (door exports) and ox_fuel (fuel and charging through the bridge) are connected (see docs/OX.md). Start them before ts_bridge.",
+        "Optional: Apex Admin Menu, Apex Boss Menu and Apex Multicharacter are detected (see docs/APEX.md). Start them before ts_bridge."
       ],
       "install": [
         "Place the complete resource in resources/[troyscripts]/ts_bridge, with fxmanifest.lua directly inside that folder.",
@@ -103,7 +104,8 @@
         "From 1.3.3: no config changes. Replace the entire folder (also remove an old .fxap) and check that the console shows [ts_bridge] 1.3.3 gestart.",
         "From 1.4.0: set Version = '0.3.0' and add QBCoreResource, QbxResource and AdminGroups to TSBridgeConfig.Server. 'auto' is optional; existing values keep working.",
         "From 1.5.0: no config changes. UIProvider and NotifyProvider (default 'auto') are optional; see docs/PRISM.md.",
-        "From 1.6.0: set Version = '0.4.0', copy Doors and Fuel after DeadStateKeys and OxResource into TSBridgeConfig.Server. Optional: audit webhooks doors, jobs and licenses in config/webhook_config.lua."
+        "From 1.6.0: set Version = '0.4.0', copy Doors and Fuel after DeadStateKeys and OxResource into TSBridgeConfig.Server. Optional: audit webhooks doors, jobs and licenses in config/webhook_config.lua.",
+        "From 1.7.0: set Version = '0.5.0' and add DutySource = 'framework' to TSBridgeConfig.Server. Only set 'apex_bossmenu' if you use the clock-in hours of Apex Boss Menu."
       ],
       "verify": [
         "Run ts_bridge_check in the server console.",
@@ -113,7 +115,8 @@
         "Open /tsconfig in-game: connected scripts appear in the menu with status and version.",
         "Run ts_bridge_check: the Framework line shows framework, inventory, bank, society accounts and vehicle table. Include that line in support requests.",
         "With Prism Scripts: notifications and input dialogs appear in Prism style and ts_bridge_check shows prism_banking as society account.",
-        "With ox_core: ts_bridge_check shows ox as framework, ox_core as society account and vehicles as vehicle table."
+        "With ox_core: ts_bridge_check shows ox as framework, ox_core as society account and vehicles as vehicle table.",
+        "With Apex Admin Menu: a staff member with framework group 'user' can open /tsconfig when their staff group is in Configurator.EsxGroups."
       ],
       "warnings": [
         "Never publish real webhook URLs or API tokens on the public site or GitHub.",

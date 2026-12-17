@@ -67,7 +67,7 @@
           "options": [
             {
               "key": "TSBridgeConfig.Version",
-              "default": "'0.4.0'",
+              "default": "'0.5.0'",
               "text": "Configschema. Niet zelf veranderen; alleen bijwerken nadat je de nieuwe velden van een update hebt overgenomen."
             },
             {
@@ -244,6 +244,11 @@
               "key": "Server.OxResource",
               "default": "'ox_core'",
               "text": "Naam van je ox_core-resource; alleen aanpassen als je hem hebt hernoemd."
+            },
+            {
+              "key": "Server.DutySource",
+              "default": "'framework'",
+              "text": "Dienststatus (onDuty): 'framework' = vlag van het framework; 'apex_bossmenu' = ingeklokt in Apex Boss Menu (2.6.0+). Kies 'apex_bossmenu' alleen als je de inklok-uren gebruikt, anders is iedereen uit dienst."
             },
             {
               "key": "Server.AdminGroups",
