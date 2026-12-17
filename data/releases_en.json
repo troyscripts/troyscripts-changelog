@@ -355,5 +355,8 @@
   },
   "ts_tablet@0.2.3": {
     "summary": "Fix: the tablet loads its /phonepanel settings reliably again. It used to request its configuration only once while the game was loading; if the answer was late, a script error in phone_configurator.lua followed and the tablet kept running on default values. It now retries in the background until the configuration arrives. Apps that already register on the phone themselves (for example through lb-phone compatibility) no longer print app_adapter_mismatch or 'Rejected duplicate custom app' in F8. Keep config/config.lua, replace the rest and restart ts_tablet. If you use Electron AntiCheat, whitelist ts_tablet; otherwise Electron reinstalls itself into ts_tablet after the update and the tablet stops getting server answers from the next restart."
+  },
+  "ts_bridge@1.5.0": {
+    "summary": "Support for Prism Scripts. Notifications, input dialogs and progress bars use Prism UI (prism_uipack) when it runs, otherwise ox_lib; notifications can also go to Prism HUD Manager (prism_hud). New optional settings UIProvider and NotifyProvider (default 'auto'); if the chosen resource is not running, the bridge falls back to ox_lib. Society accounts work with Prism Banking (prism_banking), and IsDead recognises Prism Deathscreen. Config schema stays 0.3.0; no config changes needed."
   }
 }

@@ -1,5 +1,47 @@
 [
   {
+    "script": "ts_bridge",
+    "version": "1.5.0",
+    "date": "2026-12-17",
+    "status": "draft",
+    "highlights": [
+      "Ondersteuning voor Prism Scripts: Prism UI, Prism HUD Manager, Prism Banking en Prism Deathscreen."
+    ],
+    "changes": [
+      "Meldingen, invoervensters en voortgangsbalken gaan naar Prism UI (prism_uipack) als die draait, anders naar ox_lib. AlertDialog blijft ox_lib.",
+      "Meldingen kunnen ook naar Prism HUD Manager (prism_hud) met NotifyProvider = 'prism_hud'.",
+      "Nieuwe optionele instellingen UIProvider en NotifyProvider (standaard 'auto'). Draait de gekozen resource niet, dan valt de bridge terug op ox_lib.",
+      "Bedrijfsrekeningen via Prism Banking (prism_banking); SocietyResource = 'auto' kiest nu apex_banking, prism_banking, qb-banking, Renewed-Banking, qb-management of esx_addonaccount. Het saldo wordt na elke mutatie gecontroleerd.",
+      "IsDead herkent Prism Deathscreen (statebag prismDead).",
+      "Configschema blijft 0.3.0; je hoeft je config niet aan te passen."
+    ],
+    "files": [
+      "client/core/ui.lua",
+      "client/core/main.lua",
+      "client/integrations/keycard_support.lua",
+      "server/core/money.lua",
+      "shared/frameworks.lua",
+      "shared/config_validation.lua",
+      "config/config.lua",
+      "server/services/updates.lua",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/PRISM.md",
+      "docs/INSTALLATIE.md",
+      "docs/FRAMEWORKS.md",
+      "docs/KEYCARD-BANKING-BILLING.md"
+    ],
+    "instructions": [
+      "Maak een back-up van config/config.lua en config/webhook_config.lua.",
+      "Download de officiële update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map (verwijder ook een oude .fxap).",
+      "Geen configwijziging nodig. Wil je de keuze vastleggen, zet dan UIProvider en NotifyProvider onder TargetResource in config/config.lua (zie docs/PRISM.md).",
+      "Start gebruikte Prism-resources (prism_uipack, prism_hud, prism_banking, prism_deathscreen) vóór ts_bridge en voer ts_bridge_check uit."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_bridge v1.5.0; getest met geautomatiseerde tests, niet op een testserver."
+  },
+  {
     "script": "tgc_bot",
     "version": "4.0.5",
     "date": "2026-12-16",

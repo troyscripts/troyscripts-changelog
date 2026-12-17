@@ -82,7 +82,8 @@
         "ox_lib is required. Works with ESX, QBCore and Qbox: with 'auto' the bridge detects the framework, inventory, bank and society accounts itself. Target: ox_target.",
         "The FiveM resource and the private GitHub repository are both named ts_bridge.",
         "For photos in webhooks: screencapture (recommended, release zip) or screenshot-basic. Start it before ts_bridge and do not run both.",
-        "Scripts using inventory hooks or trunks/gloveboxes (ts_keycard, ts_nlplates) need ox_inventory, also on QBCore and Qbox."
+        "Scripts using inventory hooks or trunks/gloveboxes (ts_keycard, ts_nlplates) need ox_inventory, also on QBCore and Qbox.",
+        "Optional: Prism UI, Prism HUD Manager, Prism Banking and Prism Deathscreen are detected (see docs/PRISM.md). Start them before ts_bridge."
       ],
       "install": [
         "Place the complete resource in resources/[troyscripts]/ts_bridge, with fxmanifest.lua directly inside that folder.",
@@ -99,7 +100,8 @@
         "From 1.3.1: no config changes. Replace the entire folder (also remove an old .fxap) and check that the console shows [ts_bridge] 1.3.1 gestart.",
         "From 1.3.2: no config changes. Replace the entire folder (also remove an old .fxap) and check that the console shows [ts_bridge] 1.3.2 gestart.",
         "From 1.3.3: no config changes. Replace the entire folder (also remove an old .fxap) and check that the console shows [ts_bridge] 1.3.3 gestart.",
-        "From 1.4.0: set Version = '0.3.0' and add QBCoreResource, QbxResource and AdminGroups to TSBridgeConfig.Server. 'auto' is optional; existing values keep working."
+        "From 1.4.0: set Version = '0.3.0' and add QBCoreResource, QbxResource and AdminGroups to TSBridgeConfig.Server. 'auto' is optional; existing values keep working.",
+        "From 1.5.0: no config changes. UIProvider and NotifyProvider (default 'auto') are optional; see docs/PRISM.md."
       ],
       "verify": [
         "Run ts_bridge_check in the server console.",
@@ -107,7 +109,8 @@
         "Check in the server console that version messages of all connected scripts appear through ts_bridge, without HTTP 404.",
         "Trigger an action with a photo and check the server console for 'Photo for … received: … KB'. A yellow warning means a black client capture; see docs/INSTALLATIE.md.",
         "Open /tsconfig in-game: connected scripts appear in the menu with status and version.",
-        "Run ts_bridge_check: the Framework line shows framework, inventory, bank, society accounts and vehicle table. Include that line in support requests."
+        "Run ts_bridge_check: the Framework line shows framework, inventory, bank, society accounts and vehicle table. Include that line in support requests.",
+        "With Prism Scripts: notifications and input dialogs appear in Prism style and ts_bridge_check shows prism_banking as society account."
       ],
       "warnings": [
         "Never publish real webhook URLs or API tokens on the public site or GitHub.",
