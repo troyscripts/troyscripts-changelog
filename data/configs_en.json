@@ -67,7 +67,7 @@
           "options": [
             {
               "key": "TSBridgeConfig.Version",
-              "default": "'0.3.0'",
+              "default": "'0.4.0'",
               "text": "Config schema. Do not change it yourself; only update it after copying the new fields from an update."
             },
             {
@@ -104,6 +104,16 @@
               "key": "TSBridgeConfig.DeadStateKeys",
               "default": "{ 'dead', 'isDead', 'laststand' }",
               "text": "State bag keys that mean a player is dead or in last stand. Change them if your ambulance script uses other names; {} = no extra check."
+            },
+            {
+              "key": "TSBridgeConfig.Doors.Resource",
+              "default": "'ox_doorlock'",
+              "text": "Resource with the ox_doorlock exports. If it is not running, the door exports do nothing."
+            },
+            {
+              "key": "TSBridgeConfig.Fuel",
+              "default": "{ Resource = 'ox_fuel', Payment = 'ox_fuel' }",
+              "text": "Fuel through the fuel statebag. Payment: 'ox_fuel' = ox_fuel charges itself (cash item money); 'cash' or 'bank' = charge through the bridge (Apex, okok or framework)."
             }
           ]
         },
@@ -183,7 +193,7 @@
             {
               "key": "Vehicles.Ownership",
               "default": "'auto'",
-              "text": "'auto' follows the framework; 'esx' = owned_vehicles, users and jobs; 'qbcore' = player_vehicles and players (QBCore and Qbox)."
+              "text": "'auto' follows the framework; 'esx' = owned_vehicles, users and jobs; 'qbcore' = player_vehicles and players (QBCore and Qbox); 'ox' = vehicles and characters (ox_core)."
             },
             {
               "key": "Vehicles.DatabaseResource",
@@ -218,7 +228,7 @@
             {
               "key": "Server.Framework",
               "default": "'auto'",
-              "text": "'auto' detects Qbox, QBCore or ESX; fixed: 'esx', 'qbcore', 'qbx' or 'standalone' (no framework players, jobs or money)."
+              "text": "'auto' detects Qbox, QBCore, ESX or ox_core; fixed: 'esx', 'qbcore', 'qbx', 'ox' or 'standalone' (no framework players, jobs or money)."
             },
             {
               "key": "Server.ESXResource",
@@ -229,6 +239,11 @@
               "key": "Server.QBCoreResource / Server.QbxResource",
               "default": "'qb-core' / 'qbx_core'",
               "text": "Names of your QBCore and Qbox resource; only change them if you renamed them."
+            },
+            {
+              "key": "Server.OxResource",
+              "default": "'ox_core'",
+              "text": "Name of your ox_core resource; only change it if you renamed it."
             },
             {
               "key": "Server.AdminGroups",
@@ -248,7 +263,7 @@
             {
               "key": "Server.SocietyResource",
               "default": "'auto'",
-              "text": "'auto' = first started of apex_banking, qb-banking, Renewed-Banking, qb-management, esx_addonaccount. With the QB banks the account name is the job name."
+              "text": "'auto' = first started of apex_banking, prism_banking, qb-banking, Renewed-Banking, qb-management, ox_core, esx_addonaccount. With the QB banks and ox_core the account name is the job name."
             },
             {
               "key": "Server.SocietyAccounts",
@@ -378,6 +393,18 @@
           {
             "key": "TSBridgeAuditConfig.Webhooks.errors",
             "text": "Failed money actions, invoices and balance lookups."
+          },
+          {
+            "key": "TSBridgeAuditConfig.Webhooks.doors",
+            "text": "Door locked or unlocked by a player (ox_doorlock). Autolock is not logged."
+          },
+          {
+            "key": "TSBridgeAuditConfig.Webhooks.jobs",
+            "text": "Player job changes (all frameworks; on QBCore and Qbox also duty on/off)."
+          },
+          {
+            "key": "TSBridgeAuditConfig.Webhooks.licenses",
+            "text": "License granted or removed (ox_core only)."
           }
         ],
         "example": "TSBridgeServer.Webhooks = {\n    ts_hostage = {\n        start = 'https://discord.com/api/webhooks/ID/TOKEN',\n        actions = 'https://discord.com/api/webhooks/ID/TOKEN'\n    }\n}"

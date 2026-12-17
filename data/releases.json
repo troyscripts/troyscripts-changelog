@@ -1,6 +1,60 @@
 [
   {
     "script": "ts_bridge",
+    "version": "1.6.0",
+    "date": "2026-12-17",
+    "status": "published",
+    "highlights": [
+      "Ondersteuning voor Overextended: ox_core als framework, plus optionele koppelingen met ox_doorlock en ox_fuel."
+    ],
+    "changes": [
+      "ox_core als framework: Framework = 'auto' herkent ox_core, vast kiezen kan met 'ox'. Spelers (charId als identifier), jobs (actieve groep met rang- en groepslabel), groepen via ACE, geld (contant = item money in ox_inventory, bank = rekening van het karakter) en events werken zoals bij ESX, QBCore en Qbox.",
+      "Voertuigmodule op ox_core: eigenaar en bestaan van een voertuig via de tabellen vehicles en characters; groepsvoertuigen geven de groep als job terug.",
+      "Bedrijfsrekeningen via de groepsrekening van ox_core. SocietyResource = 'auto' kiest nu apex_banking, prism_banking, qb-banking, Renewed-Banking, qb-management, ox_core of esx_addonaccount.",
+      "Nieuwe exports voor ox_doorlock: GetDoor, SetDoorLocked, RegisterDoorHook en RemoveDoorHook. Hooks worden opgeruimd als het script stopt.",
+      "Nieuwe exports voor brandstof: GetVehicleFuel en SetVehicleFuel (server en client, statebag fuel). Met Fuel.Payment = 'cash' of 'bank' rekent ox_fuel af via de bridge (Apex, okok of framework).",
+      "RegisterInventoryHook accepteert nu ook openShop, buyItem, craftItem en usingItem.",
+      "Nieuwe auditwebhooks: doors (deur op of van slot door een speler), jobs (jobwissels, alle frameworks) en licenses (licenties van ox_core).",
+      "Configschema 0.3.0 → 0.4.0: nieuwe velden Server.OxResource, Doors en Fuel. Ontbrekende velden krijgen hun standaard; bestaande waarden, exports en events blijven werken."
+    ],
+    "files": [
+      "shared/frameworks.lua",
+      "server/core/framework.lua",
+      "server/core/money.lua",
+      "server/core/inventory.lua",
+      "server/integrations/vehicles.lua",
+      "server/integrations/doors.lua",
+      "server/integrations/fuel.lua",
+      "client/core/framework.lua",
+      "client/integrations/vehicles.lua",
+      "shared/config_validation.lua",
+      "shared/config_version.lua",
+      "shared_status.lua",
+      "config/config.lua",
+      "config/webhook_config.lua",
+      "locales/nl.lua",
+      "locales/en.lua",
+      "server/services/updates.lua",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/OX.md",
+      "docs/INSTALLATIE.md",
+      "docs/FRAMEWORKS.md",
+      "docs/VOERTUIGEN.md"
+    ],
+    "instructions": [
+      "Maak een back-up van config/config.lua en config/webhook_config.lua.",
+      "Download de officiële update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map (verwijder ook een oude .fxap).",
+      "Zet in config/config.lua Version = '0.4.0'. Neem na DeadStateKeys over: Doors = { Resource = 'ox_doorlock' } en Fuel = { Resource = 'ox_fuel', Payment = 'ox_fuel' }. Neem in TSBridgeConfig.Server onder QbxResource over: OxResource = 'ox_core'.",
+      "Optioneel in config/webhook_config.lua bij TSBridgeAuditConfig.Webhooks: doors = '', jobs = '' en licenses = '' (leeg = uit).",
+      "Start ox_core, ox_doorlock en ox_fuel (als je die gebruikt) vóór ts_bridge en voer ts_bridge_check uit."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_bridge v1.6.0; getest op de testserver (ESX). ox_core, ox_doorlock en ox_fuel zijn getest met geautomatiseerde tests."
+  },
+  {
+    "script": "ts_bridge",
     "version": "1.5.0",
     "date": "2026-12-17",
     "status": "published",

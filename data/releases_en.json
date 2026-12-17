@@ -358,5 +358,8 @@
   },
   "ts_bridge@1.5.0": {
     "summary": "Support for Prism Scripts. Notifications, input dialogs and progress bars use Prism UI (prism_uipack) when it runs, otherwise ox_lib; notifications can also go to Prism HUD Manager (prism_hud). New optional settings UIProvider and NotifyProvider (default 'auto'); if the chosen resource is not running, the bridge falls back to ox_lib. Society accounts work with Prism Banking (prism_banking), and IsDead recognises Prism Deathscreen. Config schema stays 0.3.0; no config changes needed."
+  },
+  "ts_bridge@1.6.0": {
+    "summary": "Support for Overextended. ox_core works as a framework: Framework = 'auto' detects it, or choose 'ox'. Players (charId as identifier), jobs (active group with grade and group labels), groups via ACE, money (cash = money item in ox_inventory, bank = character account), society accounts (group accounts), vehicle owners (vehicles and characters tables) and events work the same as on ESX, QBCore and Qbox. New exports for ox_doorlock (GetDoor, SetDoorLocked, RegisterDoorHook, RemoveDoorHook) and fuel (GetVehicleFuel, SetVehicleFuel); with Fuel.Payment = 'cash' or 'bank', ox_fuel charges through the bridge. RegisterInventoryHook also accepts openShop, buyItem, craftItem and usingItem. New audit webhooks doors, jobs and licenses. Config schema 0.3.0 → 0.4.0: set Version = '0.4.0' and copy Doors, Fuel and Server.OxResource; existing values keep working."
   }
 }
