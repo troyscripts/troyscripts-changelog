@@ -3,7 +3,7 @@
     "script": "ts_bridge",
     "version": "1.5.0",
     "date": "2026-12-17",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "Ondersteuning voor Prism Scripts: Prism UI, Prism HUD Manager, Prism Banking en Prism Deathscreen."
     ],
