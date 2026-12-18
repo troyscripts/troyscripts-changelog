@@ -1,5 +1,30 @@
 [
   {
+    "script": "tgc_bot",
+    "version": "4.0.6",
+    "date": "2026-12-18",
+    "status": "published",
+    "highlights": [
+      "Overzichtelijke logs in Dyno-stijl: elke log is één korte zin over wat er gebeurde, met naam en profielfoto van de betrokken gebruiker en het ID onderaan."
+    ],
+    "changes": [
+      "Alle Discord-logs zijn compacter: één duidelijke zin, bovenaan gebruikersnaam en profielfoto van de betrokken gebruiker, onderaan het ID. Gebruikers, kanalen en rollen staan als klikbare vermelding in de tekst; niemand wordt gepingd.",
+      "Rollen: alleen de gegeven of afgenomen rol, bijvoorbeeld \"@lid heeft de rol Vip econemy store gekregen\". De volledige Voor/Na-lijst met alle rollen is weg.",
+      "Berichten: \"Bericht van @lid in #kanaal\" met een link naar het bericht en de tekst eronder. Bij bewerken blijven Voor en Na zichtbaar; bijlagen en embeds alleen als ze er zijn.",
+      "Binnenkomen en verlaten tonen de accountleeftijd en de profielfoto; spraaklogs zeggen wie welk kanaal binnenkwam, verliet of werd verplaatst.",
+      "Wijzigingen (bijnaam, kanalen, server, auditlog) staan als korte regels zoals \"Bijnaam: oud → nieuw\". Bij kanaalrechten alleen de rollen of leden waarvan de rechten echt veranderden.",
+      "Time-out, ban, kick, reacties, uitnodigingen, AutoMod, evenementen, polls, online-status en typen: elk één korte zin met de betrokken gebruiker.",
+      "Kleuren: groen bij nieuw of gegeven, rood bij verwijderd, afgenomen of een straf, blauw bij een wijziging. Werkt ook met Logging.Language en en both."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up, neem de volledige release over (bewaar .env, database en eigen configuratie) en start de bot.",
+      "npm ci en npm run deploy zijn niet nodig: er zijn geen dependencies of commands gewijzigd.",
+      "Geen databasewijzigingen en geen nieuwe instellingen."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.0.6; getest op de testserver."
+  },
+  {
     "script": "ts_flatbed",
     "version": "1.1.1",
     "date": "2026-12-17",
