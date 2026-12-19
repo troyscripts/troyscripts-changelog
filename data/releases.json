@@ -14,7 +14,7 @@
       "Sky Voice voor gesprekken en radio, met microfoon dempen tijdens een gesprek en een tweede radiokanaal om alleen te luisteren. Gesprekken kiezen nu standaard zelf de voice (auto).",
       "Telefoon en Berichten melden het als een gesprek of bericht mislukt doordat er geen bereik is.",
       "De SIM-iconen voor ox_inventory komen direct uit de tablet-resource; de databasebridge gebruikt de exports van oxmysql.",
-      "Zendmasten heten nu ts_tablet_cell_* en de propnamen ts_tablet_prop*, zodat de tablet nooit dezelfde modellen gebruikt als sky_phone. Opgeslagen /phonepanel-instellingen worden bij het starten omgezet.",
+      "Zendmasten heten nu ts_tablet_cell_* en de propnamen ts_tablet_prop*, zodat de tablet nooit dezelfde modellen gebruikt als sky_phone. Opgeslagen /tabletpanel-instellingen worden bij het starten omgezet.",
       "Nieuwe teksten staan ook in het Nederlands."
     ],
     "files": [

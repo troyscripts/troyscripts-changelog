@@ -792,7 +792,7 @@
         "Keep config/config.lua.",
         "Replace the full folder, restart ts_tablet and then your app resources. Data stays in the ts_tablet_* tables; new columns are added automatically.",
         "New settings (such as the Config.Flitser block) are in the new config/config.lua. Copy them into your own config if you want to change them; without the block the defaults apply.",
-        "From 0.2.4: also replace stream/ and stream_enhanced/ completely (the old sky_phone_cell_* files must go). In your own config.lua set CellTowers.Props.Models to ts_tablet_cell_tower, ts_tablet_cell_door, ts_tablet_cell_panel and ts_tablet_cell_panel_broken. Saved /phonepanel settings are migrated automatically."
+        "From 0.2.4: also replace stream/ and stream_enhanced/ completely (the old sky_phone_cell_* files must go). In your own config.lua set CellTowers.Props.Models to ts_tablet_cell_tower, ts_tablet_cell_door, ts_tablet_cell_panel and ts_tablet_cell_panel_broken. Saved /tabletpanel settings are migrated automatically."
       ],
       "verify": [
         "Use the ts_tablet item or press F3: the tablet opens.",
