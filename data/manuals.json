@@ -14,7 +14,8 @@
       "Scripts met inventory-hooks of kofferbak/handschoenenkastje (ts_keycard, ts_nlplates) vragen ox_inventory, ook op QBCore en Qbox.",
       "Optioneel: Prism UI, Prism HUD Manager, Prism Banking en Prism Deathscreen worden herkend (zie docs/PRISM.md). Start ze vóór ts_bridge.",
       "Optioneel: ox_doorlock (deur-exports) en ox_fuel (brandstof en afrekenen via de bridge) worden gekoppeld (zie docs/OX.md). Start ze vóór ts_bridge.",
-      "Optioneel: Apex Admin Menu, Apex Boss Menu en Apex Multicharacter worden herkend (zie docs/APEX.md). Start ze vóór ts_bridge."
+      "Optioneel: Apex Admin Menu, Apex Boss Menu en Apex Multicharacter worden herkend (zie docs/APEX.md). Start ze vóór ts_bridge.",
+      "Optioneel: sleutelscripts MrNewbVehicleKeys, jc_vehiclekeys, qs-vehiclekeys, wasabi_carlock, qbx_vehiclekeys, qb-vehiclekeys en Renewed-Vehiclekeys, en Jota Dev Multi Job worden gekoppeld (zie docs/JOTADEV.md). Start ze vóór ts_bridge."
     ],
     "install": [
       "Plaats de volledige map als resources/[troyscripts]/ts_bridge met fxmanifest.lua direct in die map.",
@@ -34,7 +35,8 @@
       "Vanaf 1.4.0: zet Version = '0.3.0' en neem QBCoreResource, QbxResource en AdminGroups over in TSBridgeConfig.Server. 'auto' is optioneel; bestaande waarden blijven werken.",
       "Vanaf 1.5.0: geen configwijziging. UIProvider en NotifyProvider (standaard 'auto') zijn optioneel; zie docs/PRISM.md.",
       "Vanaf 1.6.0: zet Version = '0.4.0', neem Doors en Fuel over na DeadStateKeys en OxResource in TSBridgeConfig.Server. Optioneel: auditwebhooks doors, jobs en licenses in config/webhook_config.lua.",
-      "Vanaf 1.7.0: zet Version = '0.5.0' en neem DutySource = 'framework' over in TSBridgeConfig.Server. Zet 'apex_bossmenu' alleen als je de inklok-uren van Apex Boss Menu gebruikt."
+      "Vanaf 1.7.0: zet Version = '0.5.0' en neem DutySource = 'framework' over in TSBridgeConfig.Server. Zet 'apex_bossmenu' alleen als je de inklok-uren van Apex Boss Menu gebruikt.",
+      "Vanaf 1.8.0: zet Version = '0.5.1'; er zijn geen nieuwe velden. Optioneel: Vehicles.Keys = 'auto' (of 'jc', 'qs', 'wasabi', 'qbx', 'qb', 'renewed') en Server.DutySource = 'jc_multi_job'; zie docs/JOTADEV.md."
     ],
     "verify": [
       "Voer ts_bridge_check uit in de serverconsole.",

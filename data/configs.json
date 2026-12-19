@@ -67,7 +67,7 @@
           "options": [
             {
               "key": "TSBridgeConfig.Version",
-              "default": "'0.5.0'",
+              "default": "'0.5.1'",
               "text": "Configschema. Niet zelf veranderen; alleen bijwerken nadat je de nieuwe velden van een update hebt overgenomen."
             },
             {
@@ -208,7 +208,7 @@
             {
               "key": "Vehicles.Keys",
               "default": "'mrnewb'",
-              "text": "'mrnewb' = sleutels via MrNewbVehicleKeys; 'none' = geen sleutelkoppeling."
+              "text": "Sleutelscript: 'mrnewb' (MrNewbVehicleKeys), 'jc' (jc_vehiclekeys), 'qs' (qs-vehiclekeys), 'wasabi' (wasabi_carlock), 'qbx', 'qb' of 'renewed' (Renewed-Vehiclekeys); 'auto' = eerste die draait; 'none' = geen sleutelkoppeling."
             },
             {
               "key": "Vehicles.SkyFakePlates",
@@ -248,7 +248,7 @@
             {
               "key": "Server.DutySource",
               "default": "'framework'",
-              "text": "Dienststatus (onDuty): 'framework' = vlag van het framework; 'apex_bossmenu' = ingeklokt in Apex Boss Menu (2.6.0+). Kies 'apex_bossmenu' alleen als je de inklok-uren gebruikt, anders is iedereen uit dienst."
+              "text": "Dienststatus (onDuty): 'framework' = vlag van het framework; 'apex_bossmenu' = ingeklokt in Apex Boss Menu (2.6.0+); 'jc_multi_job' = dienst van de actieve job in Jota Dev Multi Job. Kies een script alleen als je het gebruikt; draait het niet, dan geldt de frameworkvlag."
             },
             {
               "key": "Server.AdminGroups",

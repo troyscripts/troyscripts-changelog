@@ -376,5 +376,8 @@
   },
   "ts_flatbed@1.1.1": {
     "summary": "A character switch (ts_bridge 1.7.0+, e.g. Apex Multicharacter) now releases a running action and the lift control, just like a disconnect, so a secured vehicle does not stay frozen. No config changes; config stays 1.1.4."
+  },
+  "ts_bridge@1.8.0": {
+    "summary": "More vehicle key scripts: besides MrNewb, jc_vehiclekeys (Jota Dev), qs-vehiclekeys, wasabi_carlock, qbx_vehiclekeys, qb-vehiclekeys and Renewed-Vehiclekeys. Vehicles.Keys = 'auto' picks the first key script that is running. With Server.DutySource = 'jc_multi_job', on-duty status follows the active job in Jota Dev Multi Job. Config schema 0.5.0 → 0.5.1: new choices only, no new fields; set Version = '0.5.1'. Defaults are unchanged."
   }
 }

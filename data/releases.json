@@ -1,5 +1,45 @@
 [
   {
+    "script": "ts_bridge",
+    "version": "1.8.0",
+    "date": "2026-12-19",
+    "status": "draft",
+    "highlights": [
+      "Voertuigsleutels werken met meer sleutelscripts, ook automatisch gekozen.",
+      "Dienststatus via Jota Dev Multi Job."
+    ],
+    "changes": [
+      "Sleutels: naast MrNewb ook jc_vehiclekeys (Jota Dev), qs-vehiclekeys, wasabi_carlock, qbx_vehiclekeys, qb-vehiclekeys en Renewed-Vehiclekeys. Kies Vehicles.Keys = 'jc', 'qs', 'wasabi', 'qbx', 'qb' of 'renewed'.",
+      "Vehicles.Keys = 'auto' kiest het eerste sleutelscript dat draait (MrNewb → jc → qs → wasabi → qbx → qb → Renewed).",
+      "Jota Dev Multi Job: met Server.DutySource = 'jc_multi_job' volgt de dienststatus (onDuty) de dienst van de actieve job. Draait jc_multi_job niet, dan geldt de frameworkvlag.",
+      "Configschema 0.5.0 → 0.5.1: nieuwe keuzes voor Vehicles.Keys en Server.DutySource, geen nieuwe velden. Standaard blijft Keys = 'mrnewb' en DutySource = 'framework'; exports, events en bestaande waarden blijven werken."
+    ],
+    "files": [
+      "shared/providers.lua",
+      "client/integrations/vehicles.lua",
+      "server/core/framework.lua",
+      "shared/config_validation.lua",
+      "shared/config_version.lua",
+      "config/config.lua",
+      "server/services/updates.lua",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/INSTALLATIE.md",
+      "docs/VOERTUIGEN.md",
+      "docs/PROVIDERS.md",
+      "docs/JOTADEV.md"
+    ],
+    "instructions": [
+      "Maak een back-up van config/config.lua en config/webhook_config.lua.",
+      "Download de officiële update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map (verwijder ook een oude .fxap).",
+      "Zet in config/config.lua Version = '0.5.1'. Optioneel: Vehicles.Keys = 'auto' (of de naam van je sleutelscript) en Server.DutySource = 'jc_multi_job'.",
+      "Start je sleutelscript en jc_multi_job (als je die gebruikt) vóór ts_bridge en voer ts_bridge_check uit."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_bridge v1.8.0; getest op de testserver."
+  },
+  {
     "script": "tgc_bot",
     "version": "4.0.6",
     "date": "2026-12-18",
