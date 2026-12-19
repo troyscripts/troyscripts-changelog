@@ -1,5 +1,28 @@
 [
   {
+    "script": "tgc_bot",
+    "version": "4.0.7",
+    "date": "2026-12-19",
+    "status": "published",
+    "highlights": [
+      "Nieuw ticketpaneel /gerechtshof met Gerechtshof Informatie, Gerechtshof Algemeen, Openbaar Ministerie, Advocatuur en Gerechtshof Leiding.",
+      "Admins kunnen met /verjaardag-beheer de verjaardag van een ander lid instellen of verwijderen.",
+      "Moderatielogs tonen namen en klikbare vermeldingen in plaats van kale ID's."
+    ],
+    "changes": [
+      "/gerechtshof werkt zoals de andere overheidstickets: per afdeling rollen, verantwoordelijken en categorie instellen, activeren en het paneel plaatsen. Claimen, transcript en sluiten werken hetzelfde. Standaard staat alles uit.",
+      "/verjaardag-beheer instellen en verwijderen: alleen Admin, Head Admin, Owner/Developer of Discord-Administrator. Leden zonder Server beheren zien het command niet.",
+      "Moderatielogs van /clear, /purge, /lock, /unlock, /slowmodus, /notitie, /case reden, waarschuwingen en /say-bewerken in de Dyno-stijl van 4.0.6: naam en profielfoto bovenaan, één zin met vermeldingen zonder ping, ID's onderaan. Rood bij verwijderen of straf, groen bij toevoegen of openen, blauw bij wijzigen."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up, neem de volledige release over (bewaar .env, database en eigen configuratie) en voer npm ci uit.",
+      "Voer npm run deploy uit: /gerechtshof en /verjaardag-beheer zijn nieuwe commands.",
+      "Geen databasewijzigingen en geen nieuwe instellingen."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.0.7."
+  },
+  {
     "script": "ts_tablet",
     "version": "0.2.4",
     "date": "2026-12-19",

@@ -1,4 +1,7 @@
 {
+  "tgc_bot@4.0.7": {
+    "summary": "New /gerechtshof (court) ticket panel with the departments Gerechtshof Informatie, Gerechtshof Algemeen, Openbaar Ministerie, Advocatuur and Gerechtshof Leiding; it works like the other government tickets and is off by default. Admins and higher can set or remove another member's birthday with /verjaardag-beheer; members without Manage Server do not see the command. Moderation logs (/clear, /purge, /lock, /unlock, /slowmodus, /notitie, /case reason, warnings and /say-bewerken) now use the Dyno style of 4.0.6 with names, avatars and non-pinging mentions instead of bare IDs. Run npm ci and npm run deploy after updating; no database changes or new settings."
+  },
   "ts_tablet@0.2.4": {
     "summary": "Merges Sky Phone 1.8.0: standalone mode without a framework or inventory (virtual tablet, cash and bank per Rockstar license), optional automatic company close/open on duty (both off by default), Sky Voice for calls and radio, no-signal notices in Phone and Messages, SIM icons served from the resource and a database bridge on oxmysql exports. Cell tower models are renamed to ts_tablet_cell_* and prop names to ts_tablet_prop* so the tablet never clashes with sky_phone; saved /tabletpanel settings are migrated at startup. Keep config/config.lua (update the tower model names and add the two Companies options), replace the rest including the stream folders and restart ts_tablet. If you use Electron AntiCheat, whitelist ts_tablet."
   },
