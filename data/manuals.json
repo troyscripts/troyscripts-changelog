@@ -702,7 +702,7 @@
     "needs": [],
     "onesync": false,
     "requirements": [
-      "oxmysql en ESX, QBCore of Qbox.",
+      "oxmysql en ESX, QBCore of Qbox. Vanaf 0.2.4 kan het ook zonder framework of inventaris (standalone).",
       "Download via github.com/troyscripts/ts_tablet (gratis, zonder escrow)."
     ],
     "install": [
@@ -715,7 +715,8 @@
     "update": [
       "Bewaar config/config.lua.",
       "Vervang de volledige map, herstart ts_tablet en daarna je app-resources. Gegevens blijven in de ts_tablet_*-tabellen; nieuwe kolommen worden automatisch toegevoegd.",
-      "Nieuwe instellingen (zoals het blok Config.Flitser) staan in de nieuwe config/config.lua. Kopieer ze naar je eigen config als je ze wilt aanpassen; zonder blok gelden de standaardwaarden."
+      "Nieuwe instellingen (zoals het blok Config.Flitser) staan in de nieuwe config/config.lua. Kopieer ze naar je eigen config als je ze wilt aanpassen; zonder blok gelden de standaardwaarden.",
+      "Vanaf 0.2.4: vervang ook stream/ en stream_enhanced/ volledig (de oude sky_phone_cell_*-bestanden moeten weg). In je eigen config.lua: zet CellTowers.Props.Models op ts_tablet_cell_tower, ts_tablet_cell_door, ts_tablet_cell_panel en ts_tablet_cell_panel_broken. Opgeslagen /phonepanel-instellingen worden automatisch omgezet."
     ],
     "verify": [
       "Gebruik het item ts_tablet of druk op F3: de tablet opent.",

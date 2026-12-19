@@ -1,5 +1,49 @@
 [
   {
+    "script": "ts_tablet",
+    "version": "0.2.4",
+    "date": "2026-12-19",
+    "status": "published",
+    "highlights": [
+      "Sky Phone 1.8.0 overgenomen: standalone-modus, bedrijven automatisch open/dicht op dienst en Sky Voice.",
+      "Eigen modelnamen voor zendmasten en props: geen botsing meer met sky_phone."
+    ],
+    "changes": [
+      "Standalone-modus: de tablet werkt zonder framework of inventaris, met een virtuele tablet en een contant- en banksaldo per Rockstar-licentie.",
+      "Bedrijven kunnen automatisch sluiten als de laatste medewerker uit dienst gaat en op Beschikbaar springen als de eerste weer in dienst komt. Beide staan standaard uit.",
+      "Sky Voice voor gesprekken en radio, met microfoon dempen tijdens een gesprek en een tweede radiokanaal om alleen te luisteren. Gesprekken kiezen nu standaard zelf de voice (auto).",
+      "Telefoon en Berichten melden het als een gesprek of bericht mislukt doordat er geen bereik is.",
+      "De SIM-iconen voor ox_inventory komen direct uit de tablet-resource; de databasebridge gebruikt de exports van oxmysql.",
+      "Zendmasten heten nu ts_tablet_cell_* en de propnamen ts_tablet_prop*, zodat de tablet nooit dezelfde modellen gebruikt als sky_phone. Opgeslagen /phonepanel-instellingen worden bij het starten omgezet.",
+      "Nieuwe teksten staan ook in het Nederlands."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "NOTICE.md",
+      "config/config.lua",
+      "config/locales/en.lua",
+      "config/locales/nl.lua",
+      "config/locales/de.lua",
+      "source/bridge/",
+      "source/server/",
+      "source/client/",
+      "source/shared/",
+      "source/html/",
+      "sql/install.sql",
+      "stream/",
+      "stream_enhanced/"
+    ],
+    "instructions": [
+      "Download ts_tablet.zip via https://github.com/troyscripts/ts_tablet/releases/latest.",
+      "Stop ts_tablet en maak een back-up van de map en de database.",
+      "Bewaar config/config.lua en vervang de rest van de map, ook stream/ en stream_enhanced/ (de oude sky_phone_cell_*-bestanden moeten weg).",
+      "In je eigen config.lua: zet CellTowers.Props.Models op de ts_tablet_cell_*-namen en neem Config.Companies.AutoCloseWhenNoStaffOnDuty en AutoOpenOnFirstDuty over (beide false).",
+      "Start oxmysql, je framework, inventaris en voice vóór ts_tablet. De tabel ts_tablet_standalone_wallets wordt automatisch aangemaakt.",
+      "Gebruik je Electron AntiCheat, zet ts_tablet dan op de resource-whitelist."
+    ],
+    "sourceNote": "Gebaseerd op de release notes van Sky Phone 1.8.0 en de commits van ts_tablet v0.2.4; getest op de testserver."
+  },
+  {
     "script": "ts_bridge",
     "version": "1.8.1",
     "date": "2026-12-19",
