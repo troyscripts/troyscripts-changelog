@@ -1,4 +1,7 @@
 {
+  "tgc_bot@4.0.8": {
+    "summary": "npm run deploy now only registers commands in servers the bot is still in, so old servers no longer cause Missing Access errors at startup. When the bot is removed from a server (also while offline), that server is marked; after 7 days without returning, the bot makes a backup in database/backups/ and deletes all data of that server. If the bot returns sooner, everything is kept, and a Discord outage does not count as leaving. The check runs at startup and every 6 hours. No npm ci, npm run deploy or new settings needed."
+  },
   "tgc_bot@4.0.7": {
     "summary": "New /gerechtshof (court) ticket panel with the departments Gerechtshof Informatie, Gerechtshof Algemeen, Openbaar Ministerie, Advocatuur and Gerechtshof Leiding; it works like the other government tickets and is off by default. Admins and higher can set or remove another member's birthday with /verjaardag-beheer; members without Manage Server do not see the command. Moderation logs (/clear, /purge, /lock, /unlock, /slowmodus, /notitie, /case reason, warnings and /say-bewerken) now use the Dyno style of 4.0.6 with names, avatars and non-pinging mentions instead of bare IDs. Run npm ci and npm run deploy after updating; no database changes or new settings."
   },

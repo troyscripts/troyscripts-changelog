@@ -1,6 +1,27 @@
 [
   {
     "script": "tgc_bot",
+    "version": "4.0.8",
+    "date": "2026-12-19",
+    "status": "published",
+    "highlights": [
+      "npm run deploy slaat servers over waar de bot niet meer in zit: geen Missing Access-fouten meer bij het opstarten.",
+      "De bot ruimt zelf de data op van servers waar hij al 7 dagen uit is, met eerst een back-up."
+    ],
+    "changes": [
+      "Deploy vraagt eerst bij Discord op in welke servers de bot zit en slaat de rest over met één melding. Lukt dat niet, dan worden zoals voorheen alle servers geprobeerd.",
+      "Wordt de bot uit een server gehaald (ook terwijl hij offline is), dan wordt die server gemarkeerd. Na 7 dagen zonder terugkeer maakt de bot een back-up in database/backups/ en verwijdert hij alle data van die server. Komt de bot eerder terug, dan blijft alles staan. Een storing bij Discord telt niet als vertrek.",
+      "De controle draait bij het opstarten en daarna elke 6 uur."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, vervang de bestanden (bewaar .env, database en eigen configuratie) en start de bot.",
+      "npm ci en npm run deploy zijn niet nodig. De tabel guild_departures wordt automatisch aangemaakt; geen nieuwe instellingen."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.0.8."
+  },
+  {
+    "script": "tgc_bot",
     "version": "4.0.7",
     "date": "2026-12-19",
     "status": "published",
