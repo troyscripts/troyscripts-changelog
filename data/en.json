@@ -86,7 +86,8 @@
         "Optional: Prism UI, Prism HUD Manager, Prism Banking and Prism Deathscreen are detected (see docs/PRISM.md). Start them before ts_bridge.",
         "Optional: ox_doorlock (door exports) and ox_fuel (fuel and charging through the bridge) are connected (see docs/OX.md). Start them before ts_bridge.",
         "Optional: Apex Admin Menu, Apex Boss Menu and Apex Multicharacter are detected (see docs/APEX.md). Start them before ts_bridge.",
-        "Optional: the key scripts MrNewbVehicleKeys, jc_vehiclekeys, qs-vehiclekeys, wasabi_carlock, qbx_vehiclekeys, qb-vehiclekeys and Renewed-Vehiclekeys, and Jota Dev Multi Job are supported (see docs/JOTADEV.md). Start them before ts_bridge."
+        "Optional: the key scripts MrNewbVehicleKeys, jc_vehiclekeys, qs-vehiclekeys, wasabi_carlock, qbx_vehiclekeys, qb-vehiclekeys and Renewed-Vehiclekeys, and Jota Dev Multi Job are supported (see docs/JOTADEV.md). Start them before ts_bridge.",
+        "Optional: Sky Jobs Base (duty, business account and dispatch) and Sky Mechanic fake plates are supported (see docs/SKY-MECHANIC.md). Start sky_base, sky_jobs_base and sky_mechanicjob before ts_bridge."
       ],
       "install": [
         "Place the complete resource in resources/[troyscripts]/ts_bridge, with fxmanifest.lua directly inside that folder.",
@@ -107,7 +108,8 @@
         "From 1.5.0: no config changes. UIProvider and NotifyProvider (default 'auto') are optional; see docs/PRISM.md.",
         "From 1.6.0: set Version = '0.4.0', copy Doors and Fuel after DeadStateKeys and OxResource into TSBridgeConfig.Server. Optional: audit webhooks doors, jobs and licenses in config/webhook_config.lua.",
         "From 1.7.0: set Version = '0.5.0' and add DutySource = 'framework' to TSBridgeConfig.Server. Only set 'apex_bossmenu' if you use the clock-in hours of Apex Boss Menu.",
-        "From 1.8.0: set Version = '0.5.1'; there are no new fields. Optional: Vehicles.Keys = 'auto' (or 'jc', 'qs', 'wasabi', 'qbx', 'qb', 'renewed') and Server.DutySource = 'jc_multi_job'; see docs/JOTADEV.md."
+        "From 1.8.0: set Version = '0.5.1'; there are no new fields. Optional: Vehicles.Keys = 'auto' (or 'jc', 'qs', 'wasabi', 'qbx', 'qb', 'renewed') and Server.DutySource = 'jc_multi_job'; see docs/JOTADEV.md.",
+        "From 1.8.1: set Version = '0.5.2' and add Dispatch = 'bridge' to TSBridgeConfig.Server (below DutySource). Optional with Sky Jobs Base: set DutySource, SocietyResource and Dispatch to 'sky_jobs_base'; see docs/SKY-MECHANIC.md."
       ],
       "verify": [
         "Run ts_bridge_check in the server console.",

@@ -1,6 +1,46 @@
 [
   {
     "script": "ts_bridge",
+    "version": "1.8.1",
+    "date": "2026-12-19",
+    "status": "draft",
+    "highlights": [
+      "Valse kentekens van Sky Mechanic via de officiële Sky-exports.",
+      "Sky Jobs Base: dienststatus, bedrijfsrekening en meldingen in de Sky-dispatch."
+    ],
+    "changes": [
+      "Kentekens: GetVehicleRealPlate en HasVehicleFakePlate gebruiken nu de exports van sky_mechanicjob. De statebag (Vehicles.SkyFakePlates.StateKey) blijft alleen als terugval voor oudere Sky-versies.",
+      "Sky Jobs Base: met Server.DutySource = 'sky_jobs_base' volgt de dienststatus (onDuty) de dienst in Sky. Draait sky_jobs_base niet, dan geldt de frameworkvlag.",
+      "Sky Jobs Base: met SocietyResource = 'sky_jobs_base' boekt de bridge op dezelfde jobrekening als het Sky-baasmenu. 'auto' kiest Sky nooit, zodat bestaande servers niet ongemerkt wisselen.",
+      "Nieuw: Server.Dispatch = 'sky_jobs_base' stuurt jobmeldingen (zoals een gijzeling) als incident naar de Sky-dispatch. Draait Sky niet of weigert het de melding, dan volgt de eigen melding.",
+      "Configschema 0.5.1 → 0.5.2: nieuw veld Server.Dispatch (standaard 'bridge') en de keuze 'sky_jobs_base' voor DutySource en SocietyResource. Exports, events en bestaande waarden blijven werken."
+    ],
+    "files": [
+      "shared/vehicle_plates.lua",
+      "server/core/framework.lua",
+      "server/core/money.lua",
+      "server/core/main.lua",
+      "shared/config_validation.lua",
+      "shared/config_version.lua",
+      "config/config.lua",
+      "server/services/updates.lua",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/INSTALLATIE.md",
+      "docs/SKY-MECHANIC.md"
+    ],
+    "instructions": [
+      "Maak een back-up van config/config.lua en config/webhook_config.lua.",
+      "Download de officiële update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map (verwijder ook een oude .fxap).",
+      "Zet in config/config.lua Version = '0.5.2' en voeg in TSBridgeConfig.Server onder DutySource toe: Dispatch = 'bridge'. Optioneel met Sky Jobs Base: DutySource, SocietyResource en Dispatch op 'sky_jobs_base'.",
+      "Start sky_base, sky_jobs_base en sky_mechanicjob (als je die gebruikt) vóór ts_bridge en voer ts_bridge_check uit."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_bridge v1.8.1; getest op de testserver."
+  },
+  {
+    "script": "ts_bridge",
     "version": "1.8.0",
     "date": "2026-12-19",
     "status": "published",

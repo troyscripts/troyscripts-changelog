@@ -67,7 +67,7 @@
           "options": [
             {
               "key": "TSBridgeConfig.Version",
-              "default": "'0.5.1'",
+              "default": "'0.5.2'",
               "text": "Config schema. Do not change it yourself; only update it after copying the new fields from an update."
             },
             {
@@ -213,7 +213,7 @@
             {
               "key": "Vehicles.SkyFakePlates",
               "default": "{ Enabled = true, StateKey = 'sky_fakePlate' }",
-              "text": "Use the real plate for registration when a Sky fake plate is active."
+              "text": "Use the real plate for registration when a Sky fake plate is active. From 1.8.1 through the sky_mechanicjob exports; StateKey is only a fallback for older Sky versions."
             },
             {
               "key": "Vehicles.PlatesResource",
@@ -248,7 +248,12 @@
             {
               "key": "Server.DutySource",
               "default": "'framework'",
-              "text": "On-duty status: 'framework' = the framework's flag; 'apex_bossmenu' = clocked in on Apex Boss Menu (2.6.0+); 'jc_multi_job' = duty of the active job in Jota Dev Multi Job. Only choose a script if you use it; if it is not running, the framework flag applies."
+              "text": "On-duty status: 'framework' = the framework's flag; 'apex_bossmenu' = clocked in on Apex Boss Menu (2.6.0+); 'jc_multi_job' = duty of the active job in Jota Dev Multi Job; 'sky_jobs_base' = duty according to Sky Jobs Base. Only choose a script if you use it; if it is not running, the framework flag applies."
+            },
+            {
+              "key": "Server.Dispatch",
+              "default": "'bridge'",
+              "text": "Job alerts (AlertJobs): 'bridge' = own alert with waypoint; 'sky_jobs_base' = incident in the Sky Jobs Base dispatch. If Sky is not running or rejects the alert, the bridge's own alert is sent."
             },
             {
               "key": "Server.AdminGroups",
@@ -268,7 +273,7 @@
             {
               "key": "Server.SocietyResource",
               "default": "'auto'",
-              "text": "'auto' = first started of apex_banking, prism_banking, qb-banking, Renewed-Banking, qb-management, ox_core, esx_addonaccount. With the QB banks and ox_core the account name is the job name."
+              "text": "'auto' = first started of apex_banking, prism_banking, qb-banking, Renewed-Banking, qb-management, ox_core, esx_addonaccount. With the QB banks and ox_core the account name is the job name. Fixed 'sky_jobs_base' = Sky Jobs Base job account (same as the Sky boss menu); never chosen by 'auto'."
             },
             {
               "key": "Server.SocietyAccounts",

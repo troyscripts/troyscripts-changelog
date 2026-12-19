@@ -67,7 +67,7 @@
           "options": [
             {
               "key": "TSBridgeConfig.Version",
-              "default": "'0.5.1'",
+              "default": "'0.5.2'",
               "text": "Configschema. Niet zelf veranderen; alleen bijwerken nadat je de nieuwe velden van een update hebt overgenomen."
             },
             {
@@ -213,7 +213,7 @@
             {
               "key": "Vehicles.SkyFakePlates",
               "default": "{ Enabled = true, StateKey = 'sky_fakePlate' }",
-              "text": "Bij valse Sky-kentekens het echte kenteken gebruiken voor de registratie."
+              "text": "Bij valse Sky-kentekens het echte kenteken gebruiken voor de registratie. Vanaf 1.8.1 via de exports van sky_mechanicjob; StateKey is alleen terugval voor oudere Sky-versies."
             },
             {
               "key": "Vehicles.PlatesResource",
@@ -248,7 +248,12 @@
             {
               "key": "Server.DutySource",
               "default": "'framework'",
-              "text": "Dienststatus (onDuty): 'framework' = vlag van het framework; 'apex_bossmenu' = ingeklokt in Apex Boss Menu (2.6.0+); 'jc_multi_job' = dienst van de actieve job in Jota Dev Multi Job. Kies een script alleen als je het gebruikt; draait het niet, dan geldt de frameworkvlag."
+              "text": "Dienststatus (onDuty): 'framework' = vlag van het framework; 'apex_bossmenu' = ingeklokt in Apex Boss Menu (2.6.0+); 'jc_multi_job' = dienst van de actieve job in Jota Dev Multi Job; 'sky_jobs_base' = dienst volgens Sky Jobs Base. Kies een script alleen als je het gebruikt; draait het niet, dan geldt de frameworkvlag."
+            },
+            {
+              "key": "Server.Dispatch",
+              "default": "'bridge'",
+              "text": "Jobmeldingen (AlertJobs): 'bridge' = eigen melding met waypoint; 'sky_jobs_base' = incident in de dispatch van Sky Jobs Base. Draait Sky niet of weigert het de melding, dan volgt de eigen melding."
             },
             {
               "key": "Server.AdminGroups",
@@ -268,7 +273,7 @@
             {
               "key": "Server.SocietyResource",
               "default": "'auto'",
-              "text": "'auto' = eerste gestarte van apex_banking, prism_banking, qb-banking, Renewed-Banking, qb-management, ox_core, esx_addonaccount. Bij de QB-banken en ox_core is de rekeningnaam de jobnaam."
+              "text": "'auto' = eerste gestarte van apex_banking, prism_banking, qb-banking, Renewed-Banking, qb-management, ox_core, esx_addonaccount. Bij de QB-banken en ox_core is de rekeningnaam de jobnaam. Vast 'sky_jobs_base' = jobrekening van Sky Jobs Base (zelfde als het Sky-baasmenu); nooit via 'auto'."
             },
             {
               "key": "Server.SocietyAccounts",
