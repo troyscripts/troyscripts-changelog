@@ -6,11 +6,12 @@
     "status": "published",
     "highlights": [
       "npm run deploy slaat servers over waar de bot niet meer in zit: geen Missing Access-fouten meer bij het opstarten.",
-      "De bot ruimt zelf de data op van servers waar hij al 7 dagen uit is, met eerst een back-up."
+      "De bot ruimt zelf de data op van servers waar hij al 7 dagen uit is, met eerst een back-up. Overheidstickets en het ticketarchief volgen in een volgende update."
     ],
     "changes": [
       "Deploy vraagt eerst bij Discord op in welke servers de bot zit en slaat de rest over met één melding. Lukt dat niet, dan worden zoals voorheen alle servers geprobeerd.",
-      "Wordt de bot uit een server gehaald (ook terwijl hij offline is), dan wordt die server gemarkeerd. Na 7 dagen zonder terugkeer maakt de bot een back-up in database/backups/ en verwijdert hij alle data van die server. Komt de bot eerder terug, dan blijft alles staan. Een storing bij Discord telt niet als vertrek.",
+      "Wordt de bot uit een server gehaald (ook terwijl hij offline is), dan wordt die server gemarkeerd. Na 7 dagen zonder terugkeer maakt de bot een back-up in database/backups/ en verwijdert hij de data van die server (instellingen, economie, tickets, waarschuwingen, verjaardagen enzovoort). Komt de bot eerder terug, dan blijft alles staan. Een storing bij Discord telt niet als vertrek.",
+      "Nog niet opgeruimd: de overheidstickets (afdelingen en tickets) en het ticketarchief van verwijderde ticketkanalen. Die blijven voorlopig staan.",
       "De controle draait bij het opstarten en daarna elke 6 uur."
     ],
     "files": [],
