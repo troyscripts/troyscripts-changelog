@@ -1,4 +1,7 @@
 {
+  "tgc_bot@4.1.0": {
+    "summary": "Choose which roles may use /say with the new Say.AllowedRoles setting, configurable per server through /config instellen. It is empty by default, so only Admin and higher have access, as before. Members with such a role can only edit their own messages with /say-bewerken, and can only ping @everyone, @here and non-mentionable roles if they may do so themselves in that channel. Nothing changes for Admin and higher. npm ci and npm run deploy are not needed."
+  },
   "tgc_bot@4.0.9": {
     "summary": "/botbericht can now ping @everyone or @here and include an image (up to 8 MB), also through the bot link. Members who leave disappear from the leaderboards; after 7 days the bot makes a backup and deletes their levels, economy, assets, reminders and birthday, while warnings, moderation cases, staff notes and tickets are kept. Stored data of deleted ticket channels is cleaned up after Tickets.DataDeleteDays days (default 30, 0 = never). Closing a ticket for inactivity no longer deletes the channel, and government tickets now follow Tickets.CloseMode. A second NL ↔ EN chat bridge for the staff chat uses ChatBridge.StaffChannelNL and ChatBridge.StaffChannelEN. If no staff roles are configured, the bot creates the six staff roles once, without Discord permissions. Backups are kept per day for 14 days. Run npm run deploy and update all linked bots; npm ci is not needed."
   },

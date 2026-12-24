@@ -656,7 +656,8 @@
         "Optional – NL ↔ EN chat bridge: give the bot Manage Webhooks in both channels, set /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl and ChatBridge.ChannelEN waarde:#chat-en, then set ChatBridge.Enabled to ja. Requires GROQ_API_KEY in .env. Second link for the staff chat: ChatBridge.StaffChannelNL and ChatBridge.StaffChannelEN.",
         "Optional – tickets per type: /ticket-type rollen, pings, kanaalnaam, bericht and vragen. Closing with an archive: set Tickets.CloseMode to archive and choose Tickets.ArchiveCategory. Inactivity: Tickets.InactiveReminderHours and Tickets.InactiveCloseHours. Clean up stored data of deleted ticket channels: Tickets.DataDeleteDays (default 30, 0 = never).",
         "Optional – moderation: Warnings.BanAtKicks (ban on the nth kick), Warnings.ExpireDays (expiring warnings), InviteFilter.Enabled with the exceptions InviteFilter.AllowedChannels/Roles/Users/Invites, NewAccountAlert.Enabled and Notes.Share (share staff notes through the hub).",
-        "Optional – levels: Levels.VoiceXP, Levels.NoXPChannels and Levels.NoXPRoles."
+        "Optional – levels: Levels.VoiceXP, Levels.NoXPChannels and Levels.NoXPRoles.",
+        "Optional – /say for other roles: /config instellen instelling:Say.AllowedRoles waarde:@role (separate several roles with commas). By default only Admin and higher have access."
       ],
       "update": [
         "Stop the central hub and connected bots. Back up the database, .env, uploads and custom settings.",
@@ -673,7 +674,8 @@
         "Check that the console shows the version checker reporting \"is actueel\" (version list from the site).",
         "Test the chat bridge: send, reply to, edit and delete a message in the NL channel and check the translated copy in the EN channel (and vice versa).",
         "After 4.0.0: test /ticket-type with a ticket, closing and reopening in archive mode, the star rating DM, /case after a /ban duur:5m, /lock and /unlock, /slowmodus and a /say message with tags and /say-bewerken.",
-        "After 4.0.9: test /botbericht with a ping and an image, the leaderboards, the staff chat bridge and closing a regular and a government ticket."
+        "After 4.0.9: test /botbericht with a ping and an image, the leaderboards, the staff chat bridge and closing a regular and a government ticket.",
+        "After 4.1.0: test /say and /say-bewerken with a member who has a role from Say.AllowedRoles and with a member who does not."
       ],
       "warnings": [
         "This is a standalone Discord bot, not a FiveM resource. Do not add an ensure line to server.cfg.",

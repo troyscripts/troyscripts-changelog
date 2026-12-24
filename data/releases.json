@@ -1,6 +1,26 @@
 [
   {
     "script": "tgc_bot",
+    "version": "4.1.0",
+    "date": "2026-12-24",
+    "status": "published",
+    "highlights": [
+      "Kies zelf welke rollen /say mogen gebruiken met de nieuwe instelling Say.AllowedRoles."
+    ],
+    "changes": [
+      "Say.AllowedRoles geeft extra rollen toegang tot /say en /say-bewerken, per server instelbaar via /config instellen. Standaard leeg: alleen Admin en hoger, zoals voorheen.",
+      "Leden met zo'n rol passen met /say-bewerken alleen hun eigen berichten aan.",
+      "@everyone, @here en niet-vermeldbare rollen pingen ze alleen als ze dat in dat kanaal zelf ook mogen. Voor Admin en hoger verandert er niets."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up, vervang de bestanden (bewaar .env, database en eigen configuratie) en start de bot. npm ci en npm run deploy zijn niet nodig.",
+      "Optioneel: stel de rollen in met /config instellen instelling:Say.AllowedRoles waarde:@rol (meerdere rollen gescheiden door komma's)."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.1.0; getest op de testserver."
+  },
+  {
+    "script": "tgc_bot",
     "version": "4.0.9",
     "date": "2026-12-24",
     "status": "published",

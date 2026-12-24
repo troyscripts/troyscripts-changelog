@@ -580,7 +580,8 @@
       "Optioneel – chatbrug NL ↔ EN: geef de bot Webhooks beheren in beide kanalen, stel /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl en ChatBridge.ChannelEN waarde:#chat-en in en zet ChatBridge.Enabled op ja. Vereist GROQ_API_KEY in .env. Tweede koppeling voor de personeelschat: ChatBridge.StaffChannelNL en ChatBridge.StaffChannelEN.",
       "Optioneel – tickets per type: /ticket-type rollen, pings, kanaalnaam, bericht en vragen. Sluiten met archief: zet Tickets.CloseMode op archive en kies Tickets.ArchiveCategory. Inactiviteit: Tickets.InactiveReminderHours en Tickets.InactiveCloseHours. Opgeslagen gegevens van verwijderde ticketkanalen opruimen: Tickets.DataDeleteDays (standaard 30, 0 = nooit).",
       "Optioneel – moderatie: Warnings.BanAtKicks (ban bij de zoveelste kick), Warnings.ExpireDays (waarschuwingen laten verlopen), InviteFilter.Enabled met de uitzonderingen InviteFilter.AllowedChannels/Roles/Users/Invites, NewAccountAlert.Enabled en Notes.Share (staffnotities delen via de hub).",
-      "Optioneel – levels: Levels.VoiceXP, Levels.NoXPChannels en Levels.NoXPRoles."
+      "Optioneel – levels: Levels.VoiceXP, Levels.NoXPChannels en Levels.NoXPRoles.",
+      "Optioneel – /say voor andere rollen: /config instellen instelling:Say.AllowedRoles waarde:@rol (meerdere rollen gescheiden door komma's). Standaard mag alleen Admin en hoger."
     ],
     "update": [
       "Stop de hoofd-hub en aangesloten bots. Bewaar de database, .env, uploads en eigen instellingen.",
@@ -597,7 +598,8 @@
       "Controleer in de console dat de versiechecker \"is actueel\" meldt (versielijst van de site).",
       "Test de chatbrug: stuur, beantwoord, bewerk en verwijder een bericht in het NL-kanaal en controleer de vertaalde kopie in het EN-kanaal (en andersom).",
       "Na 4.0.0: test /ticket-type met een ticket, sluiten en heropenen in archiefmodus, de sterren-DM, /case na een /ban duur:5m, /lock en /unlock, /slowmodus en een /say-bericht met tags en /say-bewerken.",
-      "Na 4.0.9: test /botbericht met ping en afbeelding, de ranglijsten, de chatbrug in de personeelschat en het sluiten van een gewoon en een overheidsticket."
+      "Na 4.0.9: test /botbericht met ping en afbeelding, de ranglijsten, de chatbrug in de personeelschat en het sluiten van een gewoon en een overheidsticket.",
+      "Na 4.1.0: test /say en /say-bewerken met een lid dat een rol uit Say.AllowedRoles heeft en met een lid zonder die rol."
     ],
     "warnings": [
       "Dit is een afzonderlijke Discord-bot, geen FiveM-resource: voeg geen ensure-regel aan server.cfg toe.",
