@@ -1,4 +1,7 @@
 (() => {
+  // Kerstsfeer (zie style.css): 1 december t/m 6 januari, gaat vanzelf aan en uit.
+  const today=new Date();
+  if(today.getMonth()===11||(today.getMonth()===0&&today.getDate()<=6))document.documentElement.classList.add('kerst');
   const search=document.querySelector('[data-search]');
   if(search){search.addEventListener('input',()=>{const val=search.value.trim().toLowerCase();let n=0;document.querySelectorAll('[data-filter]').forEach(e=>{const yes=e.dataset.filter.includes(val);e.hidden=!yes;if(yes)n++;});const empty=document.querySelector('[data-empty]');if(empty)empty.hidden=n!==0;});}
   const toggle=document.querySelector('[data-sidebar-toggle]');
