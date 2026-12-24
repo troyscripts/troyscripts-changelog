@@ -1894,6 +1894,11 @@
               "text": "Gewone staffrollen. Laat waarde leeg bij /config instellen om rollen aan te klikken (maximaal 25)."
             },
             {
+              "key": "Say.AllowedRoles",
+              "default": "[]",
+              "text": "Extra rollen die /say en /say-bewerken mogen gebruiken, naast Admin en hoger. Meerdere rollen gescheiden door komma's."
+            },
+            {
               "key": "SelfRoles.fivem",
               "default": "leeg",
               "text": "Rol voor de FiveM-knop op een oud standaardpaneel. Gebruik /selfrollen voor nieuwe panelen."

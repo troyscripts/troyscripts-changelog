@@ -1894,6 +1894,11 @@
               "text": "Regular staff roles. Omit waarde when configuring to select up to 25 roles"
             },
             {
+              "key": "Say.AllowedRoles",
+              "default": "[]",
+              "text": "Extra roles that may use /say and /say-bewerken, besides Admin and higher. Separate several roles with commas."
+            },
+            {
               "key": "SelfRoles.fivem",
               "default": "empty",
               "text": "FiveM button role on an old default panel; use /selfrollen for new panels"
