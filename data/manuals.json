@@ -564,7 +564,8 @@
       "Volledige botbestanden met package.json en package-lock.json.",
       "Blijvende opslag voor SQLite-database, logs en back-ups; Node.js 22 wordt niet ondersteund.",
       "Botrechten voor de optionele functies: Kanalen beheren en Leden verplaatsen (tijdelijke spraakkanalen), Openbare threads maken in het ideeënkanaal, Leden modereren/Leden kicken (opschaling van waarschuwingen) en Webhooks beheren in beide kanalen van de chatbrug.",
-      "Voor de v4-functies: Kanalen beheren (/lock, /slowmodus, ticketarchief), Berichten beheren (invitefilter, /clear, /purge) en Leden verbannen (tijdelijke bans en ban bij herhaalde kick)."
+      "Voor de v4-functies: Kanalen beheren (/lock, /slowmodus, ticketarchief), Berichten beheren (invitefilter, /clear, /purge) en Leden verbannen (tijdelijke bans en ban bij herhaalde kick).",
+      "Rollen beheren als de bot op een nieuwe server zelf de staffrollen moet aanmaken, en @everyone, @here en alle rollen vermelden in het logkanaal voor een ping met /botbericht."
     ],
     "install": [
       "Maak in het Discord Developer Portal een eigen applicatie, zet benodigde Gateway Intents aan en geef de bot passende rollen en rechten.",
@@ -576,8 +577,8 @@
       "Optioneel – tijdelijke spraakkanalen: maak een spraakkanaal zoals \"➕ Maak kanaal\", stel het in met /config instellen instelling:TempVoice.CreateChannel en zet TempVoice.Enabled op ja. Leden beheren hun kanaal met /voice naam, limiet, slot en overnemen.",
       "Herinneringen (/herinner nieuw, lijst, verwijderen) staan standaard aan; het maximum per lid stel je in met Reminders.MaxPerUser.",
       "Optioneel – automatische opschaling van waarschuwingen: zet Warnings.Escalation op ja en kies Warnings.TimeoutAt, Warnings.TimeoutMinutes en Warnings.KickAt. Staff trekt waarschuwingen in met /warnings verwijderen of /warnings wissen.",
-      "Optioneel – chatbrug NL ↔ EN: geef de bot Webhooks beheren in beide kanalen, stel /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl en ChatBridge.ChannelEN waarde:#chat-en in en zet ChatBridge.Enabled op ja. Vereist GROQ_API_KEY in .env.",
-      "Optioneel – tickets per type: /ticket-type rollen, pings, kanaalnaam, bericht en vragen. Sluiten met archief: zet Tickets.CloseMode op archive en kies Tickets.ArchiveCategory. Inactiviteit: Tickets.InactiveReminderHours en Tickets.InactiveCloseHours.",
+      "Optioneel – chatbrug NL ↔ EN: geef de bot Webhooks beheren in beide kanalen, stel /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl en ChatBridge.ChannelEN waarde:#chat-en in en zet ChatBridge.Enabled op ja. Vereist GROQ_API_KEY in .env. Tweede koppeling voor de personeelschat: ChatBridge.StaffChannelNL en ChatBridge.StaffChannelEN.",
+      "Optioneel – tickets per type: /ticket-type rollen, pings, kanaalnaam, bericht en vragen. Sluiten met archief: zet Tickets.CloseMode op archive en kies Tickets.ArchiveCategory. Inactiviteit: Tickets.InactiveReminderHours en Tickets.InactiveCloseHours. Opgeslagen gegevens van verwijderde ticketkanalen opruimen: Tickets.DataDeleteDays (standaard 30, 0 = nooit).",
       "Optioneel – moderatie: Warnings.BanAtKicks (ban bij de zoveelste kick), Warnings.ExpireDays (waarschuwingen laten verlopen), InviteFilter.Enabled met de uitzonderingen InviteFilter.AllowedChannels/Roles/Users/Invites, NewAccountAlert.Enabled en Notes.Share (staffnotities delen via de hub).",
       "Optioneel – levels: Levels.VoiceXP, Levels.NoXPChannels en Levels.NoXPRoles."
     ],
@@ -595,7 +596,8 @@
       "Test na het instellen de ideeënbus (/suggestie), een herinnering (/herinner nieuw wanneer:2m) en het aanmaken en opruimen van een tijdelijk spraakkanaal.",
       "Controleer in de console dat de versiechecker \"is actueel\" meldt (versielijst van de site).",
       "Test de chatbrug: stuur, beantwoord, bewerk en verwijder een bericht in het NL-kanaal en controleer de vertaalde kopie in het EN-kanaal (en andersom).",
-      "Na 4.0.0: test /ticket-type met een ticket, sluiten en heropenen in archiefmodus, de sterren-DM, /case na een /ban duur:5m, /lock en /unlock, /slowmodus en een /say-bericht met tags en /say-bewerken."
+      "Na 4.0.0: test /ticket-type met een ticket, sluiten en heropenen in archiefmodus, de sterren-DM, /case na een /ban duur:5m, /lock en /unlock, /slowmodus en een /say-bericht met tags en /say-bewerken.",
+      "Na 4.0.9: test /botbericht met ping en afbeelding, de ranglijsten, de chatbrug in de personeelschat en het sluiten van een gewoon en een overheidsticket."
     ],
     "warnings": [
       "Dit is een afzonderlijke Discord-bot, geen FiveM-resource: voeg geen ensure-regel aan server.cfg toe.",
@@ -603,7 +605,8 @@
       "Tijdelijke spraakkanalen vereisen de botrechten Kanalen beheren en Leden verplaatsen; zonder die rechten worden geen kanalen gemaakt.",
       "Elk bericht in de chatbrug is één Groq-aanvraag; in een drukke chat wordt de Groq-gebruikslimiet sneller bereikt. Berichten worden dan onvertaald doorgezet.",
       "Crasht de meegeleverde FFmpeg op je host (console: \"meegeleverde FFmpeg: signaal SIGSEGV\"), zet dan RADIO_FFMPEG=systeem in .env en herstart. Systeem-FFmpeg moet dan op de host geïnstalleerd zijn.",
-      "Gedeelde staffnotities (Notes.Share) werken alleen als de centrale bot ook op 4.0.0 of hoger staat."
+      "Gedeelde staffnotities (Notes.Share) werken alleen als de centrale bot ook op 4.0.0 of hoger staat.",
+      "Zijn er geen staffrollen ingesteld, dan maakt de bot ze bij het opstarten zelf aan. De Owner- en Developer-rol geven volledige toegang tot /config: deel ze bewust uit."
     ],
     "preserve": [
       ".env",

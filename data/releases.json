@@ -1,6 +1,35 @@
 [
   {
     "script": "tgc_bot",
+    "version": "4.0.9",
+    "date": "2026-12-24",
+    "status": "published",
+    "highlights": [
+      "/botbericht kan @everyone of @here pingen en een afbeelding meesturen.",
+      "Oud-leden verdwijnen van de ranglijsten; hun gegevens worden na 7 dagen opgeruimd.",
+      "Tickets verwijderen zichzelf alleen als dat zo is ingesteld.",
+      "Tweede chatbrug NL ↔ EN voor de personeelschat en automatisch aangemaakte staffrollen op een nieuwe server."
+    ],
+    "changes": [
+      "/botbericht heeft de opties ping en afbeelding (PNG, JPG, GIF of WebP, maximaal 8 MB), ook via de botkoppeling. Bots op een oudere versie plaatsen alleen de tekst.",
+      "Wie de server verlaat, staat niet meer op de level- en economieranglijst. Na 7 dagen maakt de bot een back-up en verwijdert hij levels, economie, bezittingen, herinneringen en verjaardag. Terugkeer binnen 7 dagen behoudt alles. Waarschuwingen, moderatiezaken, staffnotities en tickets blijven bewaard.",
+      "Opgeslagen gegevens van verwijderde ticketkanalen worden na Tickets.DataDeleteDays dagen opgeruimd (standaard 30, 0 = nooit). Ook overheidstickets en het ticketarchief van vertrokken servers worden nu opgeruimd.",
+      "Automatisch sluiten wegens inactiviteit verwijdert het kanaal niet meer; dat gebeurt alleen met Tickets.ArchiveDeleteHours. Overheidstickets volgen nu ook Tickets.CloseMode.",
+      "Nieuwe instellingen ChatBridge.StaffChannelNL en ChatBridge.StaffChannelEN voor een aparte chatbrug in de personeelschat.",
+      "Zijn alle staffrollen en StaffRoles leeg, dan maakt de bot eenmalig Owner, Developer, Head Admin, Admin, Head Moderator en Moderator aan, zonder Discord-rechten. Bestaande rollen worden nooit overgenomen.",
+      "Back-ups blijven per dag bewaard (14 dagen), logbestanden gebruiken Nederlandse tijd en een korte gateway-reconnect is geen waarschuwing meer.",
+      "Opgelost: bij een Discord-storing kon een gesloten ticket uit de database verdwijnen terwijl het kanaal bleef staan, en servers van gekoppelde bots konden als vertrokken server worden opgeruimd."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up en vervang de bestanden (bewaar .env, database en eigen configuratie).",
+      "Voer npm run deploy uit voor de nieuwe opties van /botbericht en start de bot. npm ci is niet nodig.",
+      "Werk alle gekoppelde bots bij. Nieuwe tabellen en kolommen worden automatisch aangemaakt."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.0.9."
+  },
+  {
+    "script": "tgc_bot",
     "version": "4.0.8",
     "date": "2026-12-19",
     "status": "published",

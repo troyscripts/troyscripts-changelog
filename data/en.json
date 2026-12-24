@@ -640,7 +640,8 @@
         "Complete bot files, including package.json and package-lock.json.",
         "Persistent storage for the SQLite database, logs and backups. Node.js 22 is no longer supported.",
         "Bot permissions for the optional features: Manage Channels and Move Members (temporary voice channels), Create Public Threads in the suggestion channel, Moderate Members/Kick Members (warning escalation) and Manage Webhooks in both chat bridge channels.",
-        "For the v4 features: Manage Channels (/lock, /slowmodus, ticket archive), Manage Messages (invite filter, /clear, /purge) and Ban Members (temporary bans and ban on repeated kick)."
+        "For the v4 features: Manage Channels (/lock, /slowmodus, ticket archive), Manage Messages (invite filter, /clear, /purge) and Ban Members (temporary bans and ban on repeated kick).",
+        "Manage Roles if the bot should create the staff roles itself on a new server, and Mention @everyone, @here and All Roles in the log channel for a /botbericht ping."
       ],
       "install": [
         "Create your application in the Discord Developer Portal, enable required gateway intents and grant appropriate role permissions.",
@@ -652,8 +653,8 @@
         "Optional – temporary voice channels: create a voice channel such as \"➕ Create channel\", set it with /config instellen instelling:TempVoice.CreateChannel and set TempVoice.Enabled to ja. Members manage their channel with /voice naam, limiet, slot and overnemen.",
         "Reminders (/herinner nieuw, lijst, verwijderen) are enabled by default; set the maximum per member with Reminders.MaxPerUser.",
         "Optional – automatic warning escalation: set Warnings.Escalation to ja and choose Warnings.TimeoutAt, Warnings.TimeoutMinutes and Warnings.KickAt. Staff revoke warnings with /warnings verwijderen or /warnings wissen.",
-        "Optional – NL ↔ EN chat bridge: give the bot Manage Webhooks in both channels, set /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl and ChatBridge.ChannelEN waarde:#chat-en, then set ChatBridge.Enabled to ja. Requires GROQ_API_KEY in .env.",
-        "Optional – tickets per type: /ticket-type rollen, pings, kanaalnaam, bericht and vragen. Closing with an archive: set Tickets.CloseMode to archive and choose Tickets.ArchiveCategory. Inactivity: Tickets.InactiveReminderHours and Tickets.InactiveCloseHours.",
+        "Optional – NL ↔ EN chat bridge: give the bot Manage Webhooks in both channels, set /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl and ChatBridge.ChannelEN waarde:#chat-en, then set ChatBridge.Enabled to ja. Requires GROQ_API_KEY in .env. Second link for the staff chat: ChatBridge.StaffChannelNL and ChatBridge.StaffChannelEN.",
+        "Optional – tickets per type: /ticket-type rollen, pings, kanaalnaam, bericht and vragen. Closing with an archive: set Tickets.CloseMode to archive and choose Tickets.ArchiveCategory. Inactivity: Tickets.InactiveReminderHours and Tickets.InactiveCloseHours. Clean up stored data of deleted ticket channels: Tickets.DataDeleteDays (default 30, 0 = never).",
         "Optional – moderation: Warnings.BanAtKicks (ban on the nth kick), Warnings.ExpireDays (expiring warnings), InviteFilter.Enabled with the exceptions InviteFilter.AllowedChannels/Roles/Users/Invites, NewAccountAlert.Enabled and Notes.Share (share staff notes through the hub).",
         "Optional – levels: Levels.VoiceXP, Levels.NoXPChannels and Levels.NoXPRoles."
       ],
@@ -671,7 +672,8 @@
         "After configuring, test the suggestion box (/suggestie), a reminder (/herinner nieuw wanneer:2m) and creating and cleaning up a temporary voice channel.",
         "Check that the console shows the version checker reporting \"is actueel\" (version list from the site).",
         "Test the chat bridge: send, reply to, edit and delete a message in the NL channel and check the translated copy in the EN channel (and vice versa).",
-        "After 4.0.0: test /ticket-type with a ticket, closing and reopening in archive mode, the star rating DM, /case after a /ban duur:5m, /lock and /unlock, /slowmodus and a /say message with tags and /say-bewerken."
+        "After 4.0.0: test /ticket-type with a ticket, closing and reopening in archive mode, the star rating DM, /case after a /ban duur:5m, /lock and /unlock, /slowmodus and a /say message with tags and /say-bewerken.",
+        "After 4.0.9: test /botbericht with a ping and an image, the leaderboards, the staff chat bridge and closing a regular and a government ticket."
       ],
       "warnings": [
         "This is a standalone Discord bot, not a FiveM resource. Do not add an ensure line to server.cfg.",
@@ -679,7 +681,8 @@
         "Temporary voice channels require the bot permissions Manage Channels and Move Members; without them no channels are created.",
         "Every chat bridge message is one Groq request; a busy chat reaches the Groq usage limit sooner. Messages are then forwarded untranslated.",
         "If the bundled FFmpeg crashes on your host (console: \"meegeleverde FFmpeg: signaal SIGSEGV\"), set RADIO_FFMPEG=systeem in .env and restart. The system FFmpeg must then be installed on the host.",
-        "Shared staff notes (Notes.Share) only work when the central bot also runs 4.0.0 or higher."
+        "Shared staff notes (Notes.Share) only work when the central bot also runs 4.0.0 or higher.",
+        "If no staff roles are configured, the bot creates them at startup. The Owner and Developer roles give full access to /config: assign them with care."
       ],
       "preserve": [
         ".env",

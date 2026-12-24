@@ -2047,6 +2047,41 @@
               "key": "Tickets.MaxOpenPerUser",
               "default": "5",
               "text": "Maximumaantal gelijktijdig open tickets per gebruiker per server. Bestaande opgeslagen waarden blijven leidend."
+            },
+            {
+              "key": "Tickets.DataDeleteDays",
+              "default": "30",
+              "text": "Opgeslagen gegevens van een verwijderd ticketkanaal na zoveel dagen opruimen; 0 = nooit."
+            }
+          ]
+        },
+        {
+          "title": "Chatbrug NL ↔ EN",
+          "options": [
+            {
+              "key": "ChatBridge.Enabled",
+              "default": "false",
+              "text": "Chatbrug aan- of uitzetten. Vereist GROQ_API_KEY."
+            },
+            {
+              "key": "ChatBridge.ChannelNL",
+              "default": "leeg",
+              "text": "Nederlandstalig kanaal."
+            },
+            {
+              "key": "ChatBridge.ChannelEN",
+              "default": "leeg",
+              "text": "Engelstalig kanaal."
+            },
+            {
+              "key": "ChatBridge.StaffChannelNL",
+              "default": "leeg",
+              "text": "Nederlandstalig personeelskanaal (tweede koppeling)."
+            },
+            {
+              "key": "ChatBridge.StaffChannelEN",
+              "default": "leeg",
+              "text": "Engelstalig personeelskanaal (tweede koppeling)."
             }
           ]
         },
