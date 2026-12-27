@@ -1,6 +1,28 @@
 [
   {
     "script": "tgc_bot",
+    "version": "4.1.1",
+    "date": "2026-12-27",
+    "status": "published",
+    "highlights": [
+      "Verbeter de spelling van je eigen bericht: rechtsklik > Apps > Verbeter spelling, met Bevestigen of Annuleren."
+    ],
+    "changes": [
+      "Verbeter spelling toont een voorstel dat alleen jij ziet. Na Bevestigen plaatst de bot je bericht opnieuw onderaan het kanaal, met je eigen naam en profielfoto. Je kunt het daarna niet meer zelf bewerken of verwijderen.",
+      "De controle draait in de bot zelf met een Nederlands en een Engels woordenboek, zonder AI of externe dienst. Bij twijfel blijft een woord staan en noemt het voorstel dat woord.",
+      "Links, mentions, emoji, code, namen en bekende chattaal blijven staan. De vertaalde kopie van de chatbrug blijft gekoppeld.",
+      "Werkt niet in tickets, bij berichten met een thread, sticker of poll, en bij meer dan 8 MB aan bijlagen."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up en vervang de bestanden (bewaar .env, database en eigen configuratie).",
+      "Voer npm ci uit voor de nieuwe pakketten (nspell, dictionary-nl en dictionary-en), daarna npm run deploy, en start de bot.",
+      "Geef de bot Webhooks beheren, Berichten beheren en Berichtgeschiedenis lezen in de kanalen waar dit moet werken."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.1.1; getest op de testserver."
+  },
+  {
+    "script": "tgc_bot",
     "version": "4.1.0",
     "date": "2026-12-24",
     "status": "published",

@@ -641,7 +641,8 @@
         "Persistent storage for the SQLite database, logs and backups. Node.js 22 is no longer supported.",
         "Bot permissions for the optional features: Manage Channels and Move Members (temporary voice channels), Create Public Threads in the suggestion channel, Moderate Members/Kick Members (warning escalation) and Manage Webhooks in both chat bridge channels.",
         "For the v4 features: Manage Channels (/lock, /slowmodus, ticket archive), Manage Messages (invite filter, /clear, /purge) and Ban Members (temporary bans and ban on repeated kick).",
-        "Manage Roles if the bot should create the staff roles itself on a new server, and Mention @everyone, @here and All Roles in the log channel for a /botbericht ping."
+        "Manage Roles if the bot should create the staff roles itself on a new server, and Mention @everyone, @here and All Roles in the log channel for a /botbericht ping.",
+        "Manage Webhooks, Manage Messages and Read Message History in the channels where members use Fix spelling."
       ],
       "install": [
         "Create your application in the Discord Developer Portal, enable required gateway intents and grant appropriate role permissions.",
@@ -675,7 +676,8 @@
         "Test the chat bridge: send, reply to, edit and delete a message in the NL channel and check the translated copy in the EN channel (and vice versa).",
         "After 4.0.0: test /ticket-type with a ticket, closing and reopening in archive mode, the star rating DM, /case after a /ban duur:5m, /lock and /unlock, /slowmodus and a /say message with tags and /say-bewerken.",
         "After 4.0.9: test /botbericht with a ping and an image, the leaderboards, the staff chat bridge and closing a regular and a government ticket.",
-        "After 4.1.0: test /say and /say-bewerken with a member who has a role from Say.AllowedRoles and with a member who does not."
+        "After 4.1.0: test /say and /say-bewerken with a member who has a role from Say.AllowedRoles and with a member who does not.",
+        "After 4.1.1: test Fix spelling (right-click your own message > Apps) with confirm and cancel, on another member's message (must be refused) and in a chat bridge channel."
       ],
       "warnings": [
         "This is a standalone Discord bot, not a FiveM resource. Do not add an ensure line to server.cfg.",

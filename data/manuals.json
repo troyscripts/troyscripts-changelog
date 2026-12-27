@@ -565,7 +565,8 @@
       "Blijvende opslag voor SQLite-database, logs en back-ups; Node.js 22 wordt niet ondersteund.",
       "Botrechten voor de optionele functies: Kanalen beheren en Leden verplaatsen (tijdelijke spraakkanalen), Openbare threads maken in het ideeënkanaal, Leden modereren/Leden kicken (opschaling van waarschuwingen) en Webhooks beheren in beide kanalen van de chatbrug.",
       "Voor de v4-functies: Kanalen beheren (/lock, /slowmodus, ticketarchief), Berichten beheren (invitefilter, /clear, /purge) en Leden verbannen (tijdelijke bans en ban bij herhaalde kick).",
-      "Rollen beheren als de bot op een nieuwe server zelf de staffrollen moet aanmaken, en @everyone, @here en alle rollen vermelden in het logkanaal voor een ping met /botbericht."
+      "Rollen beheren als de bot op een nieuwe server zelf de staffrollen moet aanmaken, en @everyone, @here en alle rollen vermelden in het logkanaal voor een ping met /botbericht.",
+      "Webhooks beheren, Berichten beheren en Berichtgeschiedenis lezen in de kanalen waar leden Verbeter spelling gebruiken."
     ],
     "install": [
       "Maak in het Discord Developer Portal een eigen applicatie, zet benodigde Gateway Intents aan en geef de bot passende rollen en rechten.",
@@ -599,7 +600,8 @@
       "Test de chatbrug: stuur, beantwoord, bewerk en verwijder een bericht in het NL-kanaal en controleer de vertaalde kopie in het EN-kanaal (en andersom).",
       "Na 4.0.0: test /ticket-type met een ticket, sluiten en heropenen in archiefmodus, de sterren-DM, /case na een /ban duur:5m, /lock en /unlock, /slowmodus en een /say-bericht met tags en /say-bewerken.",
       "Na 4.0.9: test /botbericht met ping en afbeelding, de ranglijsten, de chatbrug in de personeelschat en het sluiten van een gewoon en een overheidsticket.",
-      "Na 4.1.0: test /say en /say-bewerken met een lid dat een rol uit Say.AllowedRoles heeft en met een lid zonder die rol."
+      "Na 4.1.0: test /say en /say-bewerken met een lid dat een rol uit Say.AllowedRoles heeft en met een lid zonder die rol.",
+      "Na 4.1.1: test Verbeter spelling (rechtsklik op je eigen bericht > Apps) met bevestigen en annuleren, op het bericht van een ander lid (moet geweigerd worden) en in een chatbrugkanaal."
     ],
     "warnings": [
       "Dit is een afzonderlijke Discord-bot, geen FiveM-resource: voeg geen ensure-regel aan server.cfg toe.",
