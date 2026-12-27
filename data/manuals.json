@@ -38,7 +38,8 @@
       "Vanaf 1.6.0: zet Version = '0.4.0', neem Doors en Fuel over na DeadStateKeys en OxResource in TSBridgeConfig.Server. Optioneel: auditwebhooks doors, jobs en licenses in config/webhook_config.lua.",
       "Vanaf 1.7.0: zet Version = '0.5.0' en neem DutySource = 'framework' over in TSBridgeConfig.Server. Zet 'apex_bossmenu' alleen als je de inklok-uren van Apex Boss Menu gebruikt.",
       "Vanaf 1.8.0: zet Version = '0.5.1'; er zijn geen nieuwe velden. Optioneel: Vehicles.Keys = 'auto' (of 'jc', 'qs', 'wasabi', 'qbx', 'qb', 'renewed') en Server.DutySource = 'jc_multi_job'; zie docs/JOTADEV.md.",
-      "Vanaf 1.8.1: zet Version = '0.5.2' en neem Dispatch = 'bridge' over in TSBridgeConfig.Server (onder DutySource). Optioneel met Sky Jobs Base: DutySource, SocietyResource en Dispatch op 'sky_jobs_base'; zie docs/SKY-MECHANIC.md."
+      "Vanaf 1.8.1: zet Version = '0.5.2' en neem Dispatch = 'bridge' over in TSBridgeConfig.Server (onder DutySource). Optioneel met Sky Jobs Base: DutySource, SocietyResource en Dispatch op 'sky_jobs_base'; zie docs/SKY-MECHANIC.md.",
+      "Vanaf 1.8.2: zet Version = '0.5.3' in config/config.lua en neem in config/webhook_config.lua, binnen TSBridgeAuditConfig.Webhooks, props = '' over. Optioneel: vul daar een webhook in voor een log met foto van elke geplaatste prop."
     ],
     "verify": [
       "Voer ts_bridge_check uit in de serverconsole.",
@@ -743,6 +744,53 @@
     "preserve": [
       "config/config.lua",
       "de ts_tablet_*-tabellen in de database"
+    ]
+  },
+  "ts_microfoon": {
+    "type": "fivem",
+    "summary": "Vaste en draadloze microfoons met zichtbare speakers, draagbare speakers en YouTube-muziek.",
+    "providers": [
+      "ox_lib",
+      "ox_target"
+    ],
+    "needs": [
+      "ts_bridge"
+    ],
+    "onesync": true,
+    "requirements": [
+      "ts_bridge 1.8.2 of nieuwer, ox_lib, ox_target en OneSync.",
+      "Een voicesysteem: pma-voice (aanbevolen), YaCA of SaltyChat. Bij SaltyChat wordt alleen het stembereik van de spreker groter; het geluid komt niet uit de speakers.",
+      "ox_inventory of qb-inventory (ook ps- en lj-inventory) voor de items. De standaardinventory van ESX wordt niet ondersteund.",
+      "De standaardspeakers vereisen gamebuild 2545 of hoger. Op een lagere build kies je in /tsconfig andere props, bijvoorbeeld prop_speaker_06."
+    ],
+    "install": [
+      "Plaats de volledige map ts_microfoon. De mapnaam moet zo blijven.",
+      "Voeg draadloze_microfoon en draagbare_speaker toe aan je inventory (install/items/items.md) en kopieer de afbeeldingen uit install/images.",
+      "Zet beide items in je eigen winkelscript; er zit geen winkel in het script.",
+      "Start ox_lib, je voicesysteem, ox_target en ts_bridge vóór ts_microfoon.",
+      "Zet voor richting en luidsprekerklank met pma-voice in server.cfg: setr voice_useNativeAudio true.",
+      "Plaats microfoons en speakers via /tsconfig → Microfoons → Locaties. Een microfoon en speakers met hetzelfde kanaal horen bij elkaar.",
+      "Optioneel, foto naar Discord bij een neergezette draagbare speaker: zet in ts_bridge/config/webhook_config.lua, binnen TSBridgeServer.Webhooks, ts_microfoon = { speaker_placed = '' } en vul je webhook in."
+    ],
+    "update": [
+      "Bewaar config/config.lua en eigen teksten in locales/.",
+      "Vervang de volledige map en herstart ts_microfoon. Geplaatste microfoons, speakers en koppelingen blijven bewaard zolang de mapnaam gelijk blijft."
+    ],
+    "verify": [
+      "Controleer in de console de regel ts_microfoon 1.0.0 gestart, met je voicesysteem erachter.",
+      "Praat in een vaste microfoon: een tweede speler hoort je bij de speakers. Je hoort je eigen stem niet.",
+      "Koppel de draadloze microfoon met het oogje aan een speaker en gebruik het item.",
+      "Zet een draagbare speaker neer: een andere speler kan hem niet oppakken. Machtig die speler via Speaker bedienen en controleer dat bedienen wel werkt.",
+      "Speel een YouTube-link af op een speaker en luister met een tweede speler mee."
+    ],
+    "warnings": [
+      "Muziek op vaste speakers werkt pas nadat je per speaker het bedrijf instelt dat eigenaar is.",
+      "YouTube kan advertenties tonen, en video's die de maker buiten YouTube blokkeert, werken niet.",
+      "Verwijdert een beheerder een draagbare speaker via /tsconfig, dan krijgt de eigenaar het item niet terug."
+    ],
+    "preserve": [
+      "config/config.lua",
+      "locales/ bij eigen vertalingen"
     ]
   }
 }

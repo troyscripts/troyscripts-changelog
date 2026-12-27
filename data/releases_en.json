@@ -400,5 +400,11 @@
   },
   "tgc_bot@4.1.1": {
     "summary": "Fix the spelling of your own message: right-click it and choose Apps > Fix spelling. Only you see the suggestion, with Confirm and Cancel. After confirming, the bot reposts your message at the bottom of the channel with your name and avatar; you can no longer edit or delete it yourself. The check runs inside the bot with a Dutch and an English dictionary, without AI or an external service. When in doubt a word stays as is. It does not work in tickets, for messages with a thread, sticker or poll, or with more than 8 MB of attachments. Run npm ci and npm run deploy after updating. The bot needs Manage Webhooks, Manage Messages and Read Message History."
+  },
+  "ts_bridge@1.8.2": {
+    "summary": "Locations in /tsconfig can now offer several ways of placing: a ped, a prop on the ground, a prop on the wall or an existing object picked with a laser. New: settings per location (such as jobs with a minimum grade), and an audit webhook 'props' that sends every placed prop to Discord with a photo. New server exports for scripts: GetJobs and RegisterUsableItem. Config schema 0.5.2 → 0.5.3: set Version = '0.5.3' and add props = '' to TSBridgeAuditConfig.Webhooks in config/webhook_config.lua. Existing locations, exports and settings keep working."
+  },
+  "ts_microfoon@1.0.0": {
+    "summary": "New: fixed and wireless microphones with visible speakers your voice really comes from, fully configurable through /tsconfig of ts_bridge 1.8.2. Place microphones and speakers as props or pick existing objects with a laser, with a job and grade per microphone. The wireless microphone item links to up to 4 speakers. The portable speaker is an item players place themselves: only the owner can pick it up, and they can authorise others or their company to control it. YouTube music per speaker through its own screen. Both items are sold through your own shop script. Audio through pma-voice (volume and direction), YaCA (speaker positions) or SaltyChat (larger voice range only). Dutch and English."
   }
 }

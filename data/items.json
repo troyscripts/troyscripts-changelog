@@ -25,5 +25,13 @@
       "kentekenbewijs"
     ],
     "code": "['kentekenbewijs'] = {\n    label = 'Kentekenbewijs', weight = 0, stack = false, close = true, consume = 0,\n    description = 'Gebruik om het kentekenbewijs te bekijken of te tonen.',\n    client = { export = 'ts_nlplates.useRegistration', image = 'kentekenbewijs.png' },\n},"
+  },
+  "ts_microfoon": {
+    "source": "install/items/items.md",
+    "items": [
+      "draadloze_microfoon",
+      "draagbare_speaker"
+    ],
+    "code": "-- Voeg deze entries BINNEN de bestaande return { ... } van ox_inventory/data/items.lua toe.\n['draadloze_microfoon'] = {\n    label = 'Draadloze microfoon', weight = 300, stack = false, close = true,\n    description = 'Koppel hem met het oogje aan maximaal 4 speakers.'\n},\n['draagbare_speaker'] = {\n    label = 'Draagbare speaker', weight = 5000, stack = true, close = true,\n    description = 'Zet hem neer en koppel er een draadloze microfoon aan.'\n},"
   }
 }

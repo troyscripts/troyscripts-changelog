@@ -118,5 +118,13 @@
     "category": "Overige scripts",
     "initialVersion": "0.1.0",
     "description": "Gratis, open-source tablet (GPL-3.0), gebaseerd op Sky Phone van Sky-Systems. Werkt op ESX, QBCore en Qbox."
+  },
+  {
+    "id": "ts_microfoon",
+    "name": "Microfoon",
+    "icon": "🎤",
+    "category": "Basis scripts",
+    "initialVersion": "1.0.0",
+    "description": "Vaste en draadloze microfoons met zichtbare speakers, een draagbare speaker en YouTube-muziek. Volledig in te stellen via /tsconfig."
   }
 ]

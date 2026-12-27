@@ -415,6 +415,10 @@
           {
             "key": "TSBridgeAuditConfig.Webhooks.licenses",
             "text": "License granted or removed (ox_core only)."
+          },
+          {
+            "key": "TSBridgeAuditConfig.Webhooks.props",
+            "text": "Prop placed, moved or picked through /tsconfig, with a photo. Empty = text log through config."
           }
         ],
         "example": "TSBridgeServer.Webhooks = {\n    ts_hostage = {\n        start = 'https://discord.com/api/webhooks/ID/TOKEN',\n        actions = 'https://discord.com/api/webhooks/ID/TOKEN'\n    }\n}"
@@ -2917,6 +2921,137 @@
           ]
         }
       ]
+    },
+    "ts_microfoon": {
+      "intro": "Everything can be configured through /tsconfig → Microphones; config.lua is the starting point. Place microphones and speakers under Locations.",
+      "files": [
+        {
+          "path": "config/config.lua",
+          "side": "gedeeld",
+          "text": "All settings."
+        },
+        {
+          "path": "config/schema.json",
+          "side": "gedeeld",
+          "text": "Describes the settings for the in-game configurator. Do not edit."
+        }
+      ],
+      "groups": [
+        {
+          "title": "General",
+          "options": [
+            {
+              "key": "Config.IngameConfig",
+              "default": "true",
+              "text": "true = configure everything through /tsconfig of ts_bridge; config.lua values are imported once on first start. false = config.lua only."
+            },
+            {
+              "key": "Config.Locale",
+              "default": "'nl'",
+              "text": "Language: 'nl' or 'en'. Texts are in locales/."
+            },
+            {
+              "key": "Config.AdminGroups",
+              "default": "{ admin = true, superadmin = true, god = true }",
+              "text": "Groups allowed to place, next to the ACE permissions."
+            },
+            {
+              "key": "Config.UpdateCheck.Enabled",
+              "default": "true",
+              "text": "Version check through ts_bridge."
+            }
+          ]
+        },
+        {
+          "title": "Sound and fixed microphone",
+          "options": [
+            {
+              "key": "Config.VoiceProvider",
+              "default": "'auto'",
+              "text": "'auto', 'pma-voice', 'yaca-voice' or 'saltychat'."
+            },
+            {
+              "key": "Config.Volume",
+              "default": "1.0",
+              "text": "0.1 to 1.0: volume close to a speaker (pma-voice only)."
+            },
+            {
+              "key": "Config.SpeakerEffect",
+              "default": "true",
+              "text": "Loudspeaker sound over the voice (pma-voice with voice_useNativeAudio only)."
+            },
+            {
+              "key": "Config.MicDistance",
+              "default": "2.0",
+              "text": "Metres; further away the fixed microphone switches off."
+            },
+            {
+              "key": "Config.ChannelDistance",
+              "default": "100.0",
+              "text": "Metres; speakers on the same channel within this distance of the microphone take part."
+            }
+          ]
+        },
+        {
+          "title": "Wireless, portable and music",
+          "options": [
+            {
+              "key": "Config.Wireless.Item",
+              "default": "'draadloze_microfoon'",
+              "text": "Item name of the wireless microphone."
+            },
+            {
+              "key": "Config.Wireless.Range / MaxSpeakers",
+              "default": "100.0 / 4",
+              "text": "Metres between player and linked speaker, and the maximum number of linked speakers (1 to 4)."
+            },
+            {
+              "key": "Config.Portable.Item",
+              "default": "'draagbare_speaker'",
+              "text": "Item name of the portable speaker."
+            },
+            {
+              "key": "Config.Portable.Range / MaxPerPlayer",
+              "default": "25.0 / 4",
+              "text": "Sound range in metres, and the maximum number of placed speakers per character (1 to 10)."
+            },
+            {
+              "key": "Config.Music.Enabled",
+              "default": "true",
+              "text": "YouTube music on speakers on or off."
+            }
+          ]
+        },
+        {
+          "title": "Props",
+          "options": [
+            {
+              "key": "Config.Models.Mic / SpeakerStand / SpeakerWall",
+              "default": "'v_club_roc_micstd' / 'sf_prop_sf_speaker_stand_01a' / 'sf_prop_sf_speaker_wall_01a'",
+              "text": "Props for newly placed microphones and speakers. The sf_ speakers require game build 2545 or higher."
+            }
+          ]
+        }
+      ],
+      "webhooks": {
+        "intro": "Photo to Discord when a player places a portable speaker. The URL goes in ts_bridge/config/webhook_config.lua, inside TSBridgeServer.Webhooks. Props placed by an admin through /tsconfig go to the bridge audit webhook props.",
+        "routes": [
+          {
+            "key": "ts_microfoon.speaker_placed",
+            "text": "URL for: portable speaker placed. Empty = off."
+          }
+        ],
+        "example": "ts_microfoon = { speaker_placed = '' },"
+      },
+      "aces": {
+        "intro": "Placing is allowed with a group from Config.AdminGroups or one of these ACE permissions.",
+        "lines": [
+          {
+            "line": "add_ace group.admin ts_microfoon.admin allow",
+            "text": "Place and configure microphones and speakers."
+          }
+        ]
+      }
     }
   }
 }

@@ -1,5 +1,98 @@
 [
   {
+    "script": "ts_microfoon",
+    "version": "1.0.0",
+    "date": "2026-12-27",
+    "status": "published",
+    "highlights": [
+      "Vaste en draadloze microfoons met zichtbare speakers waar je stem echt uit komt.",
+      "Draagbare speaker als item, met YouTube-muziek en een eigen scherm."
+    ],
+    "changes": [
+      "Vaste microfoons als prop of als bestaand object (laser), met kanaal en baan/rang per microfoon.",
+      "Zichtbare speakers op de grond, aan de muur of als bestaand object, met eigen bereik en baan/rang voor koppelen.",
+      "Draadloze microfoon als item: met het oogje te koppelen aan maximaal 4 speakers. Tijdens het praten gaat hij naar de mond, zichtbaar voor iedereen.",
+      "Draagbare speaker als item: zelf neerzetten, draadloos koppelen en weer oppakken. Alleen de eigenaar kan hem oppakken; hij kan anderen of zijn bedrijf toestaan hem te bedienen.",
+      "YouTube-muziek per speaker via het oogje en een eigen scherm, voor de eigenaar, wie hij machtigt en het bedrijf dat eigenaar is.",
+      "Beide items verkoop je via je eigen winkelscript.",
+      "Geluid via pma-voice (volume en richting vanaf de speakers), YaCA (speakerposities) en SaltyChat (alleen groter stembereik).",
+      "Volledig in te stellen via /tsconfig van ts_bridge 1.8.2. Nederlands en Engels."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "version.json",
+      "config/config.lua",
+      "config/schema.json",
+      "client/",
+      "server/",
+      "shared/",
+      "html/",
+      "locales/",
+      "install/items/items.md",
+      "install/images/",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/INSTALLATIE.md"
+    ],
+    "instructions": [
+      "Werk eerst ts_bridge bij naar 1.8.2.",
+      "Download ts_microfoon via https://portal.cfx.re/assets/granted-assets en plaats de volledige map. De mapnaam moet ts_microfoon blijven.",
+      "Voeg de items draadloze_microfoon en draagbare_speaker toe aan je inventory (install/items/items.md), kopieer de afbeeldingen uit install/images en zet de items in je eigen winkelscript.",
+      "Start ox_lib, je voicesysteem, ox_target en ts_bridge vóór ts_microfoon.",
+      "Plaats microfoons en speakers via /tsconfig → Microfoons → Locaties."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_microfoon v1.0.0; getest op de testserver."
+  },
+  {
+    "script": "ts_bridge",
+    "version": "1.8.2",
+    "date": "2026-12-27",
+    "status": "published",
+    "highlights": [
+      "Props plaatsen via /tsconfig: op de grond, aan de muur of een bestaand object aanwijzen met een laser.",
+      "Elke geplaatste prop met foto naar Discord."
+    ],
+    "changes": [
+      "Locaties in /tsconfig kunnen meerdere manieren van plaatsen aanbieden: een ped, een prop op de grond (hoogte met pijl omhoog/omlaag), een prop aan de muur of een bestaand object aanwijzen met een laser.",
+      "Nieuw: instellingen per locatie met de knop Instellen, zoals banen met per baan een minimale rang.",
+      "Nieuw: auditwebhook props. Elke prop die via /tsconfig wordt geplaatst, verplaatst of aangewezen gaat met foto naar Discord. Is props leeg, dan blijft de tekstlog via config werken.",
+      "Nieuw voor scripts: de serverexports GetJobs (alle banen en rangen) en RegisterUsableItem (item bruikbaar maken op ESX, QBCore, Qbox en ox_core).",
+      "Gaat er tijdens het plaatsen iets mis, dan ruimt de bridge het voorbeeld op en toont het menu een foutmelding.",
+      "Configschema 0.5.2 → 0.5.3: nieuwe webhookcategorie props. Bestaande locaties, exports, events en configwaarden blijven werken."
+    ],
+    "files": [
+      "client/core/placement.lua",
+      "client/core/configurator.lua",
+      "client/core/screenshots.lua",
+      "server/services/configurator.lua",
+      "server/services/webhooks.lua",
+      "server/services/updates.lua",
+      "server/core/framework.lua",
+      "server/core/inventory.lua",
+      "config/config.lua",
+      "config/webhook_config.lua",
+      "shared/config_version.lua",
+      "shared_status.lua",
+      "locales/",
+      "web/config.js",
+      "web/config.css",
+      "fxmanifest.lua",
+      "version.json",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/INGAME-CONFIG.md",
+      "docs/INSTALLATIE.md"
+    ],
+    "instructions": [
+      "Maak een back-up van config/config.lua en config/webhook_config.lua.",
+      "Download de officiële update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map (verwijder ook een oude .fxap).",
+      "Zet in config/config.lua Version = '0.5.3'; er zijn daar geen nieuwe velden.",
+      "Voeg in config/webhook_config.lua, binnen TSBridgeAuditConfig.Webhooks, toe: props = ''. Vul een Discord-webhook in voor een log met foto; leeg = tekstlog.",
+      "Herstart ts_bridge vóór de overige TroyScripts en voer ts_bridge_check uit."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_bridge v1.8.2; getest op de testserver."
+  },
+  {
     "script": "tgc_bot",
     "version": "4.1.1",
     "date": "2026-12-27",

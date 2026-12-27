@@ -59,6 +59,10 @@
     "ts_tablet": [
       "TS Tablet",
       "Free, open-source tablet (GPL-3.0), based on Sky Phone by Sky-Systems. Works on ESX, QBCore and Qbox."
+    ],
+    "ts_microfoon": [
+      "Microphone",
+      "Fixed and wireless microphones with visible speakers, a portable speaker and YouTube music. Fully configurable through /tsconfig."
     ]
   },
   "categories": {
@@ -109,7 +113,8 @@
         "From 1.6.0: set Version = '0.4.0', copy Doors and Fuel after DeadStateKeys and OxResource into TSBridgeConfig.Server. Optional: audit webhooks doors, jobs and licenses in config/webhook_config.lua.",
         "From 1.7.0: set Version = '0.5.0' and add DutySource = 'framework' to TSBridgeConfig.Server. Only set 'apex_bossmenu' if you use the clock-in hours of Apex Boss Menu.",
         "From 1.8.0: set Version = '0.5.1'; there are no new fields. Optional: Vehicles.Keys = 'auto' (or 'jc', 'qs', 'wasabi', 'qbx', 'qb', 'renewed') and Server.DutySource = 'jc_multi_job'; see docs/JOTADEV.md.",
-        "From 1.8.1: set Version = '0.5.2' and add Dispatch = 'bridge' to TSBridgeConfig.Server (below DutySource). Optional with Sky Jobs Base: set DutySource, SocietyResource and Dispatch to 'sky_jobs_base'; see docs/SKY-MECHANIC.md."
+        "From 1.8.1: set Version = '0.5.2' and add Dispatch = 'bridge' to TSBridgeConfig.Server (below DutySource). Optional with Sky Jobs Base: set DutySource, SocietyResource and Dispatch to 'sky_jobs_base'; see docs/SKY-MECHANIC.md.",
+        "From 1.8.2: set Version = '0.5.3' in config/config.lua and add props = '' to TSBridgeAuditConfig.Webhooks in config/webhook_config.lua. Optional: fill in a webhook there for a log with a photo of every placed prop."
       ],
       "verify": [
         "Run ts_bridge_check in the server console.",
@@ -819,6 +824,53 @@
       "preserve": [
         "config/config.lua",
         "the ts_tablet_* tables in the database"
+      ]
+    },
+    "ts_microfoon": {
+      "type": "fivem",
+      "summary": "Fixed and wireless microphones with visible speakers, portable speakers and YouTube music.",
+      "providers": [
+        "ox_lib",
+        "ox_target"
+      ],
+      "needs": [
+        "ts_bridge"
+      ],
+      "onesync": true,
+      "requirements": [
+        "ts_bridge 1.8.2 or newer, ox_lib, ox_target and OneSync.",
+        "A voice system: pma-voice (recommended), YaCA or SaltyChat. With SaltyChat only the voice range of the speaker grows; the sound does not come from the speakers.",
+        "ox_inventory or qb-inventory (also ps- and lj-inventory) for the items. The default ESX inventory is not supported.",
+        "The default speakers require game build 2545 or higher. On a lower build, choose other props in /tsconfig, for example prop_speaker_06."
+      ],
+      "install": [
+        "Install the full ts_microfoon folder. Do not rename it.",
+        "Add draadloze_microfoon and draagbare_speaker to your inventory (install/items/items.md) and copy the images from install/images.",
+        "Add both items to your own shop script; the script has no built-in shop.",
+        "Start ox_lib, your voice system, ox_target and ts_bridge before ts_microfoon.",
+        "For direction and speaker sound with pma-voice, set in server.cfg: setr voice_useNativeAudio true.",
+        "Place microphones and speakers through /tsconfig → Microphones → Locations. A microphone and speakers with the same channel belong together.",
+        "Optional, photo to Discord when a portable speaker is placed: in ts_bridge/config/webhook_config.lua, inside TSBridgeServer.Webhooks, add ts_microfoon = { speaker_placed = '' } and fill in your webhook."
+      ],
+      "update": [
+        "Keep config/config.lua and your own texts in locales/.",
+        "Replace the full folder and restart ts_microfoon. Placed microphones, speakers and links are kept as long as the folder name stays the same."
+      ],
+      "verify": [
+        "Check the console for ts_microfoon 1.0.0 gestart, followed by your voice system.",
+        "Talk into a fixed microphone: a second player hears you near the speakers. You do not hear your own voice.",
+        "Link the wireless microphone to a speaker with the target eye and use the item.",
+        "Place a portable speaker: another player cannot pick it up. Authorise that player through Control speaker and check that they can control it.",
+        "Play a YouTube link on a speaker and listen along with a second player."
+      ],
+      "warnings": [
+        "Music on fixed speakers only works after you set the owning company for each speaker.",
+        "YouTube may show ads, and videos whose owner blocks playback outside YouTube do not work.",
+        "If an admin deletes a portable speaker through /tsconfig, the owner does not get the item back."
+      ],
+      "preserve": [
+        "config/config.lua",
+        "locales/ if you customised texts"
       ]
     }
   }

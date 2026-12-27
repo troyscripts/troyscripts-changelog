@@ -415,6 +415,10 @@
           {
             "key": "TSBridgeAuditConfig.Webhooks.licenses",
             "text": "Licentie gegeven of afgenomen (alleen ox_core)."
+          },
+          {
+            "key": "TSBridgeAuditConfig.Webhooks.props",
+            "text": "Prop via /tsconfig geplaatst, verplaatst of aangewezen, met foto. Leeg = tekstlog via config."
           }
         ],
         "example": "TSBridgeServer.Webhooks = {\n    ts_hostage = {\n        start = 'https://discord.com/api/webhooks/ID/TOKEN',\n        actions = 'https://discord.com/api/webhooks/ID/TOKEN'\n    }\n}"
@@ -2917,6 +2921,137 @@
           ]
         }
       ]
+    },
+    "ts_microfoon": {
+      "intro": "Alles is in te stellen via /tsconfig → Microfoons; config.lua is de beginstand. Microfoons en speakers plaats je bij Locaties.",
+      "files": [
+        {
+          "path": "config/config.lua",
+          "side": "gedeeld",
+          "text": "Alle instellingen."
+        },
+        {
+          "path": "config/schema.json",
+          "side": "gedeeld",
+          "text": "Beschrijft de instellingen voor de ingame configurator. Niet aanpassen."
+        }
+      ],
+      "groups": [
+        {
+          "title": "Algemeen",
+          "options": [
+            {
+              "key": "Config.IngameConfig",
+              "default": "true",
+              "text": "true = alles instellen via /tsconfig van ts_bridge; bij de eerste start worden de waarden uit config.lua eenmalig overgenomen. false = alleen config.lua."
+            },
+            {
+              "key": "Config.Locale",
+              "default": "'nl'",
+              "text": "Taal: 'nl' of 'en'. Teksten staan in locales/."
+            },
+            {
+              "key": "Config.AdminGroups",
+              "default": "{ admin = true, superadmin = true, god = true }",
+              "text": "Groepen die mogen plaatsen, naast de ACE-rechten."
+            },
+            {
+              "key": "Config.UpdateCheck.Enabled",
+              "default": "true",
+              "text": "Versiecontrole via ts_bridge."
+            }
+          ]
+        },
+        {
+          "title": "Geluid en vaste microfoon",
+          "options": [
+            {
+              "key": "Config.VoiceProvider",
+              "default": "'auto'",
+              "text": "'auto', 'pma-voice', 'yaca-voice' of 'saltychat'."
+            },
+            {
+              "key": "Config.Volume",
+              "default": "1.0",
+              "text": "0.1 t/m 1.0: volume vlak bij een speaker (alleen pma-voice)."
+            },
+            {
+              "key": "Config.SpeakerEffect",
+              "default": "true",
+              "text": "Luidsprekerklank over de stem (alleen pma-voice met voice_useNativeAudio)."
+            },
+            {
+              "key": "Config.MicDistance",
+              "default": "2.0",
+              "text": "Meter; verder weg gaat de vaste microfoon vanzelf uit."
+            },
+            {
+              "key": "Config.ChannelDistance",
+              "default": "100.0",
+              "text": "Meter; speakers op hetzelfde kanaal binnen deze afstand van de microfoon doen mee."
+            }
+          ]
+        },
+        {
+          "title": "Draadloos, draagbaar en muziek",
+          "options": [
+            {
+              "key": "Config.Wireless.Item",
+              "default": "'draadloze_microfoon'",
+              "text": "Itemnaam van de draadloze microfoon."
+            },
+            {
+              "key": "Config.Wireless.Range / MaxSpeakers",
+              "default": "100.0 / 4",
+              "text": "Meter tussen speler en gekoppelde speaker, en het maximum aantal gekoppelde speakers (1 t/m 4)."
+            },
+            {
+              "key": "Config.Portable.Item",
+              "default": "'draagbare_speaker'",
+              "text": "Itemnaam van de draagbare speaker."
+            },
+            {
+              "key": "Config.Portable.Range / MaxPerPlayer",
+              "default": "25.0 / 4",
+              "text": "Bereik van het geluid in meters, en het maximum aantal neergezette speakers per personage (1 t/m 10)."
+            },
+            {
+              "key": "Config.Music.Enabled",
+              "default": "true",
+              "text": "YouTube-muziek op speakers aan of uit."
+            }
+          ]
+        },
+        {
+          "title": "Props",
+          "options": [
+            {
+              "key": "Config.Models.Mic / SpeakerStand / SpeakerWall",
+              "default": "'v_club_roc_micstd' / 'sf_prop_sf_speaker_stand_01a' / 'sf_prop_sf_speaker_wall_01a'",
+              "text": "Props voor nieuw geplaatste microfoons en speakers. De sf_-speakers vereisen gamebuild 2545 of hoger."
+            }
+          ]
+        }
+      ],
+      "webhooks": {
+        "intro": "Foto naar Discord als een speler een draagbare speaker neerzet. De URL staat in ts_bridge/config/webhook_config.lua, binnen TSBridgeServer.Webhooks. Props die een beheerder via /tsconfig plaatst, gaan naar de bridge-auditwebhook props.",
+        "routes": [
+          {
+            "key": "ts_microfoon.speaker_placed",
+            "text": "URL voor: draagbare speaker neergezet. Leeg = uit."
+          }
+        ],
+        "example": "ts_microfoon = { speaker_placed = '' },"
+      },
+      "aces": {
+        "intro": "Plaatsen mag met een groep uit Config.AdminGroups of met een van deze ACE-rechten.",
+        "lines": [
+          {
+            "line": "add_ace group.admin ts_microfoon.admin allow",
+            "text": "Microfoons en speakers plaatsen en instellen."
+          }
+        ]
+      }
     }
   }
 }
