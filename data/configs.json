@@ -1137,8 +1137,8 @@
             },
             {
               "key": "Config.Departments",
-              "default": "mechanic, taxi, sheriff, justice, fib",
-              "text": "Extra diensten. Per dienst: Label, Jobs, Item, rangen, Price en SocietyAccount. Geen NPC tot je /kaartpunt gebruikt."
+              "default": "mechanic, taxi, sheriff, justice, fib, mayor, doj, lawyer",
+              "text": "Extra diensten. Per dienst: Enabled (aan/uit), Label, Jobs, Item, ForgedItem (vervalst item, optioneel), rangen, Price, SocietyAccount en Ped. Vanaf 1.5.0 ook per dienst instelbaar in /tsconfig. Geen NPC tot je het loket plaatst."
             }
           ]
         },

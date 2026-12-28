@@ -365,7 +365,8 @@
         "Copy missing item definitions from install/items/ox_inventory_item.txt into the existing return { ... } of ox_inventory/data/items.lua.",
         "Copy the corresponding icons from install/images/ into ox_inventory/web/images/.",
         "Configure departments, payments, issue locations and optional 0r_idcard support; create service counters using /kaartpunt.",
-        "Fire department: use install/esx/ (ESX) or install/qb/ (QBCore and Qbox), see install/README.md."
+        "Fire department: use install/esx/ (ESX) or install/qb/ (QBCore and Qbox), see install/README.md.",
+        "Municipality, court and law firm on ESX with esx_addonaccount: run install/esx/sql/gemeente_justitie_societies.sql once with the server stopped. The jobs mayor, doj and lawyer must already exist."
       ],
       "update": [
         "Back up config/config.lua, config/server.lua and all private webhook URLs.",
@@ -373,18 +374,21 @@
         "Merge newly required Config.Departments and other fields. Do not change only Config.Version.",
         "Preserve stored keycard locations and records; start ox_inventory and ts_bridge before ts_keycard.",
         "From 1.3.7: use ts_bridge 1.3.0 or newer, add Config.IngameConfig = true and set Config.Version = '1.2.2'. Your config.lua values are imported once on first start.",
-        "From 1.4.0: ts_bridge 1.4.0 first. No SQL needed for an existing installation; install/sql/ is now install/esx/sql/."
+        "From 1.4.0: ts_bridge 1.4.0 first. No SQL needed for an existing installation; install/sql/ is now install/esx/sql/.",
+        "From 1.5.0: add mayor, doj and lawyer and the ForgedItem fields and set Config.Version = '1.2.3'. Add the five new items and seven images and replace the mechanic and taxi items. If you already use /tsconfig, set your own department values there once more."
       ],
       "verify": [
         "Issue a card for each installed job and verify pricing and society payments.",
         "Test forged cards, door permissions, stolen cards and the revocation cooldown.",
         "If 0r_idcard is used, test staff ID issuing both with and without that integration.",
         "Open /tsconfig → Keycards and check the settings. With ts_bridge 1.3.1: place an issuance point with the mouse in the Locations tab.",
-        "Set Config.Locale to en and open the ambulance or fire desk: all texts are in English."
+        "Set Config.Locale to en and open the ambulance or fire desk: all texts are in English.",
+        "Turn a department off in /tsconfig and check that the desk, card issuing and door access stop."
       ],
       "warnings": [
         "Combine item definitions with your existing ox_inventory items; never add duplicates.",
-        "When integrated with 0r_idcard, the separate staff ID NPC may need disabling in that resource's configuration."
+        "When integrated with 0r_idcard, the separate staff ID NPC may need disabling in that resource's configuration.",
+        "A forged card only opens a vlr_doorlock door if the forged item is in that door's item access list."
       ],
       "preserve": [
         "config/config.lua",
@@ -405,7 +409,12 @@
         "taxi_sleutelkaart",
         "sheriff_sleutelkaart",
         "justitie_sleutelkaart",
-        "fib_sleutelkaart"
+        "fib_sleutelkaart",
+        "gemeente_sleutelkaart",
+        "gerechtshof_sleutelkaart",
+        "advocatuur_sleutelkaart",
+        "vervalste_monteurkaart",
+        "vervalste_taxikaart"
       ]
     },
     "ts_hostage": {

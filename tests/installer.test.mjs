@@ -12,7 +12,7 @@ test('ts_bridge is afhankelijkheid bij bridge-scripts',()=>{
 });
 test('Discord-bot is geen FiveM-resource',()=>assert.equal(manuals.tgc_bot.type,'bot'));
 test('Keycarditems en kentekenbewijs uit bronmateriaal aanwezig',()=>{
- assert.equal(items.ts_keycard.items.length,14);
+ assert.equal(items.ts_keycard.items.length,19);
  assert.ok(items.ts_keycard.code.includes('politie_sleutelkaart'));
  assert.ok(items.ts_nlplates.code.includes('kentekenbewijs'));
 });

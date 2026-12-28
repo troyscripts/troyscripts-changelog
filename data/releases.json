@@ -1,5 +1,66 @@
 [
   {
+    "script": "ts_keycard",
+    "version": "1.5.0",
+    "date": "2026-12-28",
+    "status": "draft",
+    "highlights": [
+      "Eigen sleutelkaarten en loketten voor gemeente (mayor), gerechtshof (doj) en advocatuur (lawyer).",
+      "Monteur en taxi hebben een eigen kaartafbeelding en een vervalste kaart.",
+      "Elke afdeling uit Config.Departments is apart in te stellen en uit te zetten via /tsconfig."
+    ],
+    "changes": [
+      "Nieuwe afdelingen mayor, doj en lawyer in Config.Departments, elk met eigen loket, NPC, prijs, rangen, bedrijfsrekening en kaartafbeelding. Werkpassen van 0r_idcard zijn bij dezelfde loketten aan te vragen.",
+      "Nieuwe items vervalste_monteurkaart en vervalste_taxikaart, met dezelfde materialen, politiemelding en tien gebruiken als de bestaande vervalsingen. Per afdeling instelbaar met het optionele veld ForgedItem.",
+      "Elke afdeling uit Config.Departments heeft een eigen groep in /tsconfig: aan/uit, naam, jobs, item, vervalst item, rangen, prijs, bedrijfsrekening en NPC.",
+      "Nieuw veld Enabled per afdeling: uit betekent geen loket, kaartuitgifte of deurtoegang. Bestaande kaarten blijven bewaard.",
+      "De serverexport CanUseDoor werkt nu ook voor alle afdelingen uit Config.Departments. Politie, ambulance en brandweer werken ongewijzigd.",
+      "Nieuw SQL-bestand voor de drie bedrijfsrekeningen in esx_addonaccount.",
+      "Opgelost: de bridgecontrole vraagt nu echt om ts_bridge 1.4.0 (liet 1.1.2 toe) en de opstartmelding noemt geen oud versienummer meer.",
+      "Nederlandse en Engelse teksten nagelopen, 37 ongebruikte teksten verwijderd en de documentatie bijgewerkt.",
+      "Configversie 1.2.2 → 1.2.3. Bestaande items, exports, events en opgeslagen loketten blijven werken."
+    ],
+    "files": [
+      "README.md",
+      "client/departments.lua",
+      "config/config.lua",
+      "config/schema.json",
+      "docs/BRANDWEER-INSTALLATIE.md",
+      "docs/CHANGELOG.md",
+      "docs/INSTALLATIE.md",
+      "docs/SKY-MECHANIC.md",
+      "docs/STRUCTUUR.md",
+      "docs/TAAL.md",
+      "fxmanifest.lua",
+      "install/README.md",
+      "install/esx/sql/gemeente_justitie_societies.sql",
+      "install/images/ (zeven nieuwe afbeeldingen)",
+      "install/items/ox_inventory_item.txt",
+      "locales/en.lua",
+      "locales/nl.lua",
+      "server/departments.lua",
+      "server/extra.lua",
+      "server/forged_usage.lua",
+      "shared/bridge_check.lua",
+      "shared/config_check.lua",
+      "tests/departments_spec.lua",
+      "tests/locales_spec.lua",
+      "tests/new_settings_spec.lua",
+      "version.txt"
+    ],
+    "instructions": [
+      "Gebruik ts_bridge 1.4.0 of nieuwer. Bewaar config/config.lua en config/server.lua.",
+      "Download de update via https://portal.cfx.re/assets/granted-assets en vervang de volledige map.",
+      "Neem in je eigen config/config.lua de blokken mayor, doj en lawyer over, voeg ForgedItem toe bij mechanic en taxi en zet Config.Version = '1.2.3'.",
+      "Voeg de vijf nieuwe items toe aan ox_inventory/data/items.lua en vervang de bestaande items monteur_sleutelkaart en taxi_sleutelkaart.",
+      "Kopieer de zeven nieuwe afbeeldingen uit install/images/ naar ox_inventory/web/images/.",
+      "ESX met esx_addonaccount: voer install/esx/sql/gemeente_justitie_societies.sql één keer uit met de server uit. Andere banken gebruiken de jobrekening mayor, doj en lawyer.",
+      "Let op: gebruikte je /tsconfig al, dan starten de afdelingen daar met de standaardwaarden. Stel eigen prijzen, rangen, jobs, items en rekeningen één keer opnieuw in.",
+      "Herstart de server en plaats de nieuwe loketten met /kaartpunt of via /tsconfig → Sleutelkaarten → Locaties."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_keycard v1.5.0; goedgekeurd na test op de testserver op 28 december 2026."
+  },
+  {
     "script": "ts_microfoon",
     "version": "1.0.0",
     "date": "2026-12-27",
