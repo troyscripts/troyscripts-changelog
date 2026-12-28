@@ -1,4 +1,7 @@
 {
+  "tgc_bot@4.1.2": {
+    "summary": "Automatically remove live announcements for every Twitch streamer after the stream, even when the streamer is not a member of your Discord. Enable the cleanup option (opruimen) in /notify toevoegen without selecting a member, or use /notify live id:<number> aan:False opruimen:True for an existing streamer; no live role is given. With the live role off and cleanup on, the announcement now stays until the stream ends instead of being removed right away. Setting only the cleanup option no longer turns on a disabled live role, and for a streamer without earlier live settings cleanup is only on by default when the live role is turned on. /help and the guides use the new Discord invite. Note: enabling cleanup also deletes the bot's stored announcements of that streamer's past streams. Run npm run deploy after updating; npm ci is not needed when 4.1.1 is already running."
+  },
   "tgc_bot@4.1.0": {
     "summary": "Choose which roles may use /say with the new Say.AllowedRoles setting, configurable per server through /config instellen. It is empty by default, so only Admin and higher have access, as before. Members with such a role can only edit their own messages with /say-bewerken, and can only ping @everyone, @here and non-mentionable roles if they may do so themselves in that channel. Nothing changes for Admin and higher. npm ci and npm run deploy are not needed."
   },

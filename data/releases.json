@@ -1,5 +1,28 @@
 [
   {
+    "script": "tgc_bot",
+    "version": "4.1.2",
+    "date": "2026-12-28",
+    "status": "published",
+    "highlights": [
+      "Livemeldingen van alle Twitch-streamers automatisch opruimen na de stream, ook als de streamer geen lid van je Discord is."
+    ],
+    "changes": [
+      "Zet opruimen aan bij /notify toevoegen zonder een Discord-lid te kiezen, of voor een bestaande streamer met /notify live id:<nummer> aan:False opruimen:True. Er wordt dan geen live-rol gegeven.",
+      "Staat de live-rol uit en opruimen aan, dan blijft de melding staan tot de stream stopt. Voorheen werd die direct verwijderd.",
+      "Alleen opruimen meegeven bij /notify toevoegen zet een uitgeschakelde live-rol niet meer aan. Bij een streamer zonder eerdere live-instelling staat opruimen alleen standaard aan als de live-rol aan gaat.",
+      "/notify lijst toont bij deze streamers Live-rol: Uit • Opruimen: Ja.",
+      "/help en de handleidingen gebruiken de nieuwe Discord-uitnodiging."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up en vervang de bestanden (bewaar .env, database en eigen configuratie).",
+      "Voer npm run deploy uit en start de bot. npm ci is niet nodig als 4.1.1 al draait.",
+      "Let op: zodra je opruimen aanzet, verwijdert de bot ook zijn eerder opgeslagen livemeldingen van die streamer waarvan de stream al voorbij is."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.1.2; getest op de testserver."
+  },
+  {
     "script": "ts_keycard",
     "version": "1.5.0",
     "date": "2026-12-28",
