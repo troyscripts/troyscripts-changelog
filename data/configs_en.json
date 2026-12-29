@@ -2988,7 +2988,7 @@
             {
               "key": "Config.ChannelDistance",
               "default": "100.0",
-              "text": "Metres; speakers on the same channel within this distance of the microphone take part."
+              "text": "Metres; speakers on the same channel within this distance take part with the microphone or the music."
             }
           ]
         },

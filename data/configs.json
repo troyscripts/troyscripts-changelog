@@ -2988,7 +2988,7 @@
             {
               "key": "Config.ChannelDistance",
               "default": "100.0",
-              "text": "Meter; speakers op hetzelfde kanaal binnen deze afstand van de microfoon doen mee."
+              "text": "Meter; speakers op hetzelfde kanaal binnen deze afstand doen mee met de microfoon of de muziek."
             }
           ]
         },
