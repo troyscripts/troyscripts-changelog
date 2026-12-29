@@ -1,4 +1,7 @@
 {
+  "ts_microfoon@1.0.1": {
+    "summary": "New: public speakers that everyone may play music on and link a wireless microphone to. Fixed speakers can be assigned to a player, who can control and share them and authorise others. Speakers on the same channel within ChannelDistance (100 metres by default) now play music together without echo; owners set the music channel of their speaker in the control screen. Microphones and speakers can be grouped under one heading in /tsconfig. Check the channel of existing fixed speakers after updating: the default is 1, and 0 keeps a speaker separate."
+  },
   "tgc_bot@4.1.2": {
     "summary": "Automatically remove live announcements for every Twitch streamer after the stream, even when the streamer is not a member of your Discord. Enable the cleanup option (opruimen) in /notify toevoegen without selecting a member, or use /notify live id:<number> aan:False opruimen:True for an existing streamer; no live role is given. With the live role off and cleanup on, the announcement now stays until the stream ends instead of being removed right away. Setting only the cleanup option no longer turns on a disabled live role, and for a streamer without earlier live settings cleanup is only on by default when the live role is turned on. /help and the guides use the new Discord invite. Note: enabling cleanup also deletes the bot's stored announcements of that streamer's past streams. Run npm run deploy after updating; npm ci is not needed when 4.1.1 is already running."
   },

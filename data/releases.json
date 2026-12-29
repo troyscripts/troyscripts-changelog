@@ -1,5 +1,44 @@
 [
   {
+    "script": "ts_microfoon",
+    "version": "1.0.1",
+    "date": "2026-12-30",
+    "status": "draft",
+    "highlights": [
+      "Openbare speakers waar iedereen muziek op kan draaien.",
+      "Speakers met hetzelfde kanaal spelen samen dezelfde muziek."
+    ],
+    "changes": [
+      "Openbare speakers: zet bij Instellen Openbaar aan en iedereen mag er muziek op draaien en zijn draadloze microfoon aan koppelen.",
+      "Vaste speaker op naam van een speler: kies de eigenaar uit de spelers die online zijn. Hij kan de speaker bedienen, delen en anderen machtigen.",
+      "Speakers met hetzelfde kanaal binnen ChannelDistance (standaard 100 meter) spelen samen muziek, zonder echo. Pauze, stoppen en volume gelden voor allemaal.",
+      "De eigenaar stelt het muziekkanaal van zijn speaker in via het bedieningsscherm.",
+      "Groepen in /tsconfig: microfoons en speakers met dezelfde groepsnaam staan samen onder één kopje."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "version.json",
+      "config/config.lua",
+      "config/schema.json",
+      "client/music.lua",
+      "server/main.lua",
+      "server/music.lua",
+      "server/places.lua",
+      "html/",
+      "locales/",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/INSTALLATIE.md"
+    ],
+    "instructions": [
+      "Download ts_microfoon via https://portal.cfx.re/assets/granted-assets.",
+      "Bewaar config/config.lua en eigen teksten in locales/, vervang de volledige map en herstart ts_microfoon. Geplaatste microfoons en speakers blijven bewaard. Er zijn geen nieuwe instellingen in config.lua.",
+      "Controleer het kanaal van je vaste speakers: speakers met hetzelfde kanaal spelen nu samen. Nieuwe vaste speakers staan standaard op kanaal 1; 0 houdt een speaker los.",
+      "Stel Openbaar, Eigenaar en Groep in via /tsconfig → Microfoons → Locaties → Instellen."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_microfoon v1.0.1; getest op de testserver."
+  },
+  {
     "script": "tgc_bot",
     "version": "4.1.2",
     "date": "2026-12-28",
