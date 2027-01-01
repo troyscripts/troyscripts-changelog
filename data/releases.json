@@ -3,7 +3,7 @@
     "script": "ts_microfoon",
     "version": "1.0.2",
     "date": "2027-01-01",
-    "status": "draft",
+    "status": "published",
     "highlights": [
       "Eigen afspeellijst met YouTube-nummers voor elke speler.",
       "Het volgende nummer uit de lijst start vanzelf."

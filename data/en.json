@@ -866,19 +866,23 @@
       "update": [
         "Keep config/config.lua and your own texts in locales/.",
         "Replace the full folder and restart ts_microfoon. Placed microphones, speakers and links are kept as long as the folder name stays the same.",
-        "From 1.0.0 to 1.0.1: check the channel of your fixed speakers. Speakers with the same channel now play together; 0 keeps a speaker separate."
+        "From 1.0.0 to 1.0.1: check the channel of your fixed speakers. Speakers with the same channel now play together; 0 keeps a speaker separate.",
+        "From 1.0.1 to 1.0.2: no new settings. If you use your own files in locales/, copy the new texts listed in docs/INSTALLATIE.md."
       ],
       "verify": [
-        "Check the console for ts_microfoon 1.0.1 gestart, followed by your voice system.",
+        "Check the console for ts_microfoon 1.0.2 gestart, followed by your voice system.",
         "Talk into a fixed microphone: a second player hears you near the speakers. You do not hear your own voice.",
         "Link the wireless microphone to a speaker with the target eye and use the item.",
         "Place a portable speaker: another player cannot pick it up. Authorise that player through Control speaker and check that they can control it.",
         "Play a YouTube link on a speaker and listen along with a second player.",
-        "Set two fixed speakers to Public with the same channel under Configure: a regular player can start music and both speakers play it."
+        "Set two fixed speakers to Public with the same channel under Configure: a regular player can start music and both speakers play it.",
+        "Paste a YouTube link in the music screen and choose Save. Save two songs this way and start the first one: the second follows automatically. After restarting FiveM your playlist is still there.",
+        "In /tsconfig → Microphones → Locations → Configure, pick an existing group or create a new one. A group is only for the overview; you link speakers with the channel."
       ],
       "warnings": [
         "Music on fixed speakers only works after you set Public, an owner or a company for each speaker.",
         "Anyone who may control one linked speaker can pause or stop the music on all linked speakers.",
+        "If you change your playlist while it is playing, the change applies the next time you start it. After the last song the music stops.",
         "YouTube may show ads, and videos whose owner blocks playback outside YouTube do not work.",
         "If an admin deletes a portable speaker through /tsconfig, the owner does not get the item back."
       ],

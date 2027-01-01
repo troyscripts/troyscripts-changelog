@@ -786,19 +786,23 @@
     "update": [
       "Bewaar config/config.lua en eigen teksten in locales/.",
       "Vervang de volledige map en herstart ts_microfoon. Geplaatste microfoons, speakers en koppelingen blijven bewaard zolang de mapnaam gelijk blijft.",
-      "Van 1.0.0 naar 1.0.1: controleer het kanaal van je vaste speakers. Speakers met hetzelfde kanaal spelen nu samen; 0 houdt een speaker los."
+      "Van 1.0.0 naar 1.0.1: controleer het kanaal van je vaste speakers. Speakers met hetzelfde kanaal spelen nu samen; 0 houdt een speaker los.",
+      "Van 1.0.1 naar 1.0.2: geen nieuwe instellingen. Gebruik je eigen bestanden in locales/, neem dan de nieuwe teksten uit docs/INSTALLATIE.md over."
     ],
     "verify": [
-      "Controleer in de console de regel ts_microfoon 1.0.1 gestart, met je voicesysteem erachter.",
+      "Controleer in de console de regel ts_microfoon 1.0.2 gestart, met je voicesysteem erachter.",
       "Praat in een vaste microfoon: een tweede speler hoort je bij de speakers. Je hoort je eigen stem niet.",
       "Koppel de draadloze microfoon met het oogje aan een speaker en gebruik het item.",
       "Zet een draagbare speaker neer: een andere speler kan hem niet oppakken. Machtig die speler via Speaker bedienen en controleer dat bedienen wel werkt.",
       "Speel een YouTube-link af op een speaker en luister met een tweede speler mee.",
-      "Zet twee vaste speakers bij Instellen op Openbaar met hetzelfde kanaal: een gewone speler kan muziek starten en beide speakers spelen mee."
+      "Zet twee vaste speakers bij Instellen op Openbaar met hetzelfde kanaal: een gewone speler kan muziek starten en beide speakers spelen mee.",
+      "Plak in het muziekscherm een YouTube-link en kies Opslaan. Bewaar zo twee nummers en start het eerste: het tweede volgt vanzelf. Na een herstart van FiveM staat je afspeellijst er nog.",
+      "Kies in /tsconfig → Microfoons → Locaties → Instellen een bestaande groep, of maak een nieuwe. Een groep is alleen voor het overzicht; speakers koppel je met het kanaal."
     ],
     "warnings": [
       "Muziek op vaste speakers werkt pas nadat je per speaker Openbaar, een eigenaar of een bedrijf instelt.",
       "Wie één gekoppelde speaker mag bedienen, kan de muziek op alle gekoppelde speakers pauzeren of stoppen.",
+      "Wijzig je je afspeellijst tijdens het afspelen, dan geldt dat pas als je opnieuw start. Na het laatste nummer stopt de muziek.",
       "YouTube kan advertenties tonen, en video's die de maker buiten YouTube blokkeert, werken niet.",
       "Verwijdert een beheerder een draagbare speaker via /tsconfig, dan krijgt de eigenaar het item niet terug."
     ],
