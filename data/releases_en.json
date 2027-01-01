@@ -1,4 +1,7 @@
 {
+  "ts_microfoon@1.0.2": {
+    "summary": "New: every player has their own playlist in the music screen. Save up to 100 YouTube songs and start them on any speaker you may control; the list is stored on the player's own PC and survives a restart. When a song from the playlist ends, the next one starts automatically, also on linked speakers, and a video that does not work is skipped. In /tsconfig you can now pick an existing group from a list or create a new one. The music screen scrolls when it does not fit. There are no new settings in config.lua; if you use your own files in locales/, copy the new texts listed in docs/INSTALLATIE.md."
+  },
   "ts_microfoon@1.0.1": {
     "summary": "New: public speakers that everyone may play music on and link a wireless microphone to. Fixed speakers can be assigned to a player, who can control and share them and authorise others. Speakers on the same channel within ChannelDistance (100 metres by default) now play music together without echo; owners set the music channel of their speaker in the control screen. Microphones and speakers can be grouped under one heading in /tsconfig. Check the channel of existing fixed speakers after updating: the default is 1, and 0 keeps a speaker separate."
   },

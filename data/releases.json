@@ -1,6 +1,41 @@
 [
   {
     "script": "ts_microfoon",
+    "version": "1.0.2",
+    "date": "2027-01-01",
+    "status": "draft",
+    "highlights": [
+      "Eigen afspeellijst met YouTube-nummers voor elke speler.",
+      "Het volgende nummer uit de lijst start vanzelf."
+    ],
+    "changes": [
+      "Eigen afspeellijst in het muziekscherm: bewaar tot 100 YouTube-nummers en start ze op elke speaker die je mag bedienen. De lijst staat op de pc van de speler zelf en blijft bewaard na een herstart.",
+      "Is een nummer uit de afspeellijst afgelopen, dan start het volgende vanzelf, ook op gekoppelde speakers. Een video die niet werkt, wordt overgeslagen.",
+      "Groepen in /tsconfig: kies bij Instellen een bestaande groep uit de lijst, of maak een nieuwe.",
+      "Het muziekscherm is te scrollen als het niet op het scherm past."
+    ],
+    "files": [
+      "fxmanifest.lua",
+      "version.json",
+      "config/config.lua",
+      "client/music.lua",
+      "server/music.lua",
+      "server/places.lua",
+      "html/",
+      "locales/",
+      "README.md",
+      "docs/CHANGELOG.md",
+      "docs/INSTALLATIE.md"
+    ],
+    "instructions": [
+      "Download ts_microfoon via https://portal.cfx.re/assets/granted-assets.",
+      "Bewaar config/config.lua en eigen teksten in locales/, vervang de volledige map en herstart ts_microfoon. Geplaatste microfoons en speakers blijven bewaard. Er zijn geen nieuwe instellingen in config.lua.",
+      "Gebruik je eigen bestanden in locales/, neem dan de nieuwe teksten over. Ze staan in docs/INSTALLATIE.md."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van ts_microfoon v1.0.2; getest op de testserver."
+  },
+  {
+    "script": "ts_microfoon",
     "version": "1.0.1",
     "date": "2026-12-30",
     "status": "published",
