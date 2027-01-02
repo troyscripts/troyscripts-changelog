@@ -1,6 +1,34 @@
 [
   {
     "script": "tgc_bot",
+    "version": "4.1.5",
+    "date": "2027-01-02",
+    "status": "published",
+    "highlights": [
+      "Een onderwerpenmenu bij /help, controle op foute instellingen bij /config en herstelde fouten in economie, moderatie, AI-chat en tickets."
+    ],
+    "changes": [
+      "/help opent een menu met onderwerpen. Je leest het gekozen hoofdstuk direct in Discord en alleen jij ziet het. Met taal of document krijg je nog steeds een bestand.",
+      "/config waarschuwt als dezelfde rol bij meerdere rangen of levels staat, of als Tickets.Category geen bestaande categorie is.",
+      "Leden zonder het vereiste Discord-recht zien commands zoals /ban, /kick, /warn en /ticket-panel niet meer. Commands die via een botrol werken, zoals /config, blijven zichtbaar.",
+      "Tickets: de claimknop toont de naam van de behandelaar en het ticketlog blijft leesbaar als het ticketkanaal is verwijderd.",
+      "De AI-chat beantwoordt tot drie vragen tegelijk. Een overgeslagen vraag krijgt een ⏳-reactie en links staan er niet meer dubbel in.",
+      "Bedragen hebben punten bij duizendtallen, bijvoorbeeld in /balance, /pay en /rekening.",
+      "Opgelost: /daily, /work, /pay, /deposit en /withdraw werkten nog als de economie uit stond, /pay kon geld naar bots sturen en /daily kon 60 minuten tonen.",
+      "Opgelost: /warn controleert nu de rolvolgorde en weigert jezelf waarschuwen. /timeout werkt ook voor de servereigenaar bij een lid met een gelijke of hogere rol.",
+      "/meme slaat NSFW- en spoilermemes over.",
+      "Privacy: /birthday toont alleen dag en maand; /birthdays toont dag en maand met de leeftijd erachter."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up en vervang de bestanden (bewaar .env, database en eigen configuratie). npm ci is niet nodig als 4.1.4 al draait.",
+      "Start de bot. Hij registreert gewijzigde commands zelf.",
+      "Mist een Owner- of Developer-rol nu een command, geef die rol dan het bijbehorende Discord-recht of voeg de rol toe via Serverinstellingen > Integraties."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.1.5; getest op de testserver en goedgekeurd door Troy."
+  },
+  {
+    "script": "tgc_bot",
     "version": "4.1.4",
     "date": "2027-01-02",
     "status": "published",

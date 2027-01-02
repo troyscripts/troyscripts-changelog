@@ -699,7 +699,8 @@
         "After 4.1.1: test Fix spelling (right-click your own message > Apps) with confirm and cancel, on another member's message (must be refused) and in a chat bridge channel.",
         "After 4.1.2: add a Twitch streamer with /notify toevoegen, cleanup (opruimen) on and no member selected; the announcement must stay during the stream and disappear afterwards.",
         "After 4.1.3: edit an existing ticket panel, close a ticket, rate it with feedback and check the ticket log. Also check that a manually deleted ticket channel disappears from /ticket-stats.",
-        "After 4.1.4: have a test account join and check the auto role, also when it joined while the bot was offline. Test /verificatie-paneel, a self-role panel with one role at a time, and a ticket per topic in the correct category."
+        "After 4.1.4: have a test account join and check the auto role, also when it joined while the bot was offline. Test /verificatie-paneel, a self-role panel with one role at a time, and a ticket per topic in the correct category.",
+        "After 4.1.5: choose a topic in /help, check the warnings in /config bekijken, claim a test ticket and check the ticket log. Also check that staff can still see /ban and /warn and regular members cannot."
       ],
       "warnings": [
         "This is a standalone Discord bot, not a FiveM resource. Do not add an ensure line to server.cfg.",
@@ -708,7 +709,8 @@
         "Every chat bridge message is one Groq request; a busy chat reaches the Groq usage limit sooner. Messages are then forwarded untranslated.",
         "If the bundled FFmpeg crashes on your host (console: \"meegeleverde FFmpeg: signaal SIGSEGV\"), set RADIO_FFMPEG=systeem in .env and restart. The system FFmpeg must then be installed on the host.",
         "Shared staff notes (Notes.Share) only work when the central bot also runs 4.0.0 or higher.",
-        "If no staff roles are configured, the bot creates them at startup. The Owner and Developer roles give full access to /config: assign them with care."
+        "If no staff roles are configured, the bot creates them at startup. The Owner and Developer roles give full access to /config: assign them with care.",
+        "From 4.1.5, only members with the required Discord permission see commands such as /ban and /ticket-panel. Add an Owner or Developer role without that permission under Server Settings > Integrations > bot > command."
       ],
       "preserve": [
         ".env",

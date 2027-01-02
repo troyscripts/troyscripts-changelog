@@ -619,7 +619,8 @@
       "Na 4.1.1: test Verbeter spelling (rechtsklik op je eigen bericht > Apps) met bevestigen en annuleren, op het bericht van een ander lid (moet geweigerd worden) en in een chatbrugkanaal.",
       "Na 4.1.2: voeg met /notify toevoegen een Twitch-streamer toe met opruimen aan en zonder lid; de melding moet tijdens de stream blijven staan en na afloop verdwijnen.",
       "Na 4.1.3: pas een bestaand ticketpaneel aan, sluit een ticket, geef sterren met een toelichting en controleer het ticketlog. Controleer ook dat een met de hand verwijderd ticketkanaal uit /ticket-stats verdwijnt.",
-      "Na 4.1.4: laat een testaccount binnenkomen en controleer de autorol, ook als het binnenkwam terwijl de bot uit stond. Test /verificatie-paneel, een selfrolpaneel met één rol tegelijk en een ticket per onderwerp in de juiste categorie."
+      "Na 4.1.4: laat een testaccount binnenkomen en controleer de autorol, ook als het binnenkwam terwijl de bot uit stond. Test /verificatie-paneel, een selfrolpaneel met één rol tegelijk en een ticket per onderwerp in de juiste categorie.",
+      "Na 4.1.5: kies een onderwerp in /help, bekijk de waarschuwingen bij /config bekijken, claim een testticket en controleer het ticketlog. Controleer ook of staff /ban en /warn nog ziet en gewone leden niet."
     ],
     "warnings": [
       "Dit is een afzonderlijke Discord-bot, geen FiveM-resource: voeg geen ensure-regel aan server.cfg toe.",
@@ -628,7 +629,8 @@
       "Elk bericht in de chatbrug is één Groq-aanvraag; in een drukke chat wordt de Groq-gebruikslimiet sneller bereikt. Berichten worden dan onvertaald doorgezet.",
       "Crasht de meegeleverde FFmpeg op je host (console: \"meegeleverde FFmpeg: signaal SIGSEGV\"), zet dan RADIO_FFMPEG=systeem in .env en herstart. Systeem-FFmpeg moet dan op de host geïnstalleerd zijn.",
       "Gedeelde staffnotities (Notes.Share) werken alleen als de centrale bot ook op 4.0.0 of hoger staat.",
-      "Zijn er geen staffrollen ingesteld, dan maakt de bot ze bij het opstarten zelf aan. De Owner- en Developer-rol geven volledige toegang tot /config: deel ze bewust uit."
+      "Zijn er geen staffrollen ingesteld, dan maakt de bot ze bij het opstarten zelf aan. De Owner- en Developer-rol geven volledige toegang tot /config: deel ze bewust uit.",
+      "Vanaf 4.1.5 zien alleen leden met het vereiste Discord-recht commands zoals /ban en /ticket-panel. Een Owner- of Developer-rol zonder dat recht voeg je toe via Serverinstellingen > Integraties > bot > command."
     ],
     "preserve": [
       ".env",
