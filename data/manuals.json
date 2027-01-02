@@ -590,6 +590,9 @@
       "Optioneel – automatische opschaling van waarschuwingen: zet Warnings.Escalation op ja en kies Warnings.TimeoutAt, Warnings.TimeoutMinutes en Warnings.KickAt. Staff trekt waarschuwingen in met /warnings verwijderen of /warnings wissen.",
       "Optioneel – chatbrug NL ↔ EN: geef de bot Webhooks beheren in beide kanalen, stel /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl en ChatBridge.ChannelEN waarde:#chat-en in en zet ChatBridge.Enabled op ja. Vereist GROQ_API_KEY in .env. Tweede koppeling voor de personeelschat: ChatBridge.StaffChannelNL en ChatBridge.StaffChannelEN.",
       "Optioneel – ticketpaneel: maak een paneel met /ticket-panel en pas het later aan met rechtsklik op het paneel > Apps > Ticketpaneel bewerken.",
+      "Optioneel – categorie per ticketonderwerp: klik in het instelscherm van het ticketpaneel op Eigen categorie per onderwerp en sla op. De bot heeft Kanalen beheren nodig.",
+      "Optioneel – nieuwe leden: stel Welcome.AutoRole in voor een automatische rol, of plaats een verificatieknop met /verificatie-paneel. De botrol moet boven de uit te delen rol staan. Welke kanalen pas na verificatie zichtbaar zijn, regel je in Discord.",
+      "Optioneel – selfrollen met één keuze: /selfrollen keuze paneel:… aantal:Eén rol tegelijk.",
       "Optioneel – tickets per type: /ticket-type rollen, pings, kanaalnaam, bericht en vragen. Sluiten met archief: zet Tickets.CloseMode op archive en kies Tickets.ArchiveCategory. Inactiviteit: Tickets.InactiveReminderHours en Tickets.InactiveCloseHours. Opgeslagen gegevens van verwijderde ticketkanalen opruimen: Tickets.DataDeleteDays (standaard 30, 0 = nooit).",
       "Optioneel – moderatie: Warnings.BanAtKicks (ban bij de zoveelste kick), Warnings.ExpireDays (waarschuwingen laten verlopen), InviteFilter.Enabled met de uitzonderingen InviteFilter.AllowedChannels/Roles/Users/Invites, NewAccountAlert.Enabled en Notes.Share (staffnotities delen via de hub).",
       "Optioneel – levels: Levels.VoiceXP, Levels.NoXPChannels en Levels.NoXPRoles.",
@@ -615,7 +618,8 @@
       "Na 4.1.0: test /say en /say-bewerken met een lid dat een rol uit Say.AllowedRoles heeft en met een lid zonder die rol.",
       "Na 4.1.1: test Verbeter spelling (rechtsklik op je eigen bericht > Apps) met bevestigen en annuleren, op het bericht van een ander lid (moet geweigerd worden) en in een chatbrugkanaal.",
       "Na 4.1.2: voeg met /notify toevoegen een Twitch-streamer toe met opruimen aan en zonder lid; de melding moet tijdens de stream blijven staan en na afloop verdwijnen.",
-      "Na 4.1.3: pas een bestaand ticketpaneel aan, sluit een ticket, geef sterren met een toelichting en controleer het ticketlog. Controleer ook dat een met de hand verwijderd ticketkanaal uit /ticket-stats verdwijnt."
+      "Na 4.1.3: pas een bestaand ticketpaneel aan, sluit een ticket, geef sterren met een toelichting en controleer het ticketlog. Controleer ook dat een met de hand verwijderd ticketkanaal uit /ticket-stats verdwijnt.",
+      "Na 4.1.4: laat een testaccount binnenkomen en controleer de autorol, ook als het binnenkwam terwijl de bot uit stond. Test /verificatie-paneel, een selfrolpaneel met één rol tegelijk en een ticket per onderwerp in de juiste categorie."
     ],
     "warnings": [
       "Dit is een afzonderlijke Discord-bot, geen FiveM-resource: voeg geen ensure-regel aan server.cfg toe.",

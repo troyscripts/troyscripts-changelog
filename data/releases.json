@@ -1,6 +1,31 @@
 [
   {
     "script": "tgc_bot",
+    "version": "4.1.4",
+    "date": "2027-01-02",
+    "status": "published",
+    "highlights": [
+      "Betrouwbare autorol voor nieuwe leden, een verificatiepaneel, selfrolpanelen met één keuze en een eigen Discord-categorie per ticketonderwerp."
+    ],
+    "changes": [
+      "/verificatie-paneel plaatst het bericht met de verificatieknop, met eigen titel, tekst en knoptekst. Een geplaatst paneel pas je aan met bericht-id.",
+      "/selfrollen keuze bepaalt per paneel of leden meerdere rollen mogen hebben of één rol tegelijk. Bij één rol vervangt een nieuwe keuze de vorige.",
+      "Ticketpaneel: de knop Eigen categorie per onderwerp geeft elk onderwerp een eigen Discord-categorie. De bot gebruikt een bestaande categorie met dezelfde naam of maakt een nieuwe aan.",
+      "Eigen titels en vertrektekst met Welcome.Title, Leave.Title en Leave.Message via /config instellen.",
+      "Lukt de autorol (Welcome.AutoRole) niet, dan staat de reden in het log. /config waarschuwt meteen als de rol niet kan werken.",
+      "Leden die binnenkomen terwijl de bot offline is of de autorol niet werkt, krijgen de rol later alsnog.",
+      "Beveiliging: een rol die @everyone mag pingen, kan geen selfrol of verificatierol meer zijn."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up en vervang de bestanden (bewaar .env, database en eigen configuratie).",
+      "Start de bot. Hij registreert nieuwe en gewijzigde commands zelf; de database wordt automatisch aangevuld.",
+      "Werkt een bestaande selfrolknop niet meer, zet dan bij die rol in Discord het recht om @everyone te vermelden uit."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.1.4; getest en goedgekeurd door Troy."
+  },
+  {
+    "script": "tgc_bot",
     "version": "4.1.3",
     "date": "2027-01-02",
     "status": "published",

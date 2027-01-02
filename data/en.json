@@ -670,6 +670,9 @@
         "Optional – automatic warning escalation: set Warnings.Escalation to ja and choose Warnings.TimeoutAt, Warnings.TimeoutMinutes and Warnings.KickAt. Staff revoke warnings with /warnings verwijderen or /warnings wissen.",
         "Optional – NL ↔ EN chat bridge: give the bot Manage Webhooks in both channels, set /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl and ChatBridge.ChannelEN waarde:#chat-en, then set ChatBridge.Enabled to ja. Requires GROQ_API_KEY in .env. Second link for the staff chat: ChatBridge.StaffChannelNL and ChatBridge.StaffChannelEN.",
         "Optional – ticket panel: create a panel with /ticket-panel and change it later by right-clicking the panel > Apps > Edit ticket panel.",
+        "Optional – category per ticket topic: in the ticket panel setup screen, click Separate category per topic and save. The bot needs Manage Channels.",
+        "Optional – new members: set Welcome.AutoRole for an automatic role, or post a verification button with /verificatie-paneel. The bot role must be above the role it assigns. Use Discord permissions to decide which channels require verification.",
+        "Optional – self-roles with one choice: /selfrollen keuze, select the panel and choose one role at a time.",
         "Optional – tickets per type: /ticket-type rollen, pings, kanaalnaam, bericht and vragen. Closing with an archive: set Tickets.CloseMode to archive and choose Tickets.ArchiveCategory. Inactivity: Tickets.InactiveReminderHours and Tickets.InactiveCloseHours. Clean up stored data of deleted ticket channels: Tickets.DataDeleteDays (default 30, 0 = never).",
         "Optional – moderation: Warnings.BanAtKicks (ban on the nth kick), Warnings.ExpireDays (expiring warnings), InviteFilter.Enabled with the exceptions InviteFilter.AllowedChannels/Roles/Users/Invites, NewAccountAlert.Enabled and Notes.Share (share staff notes through the hub).",
         "Optional – levels: Levels.VoiceXP, Levels.NoXPChannels and Levels.NoXPRoles.",
@@ -695,7 +698,8 @@
         "After 4.1.0: test /say and /say-bewerken with a member who has a role from Say.AllowedRoles and with a member who does not.",
         "After 4.1.1: test Fix spelling (right-click your own message > Apps) with confirm and cancel, on another member's message (must be refused) and in a chat bridge channel.",
         "After 4.1.2: add a Twitch streamer with /notify toevoegen, cleanup (opruimen) on and no member selected; the announcement must stay during the stream and disappear afterwards.",
-        "After 4.1.3: edit an existing ticket panel, close a ticket, rate it with feedback and check the ticket log. Also check that a manually deleted ticket channel disappears from /ticket-stats."
+        "After 4.1.3: edit an existing ticket panel, close a ticket, rate it with feedback and check the ticket log. Also check that a manually deleted ticket channel disappears from /ticket-stats.",
+        "After 4.1.4: have a test account join and check the auto role, also when it joined while the bot was offline. Test /verificatie-paneel, a self-role panel with one role at a time, and a ticket per topic in the correct category."
       ],
       "warnings": [
         "This is a standalone Discord bot, not a FiveM resource. Do not add an ensure line to server.cfg.",
