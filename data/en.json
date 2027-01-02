@@ -669,6 +669,7 @@
         "Reminders (/herinner nieuw, lijst, verwijderen) are enabled by default; set the maximum per member with Reminders.MaxPerUser.",
         "Optional – automatic warning escalation: set Warnings.Escalation to ja and choose Warnings.TimeoutAt, Warnings.TimeoutMinutes and Warnings.KickAt. Staff revoke warnings with /warnings verwijderen or /warnings wissen.",
         "Optional – NL ↔ EN chat bridge: give the bot Manage Webhooks in both channels, set /config instellen instelling:ChatBridge.ChannelNL waarde:#chat-nl and ChatBridge.ChannelEN waarde:#chat-en, then set ChatBridge.Enabled to ja. Requires GROQ_API_KEY in .env. Second link for the staff chat: ChatBridge.StaffChannelNL and ChatBridge.StaffChannelEN.",
+        "Optional – ticket panel: create a panel with /ticket-panel and change it later by right-clicking the panel > Apps > Edit ticket panel.",
         "Optional – tickets per type: /ticket-type rollen, pings, kanaalnaam, bericht and vragen. Closing with an archive: set Tickets.CloseMode to archive and choose Tickets.ArchiveCategory. Inactivity: Tickets.InactiveReminderHours and Tickets.InactiveCloseHours. Clean up stored data of deleted ticket channels: Tickets.DataDeleteDays (default 30, 0 = never).",
         "Optional – moderation: Warnings.BanAtKicks (ban on the nth kick), Warnings.ExpireDays (expiring warnings), InviteFilter.Enabled with the exceptions InviteFilter.AllowedChannels/Roles/Users/Invites, NewAccountAlert.Enabled and Notes.Share (share staff notes through the hub).",
         "Optional – levels: Levels.VoiceXP, Levels.NoXPChannels and Levels.NoXPRoles.",
@@ -693,7 +694,8 @@
         "After 4.0.9: test /botbericht with a ping and an image, the leaderboards, the staff chat bridge and closing a regular and a government ticket.",
         "After 4.1.0: test /say and /say-bewerken with a member who has a role from Say.AllowedRoles and with a member who does not.",
         "After 4.1.1: test Fix spelling (right-click your own message > Apps) with confirm and cancel, on another member's message (must be refused) and in a chat bridge channel.",
-        "After 4.1.2: add a Twitch streamer with /notify toevoegen, cleanup (opruimen) on and no member selected; the announcement must stay during the stream and disappear afterwards."
+        "After 4.1.2: add a Twitch streamer with /notify toevoegen, cleanup (opruimen) on and no member selected; the announcement must stay during the stream and disappear afterwards.",
+        "After 4.1.3: edit an existing ticket panel, close a ticket, rate it with feedback and check the ticket log. Also check that a manually deleted ticket channel disappears from /ticket-stats."
       ],
       "warnings": [
         "This is a standalone Discord bot, not a FiveM resource. Do not add an ensure line to server.cfg.",

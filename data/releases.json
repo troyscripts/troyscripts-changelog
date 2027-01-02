@@ -1,5 +1,34 @@
 [
   {
+    "script": "tgc_bot",
+    "version": "4.1.3",
+    "date": "2027-01-02",
+    "status": "published",
+    "highlights": [
+      "Ticketpanelen achteraf aanpassen, en klanten kunnen hun ticketbeoordeling toelichten met optionele vragen."
+    ],
+    "changes": [
+      "Ticketpaneel bewerken: rechtsklik op een geplaatst paneel > Apps. Onderwerpen toevoegen, hernoemen of verwijderen, en bestemming, behandelaars en paneeltekst aanpassen. Werkt ook bij bestaande panelen.",
+      "/ticket-panel gebruikt één instelscherm in plaats van losse opties: typ alle onderwerpen in één keer, één per regel.",
+      "Na het kiezen van de sterren krijgt de klant maximaal drie optionele vragen die bij de score passen. De antwoorden komen in Tickets.LogChannel, met de behandelaar erbij.",
+      "/ban stuurt de reden vlak vóór de ban, zodat de DM aankomt. /give werkt ook voor de servereigenaar en de Developer-rol.",
+      "/setbirthday zegt nu dat het om je eigen verjaardag gaat en wijst Admin en hoger op /verjaardag-beheer instellen voor een ander lid.",
+      "Opgelost: /daily en /work konden dubbel uitbetalen bij gelijktijdige verzoeken, en met de hand verwijderde ticketkanalen bleven meetellen als open ticket.",
+      "Opgelost: na een storing van Discord kon een tijdelijke /lock of een tijdelijk spraakkanaal vergeten worden.",
+      "Opgelost: een te lange reden bij /warn (nu maximaal 1000 tekens), verjaardagen op 29 februari (in gewone jaren op 1 maart) en geboortedatums in de toekomst.",
+      "Privéschermen en knoppen in een DM tonen alleen nog de taal van de gebruiker.",
+      "De instellingen Tickets.AutoClose en Tickets.Transcript zijn verwijderd; die deden niets. Automatisch sluiten gaat met Tickets.InactiveReminderHours en Tickets.InactiveCloseHours.",
+      "Beveiligingsupdate van het pakket ws."
+    ],
+    "files": [],
+    "instructions": [
+      "Stop de bot, maak een back-up en vervang de bestanden (bewaar .env, database en eigen configuratie).",
+      "Voer npm ci uit voor het bijgewerkte pakket en start de bot. De bot registreert gewijzigde commands zelf bij het opstarten.",
+      "De database wordt automatisch aangevuld; bestaande panelen blijven werken."
+    ],
+    "sourceNote": "Gebaseerd op docs/CHANGELOG.md van troy-s_game_community_appV3 v4.1.3; ticketbeoordeling getest op de testserver."
+  },
+  {
     "script": "ts_microfoon",
     "version": "1.0.2",
     "date": "2027-01-01",
